@@ -25,8 +25,8 @@
   if(on){el.dataset.followupHint=label;el.setAttribute('aria-description',label)}
   else{delete el.dataset.followupHint;el.removeAttribute('aria-description')}
  }
- function button(a,small=''){
-  return '<button type="button" class="io-client-next '+cueClass+'" data-client-next="'+esc(a.id)+'" data-followup-go="'+esc(JSON.stringify(a))+'"><span><em>Prochaine étape</em><b>'+esc(a.label)+'</b><small>'+esc(small||a.reason)+'</small></span><span aria-hidden="true">›</span></button>';
+ function button(a,small='',dashboard=false){
+  return '<button type="button" class="io-client-next '+cueClass+'" '+(dashboard?'data-client-next="'+esc(a.id)+'" ':'')+'data-followup-go="'+esc(JSON.stringify(a))+'"><span><em>Prochaine étape</em><b>'+esc(a.label)+'</b><small>'+esc(small||a.reason)+'</small></span><span aria-hidden="true">›</span></button>';
  }
  function put(parent,id,a,small){
   if(!parent)return;let node=document.getElementById(id);
@@ -42,7 +42,7 @@
    if(nav){if(items.length)nav.dataset.followupCount=String(items.length);else delete nav.dataset.followupCount}
   }
   const box=document.getElementById('ioClientWelcome'),first=s.next;
-  if(box&&first){box.hidden=false;const html=button(first,(db.properties.find(p=>p.id===first.id)?.name||'Crédit')+' · '+first.reason);if(box.dataset.followupSignature!==html||!box.querySelector('[data-followup-go]')){box.innerHTML=html;box.dataset.followupSignature=html}}
+  if(box&&first){box.hidden=false;const html=button(first,(db.properties.find(p=>p.id===first.id)?.name||'Crédit')+' · '+first.reason,true);if(box.dataset.followupSignature!==html||!box.querySelector('[data-followup-go]')){box.innerHTML=html;box.dataset.followupSignature=html}}
   for(const card of document.querySelectorAll('#properties [data-property-id]')){
    const a=root.ioFollowupNext(card.dataset.propertyId),old=card.querySelector('.io-property-guided-next');
    cue(old,!!a,a?.reason||'');
