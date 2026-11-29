@@ -6,7 +6,7 @@ on:
       source_run:
         description: Build run containing the exact personal APK to verify
         required: true
-        default: '46069226737'
+        default: '46249888925'
   push:
     paths:
       - '.github/workflows/document-ui-check.yml'
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.source_run || '46069226737' }}
+          run-id: ${{ inputs.source_run || '46249888925' }}
           name: ImmOptima-Firebase-Preview-TEST-APK
           path: installed-apk
       - name: Require the exact current application assets
