@@ -18,6 +18,7 @@ on:
       - 'first-use.js'
       - 'client-experience.js'
       - 'guided-followup.js'
+      - 'property-first.js'
       - 'client-simplicity.js'
       - 'client-journey.js'
       - 'solo-landlord.js'
@@ -138,6 +139,7 @@ jobs:
           cp offer-design.js "$(dirname "$ASSET_FILE")/offer-design.js"
           cp client-experience.js "$(dirname "$ASSET_FILE")/client-experience.js"
           cp guided-followup.js "$(dirname "$ASSET_FILE")/guided-followup.js"
+          cp property-first.js "$(dirname "$ASSET_FILE")/property-first.js"
           cp first-use.js "$(dirname "$ASSET_FILE")/first-use.js"
           cp client-guidance.js "$(dirname "$ASSET_FILE")/client-guidance.js"
           cp bank-simulator.js "$(dirname "$ASSET_FILE")/bank-simulator.js"
@@ -150,7 +152,7 @@ jobs:
           GRADLE_FILE="$(find android-project -path '*/app/build.gradle' -print -quit)"
           test -n "$GRADLE_FILE"
           sed -i "s/applicationId 'com.monpatrimoine.app.test'/applicationId 'com.immoptima.app'/" "$GRADLE_FILE"
-          sed -i "s/versionCode 4/versionCode 57/" "$GRADLE_FILE"
+          sed -i "s/versionCode 4/versionCode 59/" "$GRADLE_FILE"
           grep -nE "applicationId|versionCode" "$GRADLE_FILE"
           grep -F "applicationId 'com.immoptima.app'" "$GRADLE_FILE"
 
@@ -209,6 +211,8 @@ jobs:
           node tests/audit-regressions.cjs
           node tests/property-readiness.cjs
           node tests/guided-followup.cjs
+          node tests/property-first.cjs
+          node tests/rental-period.cjs
           node tests/loan-simulator.cjs
           node tests/finance.cjs
           node tests/rental.cjs
@@ -238,6 +242,8 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
           set +e
+          node tests/property-first-ui.cjs
+          property_first_status=$?
           node tests/ui.cjs
           legacy_status=$?
           node tests/simplicity-ui.cjs
@@ -260,7 +266,7 @@ jobs:
           documents_status=$?
           node tests/guided-followup-ui.cjs
           followup_status=$?
-          exit $((legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
+          exit $((property_first_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
       - name: Upload browser verification
         if: always()
         uses: actions/upload-artifact@v4
@@ -329,6 +335,7 @@ jobs:
         run: |
           node tests/beta-preparation.cjs beta-prepared
           node tests/document-design-ui.cjs beta-prepared
+          node tests/property-first-ui.cjs beta-prepared
           node tests/guided-first-use-ui.cjs beta-prepared
           node tests/guided-followup-ui.cjs beta-prepared
           node tests/beta-ui.cjs beta-prepared
@@ -346,23 +353,23 @@ jobs:
           umask 077
           ROOT="$(dirname "$(find android-project -name settings.gradle -print -quit)")"
           cp beta-prepared/* "$ROOT/app/src/main/assets/"
-          sed -i "s/versionCode 57/versionCode 58/; s/1.3.2-preview/1.3.2-beta58/" "$ROOT/app/build.gradle"
+          sed -i "s/versionCode 59/versionCode 60/; s/1.3.2-preview/1.3.2-beta60/" "$ROOT/app/build.gradle"
           gradle -p "$ROOT" :app:bundleRelease :app:assembleRelease --stacktrace
           mkdir -p beta-out
-          cp "$ROOT/app/build/outputs/bundle/release/app-release.aab" beta-out/ImmOptima-Beta-Google-Play-v58.aab
+          cp "$ROOT/app/build/outputs/bundle/release/app-release.aab" beta-out/ImmOptima-Beta-Google-Play-v60.aab
           KEYSTORE="$RUNNER_TEMP/immoptima-beta-upload.jks"
           trap 'rm -f "$KEYSTORE"' EXIT
           printf '%s' "$IMMOPTIMA_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
-          jarsigner -keystore "$KEYSTORE" -storepass:env IMMOPTIMA_STORE_PASSWORD -keypass:env IMMOPTIMA_KEY_PASSWORD beta-out/ImmOptima-Beta-Google-Play-v58.aab "$IMMOPTIMA_KEY_ALIAS"
-          jarsigner -verify beta-out/ImmOptima-Beta-Google-Play-v58.aab
+          jarsigner -keystore "$KEYSTORE" -storepass:env IMMOPTIMA_STORE_PASSWORD -keypass:env IMMOPTIMA_KEY_PASSWORD beta-out/ImmOptima-Beta-Google-Play-v60.aab "$IMMOPTIMA_KEY_ALIAS"
+          jarsigner -verify beta-out/ImmOptima-Beta-Google-Play-v60.aab
           mkdir -p beta-apk-out
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "$BUILD_TOOLS/zipalign" -f -p 4 "$ROOT/app/build/outputs/apk/release/app-release-unsigned.apk" beta-apk-out/ImmOptima-Client-Beta-v58.apk
-          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$IMMOPTIMA_KEY_ALIAS" --ks-pass env:IMMOPTIMA_STORE_PASSWORD --key-pass env:IMMOPTIMA_KEY_PASSWORD beta-apk-out/ImmOptima-Client-Beta-v58.apk
-          "$BUILD_TOOLS/apksigner" verify --print-certs beta-apk-out/ImmOptima-Client-Beta-v58.apk > beta-apk-out/signing-certificate.txt
-          python3 scripts/check-beta-apk.py beta-apk-out/ImmOptima-Client-Beta-v58.apk beta-prepared "$BUILD_TOOLS/aapt"
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$ROOT/app/build/outputs/apk/release/app-release-unsigned.apk" beta-apk-out/ImmOptima-Client-Beta-v60.apk
+          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$IMMOPTIMA_KEY_ALIAS" --ks-pass env:IMMOPTIMA_STORE_PASSWORD --key-pass env:IMMOPTIMA_KEY_PASSWORD beta-apk-out/ImmOptima-Client-Beta-v60.apk
+          "$BUILD_TOOLS/apksigner" verify --print-certs beta-apk-out/ImmOptima-Client-Beta-v60.apk > beta-apk-out/signing-certificate.txt
+          python3 scripts/check-beta-apk.py beta-apk-out/ImmOptima-Client-Beta-v60.apk beta-prepared "$BUILD_TOOLS/aapt"
           sha256sum beta-apk-out/*.apk > beta-apk-out/SHA256SUMS.txt
-          keytool -printcert -jarfile beta-out/ImmOptima-Beta-Google-Play-v58.aab > beta-out/upload-certificate.txt
+          keytool -printcert -jarfile beta-out/ImmOptima-Beta-Google-Play-v60.aab > beta-out/upload-certificate.txt
           cp beta-prepared/beta-build.json beta-out/
           python3 scripts/check-beta-bundle.py "$ROOT" beta-out
           gradle -p "$ROOT" :app:dependencies --configuration releaseRuntimeClasspath > beta-out/resolved-dependencies.txt

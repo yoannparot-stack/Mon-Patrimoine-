@@ -1,0 +1,7 @@
+'use strict';
+const assert=require('node:assert/strict'),R=require('../rental-management.js'),D=require('../document-design.js');
+assert.deepEqual(R.period('2026-12'),{periodStart:'2026-12-01',periodEnd:'2026-12-31'});assert.equal(R.period('2028-02').periodEnd,'2028-02-29');assert.equal(R.period('2100-02').periodEnd,'2100-02-28');assert.equal(R.period('2026-04').periodEnd,'2026-04-30');
+for(const [start,end]of [['2026-12-20','2026-12-01'],['2026-12-01','2027-01-01'],['2026-12-01','2026-12-32'],['2026-12-01','']])assert.throws(()=>R.period('2026-12',start,end));
+const input={month:'2026-11',rent:500,charges:30,paid:530,paymentDate:'2026-11-05',confirmed:true},identity={ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive',tenantName:'Locataire fictif',address:'Logement fictif'};
+const receipt=R.receipt({...input,periodStart:'2026-11-04',periodEnd:'2026-11-18'},identity,'2026-11-29');assert.equal(receipt.due,530);assert.equal(receipt.periodEnd,'2026-11-18');assert(D.receipt(receipt).includes('Période du 04/11/2026 au 18/11/2026'));
+receipt.notice=R.notice(receipt,{month:'2026-12',periodStart:'2026-12-01',periodEnd:'2026-12-14',rent:200,charges:10,dueDate:'2026-12-05',confirmed:true},identity);assert(D.receipt(receipt).includes('Période du 01/12/2026 au 14/12/2026'));assert.equal(input.periodStart,undefined);assert.equal(R.receipt(input,identity,'2026-11-29').periodStart,'2026-11-01');console.log('PASS full and custom rental periods: leap years, invalid/reversed/cross-month dates, old records, independent amounts and receipt/notice rendering');

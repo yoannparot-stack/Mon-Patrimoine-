@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),P=require('../property-first.js'),G=require('../guided-followup.js');
+const base={id:'p',name:'Studio fictif',holder:'Propriétaire fictif',onboardingFlow:'property-first',onboardingRentalStatus:'rented',guidanceEnteredFields:['name','holder']};
+assert.equal(P.next(base).goal,'setupIdentity');
+const identified={...base,type:'Appartement',address:'Adresse fictive',guidanceEnteredFields:['name','holder','type','address']};assert.equal(P.next(identified).goal,'setupRent');
+const rented={...identified,rentHC:500,recoverable:0,guidanceEnteredFields:[...identified.guidanceEnteredFields,'rentHC','recoverable']};assert.equal(P.next(rented).kind,'rental');
+const dossier={ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive',tenantName:'Locataire fictif',address:'Adresse fictive'};
+const prepared={...rented,rentalManagement:{dossier,payments:[]}};assert.equal(P.next(prepared,[],'2026-11').kind,'payment');
+const reviewed={...prepared,rentalManagement:{dossier,payments:[{month:'2026-11',rent:500,charges:0,paid:0,confirmed:false,paymentDate:''}]}};assert.equal(P.next(reviewed,[],'2026-11'),null,'explicit zero is a review, never a fake receipt');
+for(const status of ['vacant','personal']){const p={...identified,onboardingRentalStatus:status};assert.equal(P.next(p),null);assert(!['rentHC','recoverable','occupancy','dpe','ownerCharges','tax','pno','otherMonthly'].includes(G.next(p).key),'non-rental client is not pushed into tenant data')}
+assert.equal(P.next({...identified,onboardingRentalStatus:'later'}).kind,'context');assert.equal(P.next({...base,onboardingFlow:undefined}),null,'existing portfolios keep their existing route');
+const snapshot=JSON.stringify(prepared);P.next(prepared);assert.equal(JSON.stringify(prepared),snapshot);console.log('PASS property-first: identity before tenancy, tenancy before receipts and finances; vacant/personal/later, zero review, existing accounts and immutable data');
