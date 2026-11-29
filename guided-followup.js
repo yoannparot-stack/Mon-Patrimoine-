@@ -26,7 +26,7 @@
   else{delete el.dataset.followupHint;el.removeAttribute('aria-description')}
  }
  function button(a,small='',dashboard=false){
-  return '<button type="button" class="io-client-next '+cueClass+'" '+(dashboard?'data-client-next="'+esc(a.id)+'" ':'')+'data-followup-go="'+esc(JSON.stringify(a))+'"><span><em>Prochaine étape</em><b>'+esc(a.label)+'</b><small>'+esc(small||a.reason)+'</small></span><span aria-hidden="true">›</span></button>';
+  return '<button type="button" class="io-client-next '+cueClass+'" '+(dashboard?'data-client-next="'+esc(a.id)+'" ':'')+'data-followup-go="'+esc(JSON.stringify(a))+'">'+(root.ioIcon?.('clipboard')||'')+'<span><em>Prochaine étape</em><b>'+esc(a.label)+'</b><small>'+esc(small||a.reason)+'</small></span><span aria-hidden="true">›</span></button>';
  }
  function put(parent,id,a,small){
   if(!parent)return;let node=document.getElementById(id);
@@ -39,7 +39,7 @@
   for(const [page,items]of [['immobilier',s.properties],['banque',s.loans]]){
    const nav=document.querySelector('#nav [data-page="'+page+'"]');
    cue(nav,items.length,items.length+' dossier(s) à compléter. Ouvrez '+(page==='immobilier'?'Biens':'Banque')+'.');
-   if(nav){if(items.length)nav.dataset.followupCount=String(items.length);else delete nav.dataset.followupCount}
+   if(nav){nav.setAttribute('aria-label',page==='immobilier'?'Biens':'Banque');if(items.length)nav.dataset.followupCount=String(items.length);else delete nav.dataset.followupCount}
   }
   const box=document.getElementById('ioClientWelcome'),first=s.next;
   if(box&&first){box.hidden=false;const html=button(first,(db.properties.find(p=>p.id===first.id)?.name||'Crédit')+' · '+first.reason,true);if(box.dataset.followupSignature!==html||!box.querySelector('[data-followup-go]')){box.innerHTML=html;box.dataset.followupSignature=html}}
@@ -74,6 +74,7 @@
   .io-followup-cue,.io-followup-field{outline:2px solid #1682ef;outline-offset:-2px;border-radius:12px;animation:ioFollowupGlow 2s ease-in-out infinite!important}
   #nav .io-followup-cue{position:relative;background:#eaf5ff;color:#075db1;font-weight:700}
   #nav [data-followup-count]::after{content:attr(data-followup-count);position:absolute;top:1px;right:6px;min-width:16px;height:16px;padding:0 3px;border-radius:12px;background:#096ad2;color:white;font-size:11px;line-height:16px}
+  #dashboard #ioDashboardActions [data-followup-go] em,#dashboard #ioDashboardActions button[data-followup-go]>.io-icon{color:inherit}
   .io-followup-step{margin:8px 0}.io-followup-step .io-client-next{width:100%;text-align:left}
   .io-followup-step .io-client-next small{white-space:normal}
   @media(prefers-reduced-motion:reduce){.io-followup-cue,.io-followup-field{animation:none!important;outline:3px solid #0872d9;box-shadow:inset 0 0 0 2px #99cdfb}}
@@ -95,13 +96,13 @@
   let key=!p?'propertyId':['initial','years','rate','remaining','startDate'].find(k=>!R.filled(l,k));
   if(!key&&!(R.filled(l,'payment')&&Number(l.payment)>0)&&!R.filled(l,'insuranceAmount')&&!R.filled(l,'insuranceRate'))key='insuranceRate';
   if(!key)return null;
-  return {kind:'loan',id:p?.id||'',loanId:l.id,key,stage:['remaining','startDate'].includes(key)?1:0,label:'Renseigner '+(R.labels[key]||key).toLowerCase(),reason:'Crédit : '+(R.labels[key]||key)+' à compléter'};
+  return {kind:'loan',id:p?.id||'',loanId:l.id,key,stage:['remaining','startDate'].includes(key)?1:0,label:'Compléter : '+(R.labels[key]||key).toLowerCase(),reason:'Crédit : '+(R.labels[key]||key)+' à compléter'};
  }
  function next(p,loans=[]){
   if(!p)return null;const profile={...p,rooms:p.optimization?.rooms??p.rooms};
   for(let stage=0;stage<stages.length;stage++)for(const key of stages[stage]){
    if(['rooms','dpe'].includes(key)&&!R.housing(profile))continue;
-   if(!R.filled(profile,key))return {kind:'property',id:p.id,key,stage,label:'Renseigner '+R.labels[key].toLowerCase(),reason:R.labels[key]+' manquant : complétez la fiche du bien'};
+   if(!R.filled(profile,key))return {kind:'property',id:p.id,key,stage,label:'Compléter : '+R.labels[key].toLowerCase(),reason:'Information à renseigner : '+R.labels[key].toLowerCase()};
   }
   const linked=loans.filter(l=>l.propertyId===p.id);
   if(!linked.length){
