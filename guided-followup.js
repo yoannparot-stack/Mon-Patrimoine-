@@ -5,7 +5,7 @@
  root.ImmOptimaFollowup=api;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cueClass='io-followup-cue';let queued=false;
- function state(){return api.plan(db.properties,db.loans)}
+ function state(){return api.plan(db.properties,db.loans,db.assets)}
  root.ioFollowupNext=pid=>api.next(db.properties.find(p=>p.id===pid),db.loans);
  root.ioClientNext=p=>api.next(p,db.loans);
  root.ioClientDoNext=pid=>go(root.ioFollowupNext(pid));
@@ -13,7 +13,9 @@
   if(!a)return;
   if(root.ioRentalManagementClose?.()===false)return;
   root.ioClientManageClose?.();
-  if(a.kind==='loan'){
+  if(a.kind==='asset'){
+   root.showPage('finances');root.openAssetForm(a.id);root.ioSimpHighlight?.(document.querySelector('#assetFormWrap form'),a.key);
+  }else if(a.kind==='loan'){
    root.ioFirstUseLoan(a.id||'',a.loanId||null,a.stage||0);
    const form=document.querySelector('#loanFormWrap form');
    if(form)root.ioSimpHighlight?.(form,a.key==='credit'?'initial':a.key);
@@ -36,18 +38,20 @@
  }
  function refresh(){
   queued=false;const s=state();
-  for(const [page,items]of [['immobilier',s.properties],['banque',s.loans]]){
+  for(const [page,items]of [['immobilier',s.properties],['banque',s.loans],['more',s.assets]]){
    const nav=document.querySelector('#nav [data-page="'+page+'"]');
-   cue(nav,items.length,items.length+' dossier(s) à compléter. Ouvrez '+(page==='immobilier'?'Biens':'Banque')+'.');
-   if(nav){nav.setAttribute('aria-label',page==='immobilier'?'Biens':'Banque');if(items.length)nav.dataset.followupCount=String(items.length);else delete nav.dataset.followupCount}
+   cue(nav,items.length,items.length+' dossier(s) à compléter. Ouvrez '+(page==='immobilier'?'Biens':page==='banque'?'Banque':'Plus')+'.');
+   if(nav){nav.setAttribute('aria-label',page==='immobilier'?'Biens':page==='banque'?'Banque':'Plus');if(items.length)nav.dataset.followupCount=String(items.length);else delete nav.dataset.followupCount}
   }
   const box=document.getElementById('ioClientWelcome'),first=s.next;
-  if(box&&first){box.hidden=false;const html=button(first,(db.properties.find(p=>p.id===first.id)?.name||'Crédit')+' · '+first.reason,true);if(box.dataset.followupSignature!==html||!box.querySelector('[data-followup-go]')){box.innerHTML=html;box.dataset.followupSignature=html}}
+  if(box&&first){box.hidden=false;const html=button(first,(db.properties.find(p=>p.id===first.id)?.name||(first.kind==='asset'?'Compte ou placement':'Crédit'))+' · '+first.reason,true);if(box.dataset.followupSignature!==html||!box.querySelector('[data-followup-go]')){box.innerHTML=html;box.dataset.followupSignature=html}}
   for(const card of document.querySelectorAll('#properties [data-property-id]')){
    const a=root.ioFollowupNext(card.dataset.propertyId),old=card.querySelector('.io-property-guided-next');
    cue(old,!!a,a?.reason||'');
    if(old&&a){if(old.textContent!==a.label+' →')old.textContent=a.label+' →'}
   }
+  cue(document.querySelector('#ioMore button[onclick*=finances]'),s.assets.length,'Compléter un compte ou placement');
+  put(document.getElementById('finances'),'ioFollowupSavings',s.assets[0]);
   // The bank tab is an intermediate destination: keep the trail visible there too.
   cue(document.getElementById('bankFinanceTab'),s.loans.length,'Compléter les informations des crédits');
   put(document.getElementById('bankFinancing'),'ioFollowupBank',s.loans[0]);
@@ -60,7 +64,7 @@
   const hub=document.getElementById('ioRentalHub');
   if(hub&&!hub.hidden)put(hub.querySelector('.io-client-tools'),'ioFollowupRentalHub',root.ioFollowupNext(hub.dataset.soloPid));
   // Keep the active stage actionable without moving focus while somebody types.
-  for(const form of document.querySelectorAll('#propertyFormWrap form,#loanFormWrap form')){
+  for(const form of document.querySelectorAll('#propertyFormWrap form,#loanFormWrap form,#assetFormWrap form')){
    form.querySelectorAll('.io-followup-field').forEach(e=>e.classList.remove('io-followup-field'));
    const fields=[...form.querySelectorAll('[data-profile-required],[required]')].filter(e=>e.matches('input,select,textarea')&&e.getClientRects().length&&!e.disabled);
    const missing=fields.find(e=>!String(e.value).trim()||!e.checkValidity());
@@ -111,11 +115,12 @@
   }
   return linked.map(l=>loanNext(l,p)).find(Boolean)||null;
  }
- function plan(properties=[],loans=[]){
+ function plan(properties=[],loans=[],assets=[]){
   const pending=properties.map(p=>next(p,loans)).filter(Boolean);
   const bank=loans.map(l=>loanNext(l,properties.find(p=>p.id===l.propertyId))).filter(Boolean);
   for(const a of pending.filter(a=>a.kind==='loan'))if(!bank.some(b=>a.loanId&&b.loanId===a.loanId))bank.push(a);
-  return {properties:pending.filter(a=>a.kind==='property'),loans:bank,next:pending[0]||bank[0]||null};
+  const savings=assets.map(a=>{const key=!String(a.name||'').trim()?'name':a.value===null||a.value===undefined||String(a.value).trim()===''||!Number.isFinite(Number(a.value))||Number(a.value)<0?'value':null;return key?{kind:'asset',id:a.id,key,label:'Compléter : '+(key==='name'?'nom du placement':'valeur du placement'),reason:'Une information manque dans Épargne'}:null}).filter(Boolean);
+  return {properties:pending.filter(a=>a.kind==='property'),loans:bank,assets:savings,next:pending[0]||bank[0]||savings[0]||null};
  }
  return Object.freeze({next,plan});
 });
