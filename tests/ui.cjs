@@ -49,7 +49,7 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  for(const [kind,name] of [['wealth','02-richesse'],['income','03-revenus'],['yield','04-performance'],['diagnostic','05-diagnostic']]){
  await page.locator('#dashboardGraph article').nth(['wealth','income','yield','diagnostic'].indexOf(kind)).click();
  assert(await page.locator('#ioAnalysisOverlay').isVisible());assert(await page.locator('#ioAnalysisBody svg.io-analysis-plot').isVisible());
- assert((await page.locator('#ioAnalysisTitle').textContent()).includes(({wealth:'Mon patrimoine net',income:'Mes revenus',yield:'Ma performance',diagnostic:'Mon diagnostic'})[kind]));
+ assert((await page.locator('#ioAnalysisTitle').textContent()).includes(({wealth:'Mon patrimoine immobilier net',income:'Mes revenus',yield:'Ma performance',diagnostic:'Mon diagnostic'})[kind]));
  await shot(name);
  await page.locator('#ioAnalysisBody .io-premium-tabs button').nth(1).click();assert.equal(await page.locator('#ioAnalysisBody .io-premium-tabs button').nth(1).getAttribute('aria-pressed'),'true');
  const countBefore=await page.locator('#ioAnalysisBody svg circle').count();await page.locator('#ioAnalysisBody .io-analysis-legend button').first().click();assert((await page.locator('#ioAnalysisBody svg circle').count())<countBefore,'legend toggles data');
@@ -151,7 +151,7 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  // Regression from the user's screenshot: +5000 / +11.1% in one day, no annualized explosion.
  await page.setViewportSize({width:393,height:851});await page.evaluate(()=>{
   const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const date=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');
-  db.properties=[{id:'short',name:'Bien de validation',retainedValue:90000,currentValue:90000,rentHC:500,holder:'Validation'}];db.loans=[{id:'short-loan',propertyId:'short',remaining:40000,initial:45000,payment:200}];db.dashboardSnapshots=[{date,holder:'Tous',net:45000,debt:45000,gross:90000}];db.propertySnapshots=[];
+  db.properties=[{id:'short',name:'Bien de validation',retainedValue:90000,currentValue:90000,rentHC:500,holder:'Validation'}];db.loans=[{id:'short-loan',propertyId:'short',remaining:40000,initial:45000,payment:200}];db.dashboardSnapshots=[{date,holder:'Tous',complete:true,composition:'short',net:45000,debt:45000,gross:90000}];db.propertySnapshots=[];
   document.getElementById('ioHolderFilter').value='Tous';document.getElementById('dashboardHolder').value='Tous';renderDashboard();immoptimaOpenAnalysis('wealth');
  });
  assert.equal(await page.locator('#ioAnalysisBody .io-footer-stats > div').nth(2).locator('b').textContent(),'—');
@@ -206,7 +206,7 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  // Empty/undated/negative cases keep the help visible and do not invent curves.
  await page.evaluate(()=>{db.properties=[{id:'qa-empty-property',name:'Bien sans dates',holder:'Détenteur',retainedValue:90000,rentHC:0,ownerCharges:120}];db.loans=[];db.propertySnapshots=[];immoptimaOpenPropertyDetail('qa-empty-property')});await page.waitForTimeout(120);assert(await page.locator('#ioPropertyDetailOverlay .io-analysis-empty').isVisible());assert(await page.evaluate(()=>{const o=document.getElementById('ioPropertyDetailOverlay');return o.scrollHeight<=o.clientHeight+1}));await page.evaluate(()=>immoptimaClosePropertyDetail());
  await page.evaluate(data=>{db=data;renderAll();showPage('dashboard')},fixture());
- assert((await page.locator('#dashboardGraph .io-tile-title').first().textContent()).includes('MON PATRIMOINE NET'));
+ assert((await page.locator('#dashboardGraph .io-tile-title').first().textContent()).includes('MON PATRIMOINE IMMOBILIER NET'));
  await page.evaluate(()=>immoptimaOpenAnalysis('wealth'));assert((await page.locator('#ioAnalysisTitle').textContent()).includes('Mon patrimoine net'));assert(await page.getByRole('button',{name:'Récap',exact:true}).isVisible());await page.evaluate(()=>immoptimaCloseAnalysis());
  qaStage='Market C keeps matched financial scope, a vertical portfolio list and explicit unknown/error states.';console.log(qaStage);
  // Market C keeps matched financial scope, a vertical portfolio list and explicit unknown/error states.

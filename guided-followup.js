@@ -103,14 +103,14 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(R,PropertyFirst){
  'use strict';
  const stages=[['name','holder','type','address','surface','rooms'],['acquisitionDate','purchase','notary','works','furniture','otherCost','retainedValue'],['rentHC','recoverable','ownerCharges','tax','pno','otherMonthly','occupancy','dpe']];
- function loanNext(l,p){
+ function loanNext(l,p){if(l.closed===true)return null;
   let key=!p?'propertyId':['initial','years','rate','remaining','startDate'].find(k=>!R.filled(l,k));
   if(!key&&!(R.filled(l,'payment')&&Number(l.payment)>0)&&!R.filled(l,'insuranceAmount')&&!R.filled(l,'insuranceRate'))key='insuranceRate';
   if(!key)return null;
   return {kind:'loan',id:p?.id||'',loanId:l.id,key,stage:['remaining','startDate'].includes(key)?1:0,label:'Compléter : '+(R.labels[key]||key).toLowerCase(),reason:'Crédit : '+(R.labels[key]||key)+' à compléter'};
  }
  function next(p,loans=[]){
-  if(!p)return null;const setup=PropertyFirst?.next(p,loans);if(setup)return setup;const profile={...p,rooms:p.optimization?.rooms??p.rooms};
+  if(!p||p.archived)return null;const setup=PropertyFirst?.next(p,loans);if(setup)return setup;const profile={...p,rooms:p.optimization?.rooms??p.rooms};
   for(let stage=0;stage<stages.length;stage++)for(const key of stages[stage]){
    if(['rooms','dpe'].includes(key)&&!R.housing(profile))continue;if(p.onboardingFlow==='property-first'&&['personal','vacant'].includes(p.onboardingRentalStatus)&&['rentHC','recoverable','ownerCharges','tax','pno','otherMonthly','occupancy','dpe'].includes(key))continue;
    if(!R.filled(profile,key))return {kind:'property',id:p.id,key,stage,label:'Compléter : '+R.labels[key].toLowerCase(),reason:'Information à renseigner : '+R.labels[key].toLowerCase()};
