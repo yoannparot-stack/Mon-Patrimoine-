@@ -66,8 +66,8 @@
   // Keep the active stage actionable without moving focus while somebody types.
   for(const form of document.querySelectorAll('#propertyFormWrap form,#loanFormWrap form,#assetFormWrap form')){
    form.querySelectorAll('.io-followup-field').forEach(e=>e.classList.remove('io-followup-field'));
-   const fields=[...form.querySelectorAll('[data-profile-required],[required]')].filter(e=>e.matches('input,select,textarea')&&e.getClientRects().length&&!e.disabled);
-   const missing=fields.find(e=>!String(e.value).trim()||!e.checkValidity());
+   const fields=[...form.querySelectorAll('[data-profile-required="true"],[required]')].filter(e=>e.matches('input,select,textarea')&&e.getClientRects().length&&!e.disabled);
+   const missing=fields.find(e=>e.classList.contains('io-missing-target'))||fields.find(e=>!String(e.value).trim()||!e.checkValidity());
    if(missing)missing.closest('.field')?.classList.add('io-followup-field');
   }
  }
