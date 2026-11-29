@@ -246,6 +246,7 @@ jobs:
           npx playwright install --with-deps chromium
           set +e
           node tests/audit-integration-ui.cjs
+          audit_status=$?
           node tests/property-first-ui.cjs
           property_first_status=$?
           node tests/ui.cjs
@@ -270,7 +271,7 @@ jobs:
           documents_status=$?
           node tests/guided-followup-ui.cjs
           followup_status=$?
-          exit $((property_first_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
+          exit $((audit_status || property_first_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
       - name: Upload browser verification
         if: always()
         uses: actions/upload-artifact@v4
