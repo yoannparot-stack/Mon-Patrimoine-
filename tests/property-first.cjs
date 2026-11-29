@@ -10,3 +10,5 @@ const reviewed={...prepared,rentalManagement:{dossier,payments:[{month:'2026-11'
 for(const status of ['vacant','personal']){const p={...identified,onboardingRentalStatus:status};assert.equal(P.next(p),null);assert(!['rentHC','recoverable','occupancy','dpe','ownerCharges','tax','pno','otherMonthly'].includes(G.next(p).key),'non-rental client is not pushed into tenant data')}
 assert.equal(P.next({...identified,onboardingRentalStatus:'later'}).kind,'context');assert.equal(P.next({...base,onboardingFlow:undefined}),null,'existing portfolios keep their existing route');
 const snapshot=JSON.stringify(prepared);P.next(prepared);assert.equal(JSON.stringify(prepared),snapshot);console.log('PASS property-first: identity before tenancy, tenancy before receipts and finances; vacant/personal/later, zero review, existing accounts and immutable data');
+
+assert.equal(P.next({...prepared,rentalManagement:{dossier,payments:{invalid:true}}},[],'2026-11').kind,'payment');const J=require('../client-journey.js');assert.equal(J.monthState([rented]).rows.length,0,'do not expose a payment shortcut before tenancy is prepared');assert.equal(J.monthState([prepared]).rows.length,1);
