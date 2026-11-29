@@ -207,7 +207,7 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  await page.evaluate(()=>{db.properties=[{id:'qa-empty-property',name:'Bien sans dates',holder:'Détenteur',retainedValue:90000,rentHC:0,ownerCharges:120}];db.loans=[];db.propertySnapshots=[];immoptimaOpenPropertyDetail('qa-empty-property')});await page.waitForTimeout(120);assert(await page.locator('#ioPropertyDetailOverlay .io-analysis-empty').isVisible());assert(await page.evaluate(()=>{const o=document.getElementById('ioPropertyDetailOverlay');return o.scrollHeight<=o.clientHeight+1}));await page.evaluate(()=>immoptimaClosePropertyDetail());
  await page.evaluate(data=>{db=data;renderAll();showPage('dashboard')},fixture());
  assert((await page.locator('#dashboardGraph .io-tile-title').first().textContent()).includes('MON PATRIMOINE IMMOBILIER NET'));
- await page.evaluate(()=>immoptimaOpenAnalysis('wealth'));assert((await page.locator('#ioAnalysisTitle').textContent()).includes('Mon patrimoine net'));assert(await page.getByRole('button',{name:'Récap',exact:true}).isVisible());await page.evaluate(()=>immoptimaCloseAnalysis());
+ await page.evaluate(()=>immoptimaOpenAnalysis('wealth'));assert((await page.locator('#ioAnalysisTitle').textContent()).includes('Mon patrimoine immobilier net'));assert(await page.getByRole('button',{name:'Récap',exact:true}).isVisible());await page.evaluate(()=>immoptimaCloseAnalysis());
  qaStage='Market C keeps matched financial scope, a vertical portfolio list and explicit unknown/error states.';console.log(qaStage);
  // Market C keeps matched financial scope, a vertical portfolio list and explicit unknown/error states.
  await page.evaluate(()=>{db.properties=[];marketStatus('Aucun bien à analyser.','warn')});
