@@ -58,7 +58,7 @@ await property.locator('[data-profile-next]').click();
 await page.waitForSelector('[data-property-continue]');
 assert((await page.locator('[data-property-continue]').textContent()).includes('dossier'));
 await page.locator('[data-property-continue]').click();
-const dossier=page.locator('#rmDossierForm');
+const dossier=page.locator('#rmDossierForm');assert.equal(await page.locator('[data-rental-optional]').getAttribute('open'),null,'only the useful identity fields are shown first');
 for(const[k,v]of Object.entries({ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive du bailleur',tenantName:'Locataire fictif',address:'Adresse fictive du logement'}))await dossier.locator('[name='+k+']').fill(v);
 await dossier.locator('button.primary').click();
 await page.waitForFunction(()=>db.properties[0].rentalManagement?.dossier?.tenantName==='Locataire fictif');
