@@ -245,6 +245,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
           set +e
           node tests/customer-documents-v63.cjs
           customer_documents_status=$?
