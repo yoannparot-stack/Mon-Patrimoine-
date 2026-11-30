@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),P=require('../property-first.js'),G=require('../guided-followup.js');
 const base={id:'p',name:'Studio fictif',holder:'Propriétaire fictif',onboardingFlow:'property-first',onboardingRentalStatus:'rented',guidanceEnteredFields:['name','holder']};
 assert.equal(P.next(base).goal,'setupIdentity');
-const identified={...base,type:'Appartement',address:'Adresse fictive',guidanceEnteredFields:['name','holder','type','address']};assert.equal(P.next(identified).goal,'setupRent');
+const identified={...base,type:'Appartement',address:'Adresse fictive',surface:20,rooms:1,guidanceEnteredFields:['name','holder','type','address','surface','rooms']};assert.equal(P.next(identified).kind,'rental');
 const rented={...identified,rentHC:500,recoverable:0,guidanceEnteredFields:[...identified.guidanceEnteredFields,'rentHC','recoverable']};assert.equal(P.next(rented).kind,'rental');
 const dossier={ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive',tenantName:'Locataire fictif',address:'Adresse fictive'};
 const prepared={...rented,rentalManagement:{dossier,payments:[]}};assert.equal(P.next(prepared,[],'2026-11').kind,'payment');

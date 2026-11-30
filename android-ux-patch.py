@@ -5,6 +5,9 @@ s=java.read_text()
 anchor='        webView.setBackgroundColor(Color.WHITE);'
 assert anchor in s
 s=s.replace(anchor,anchor+'''
+        // Bundled HTML/JS must reflect the newly installed APK. Do not clear DOM storage.
+        webView.clearCache(true);
+        webView.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);
         // Debugging is restricted to debuggable APKs; used by the emulator QA job.
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         getWindow().setStatusBarColor(Color.WHITE);
