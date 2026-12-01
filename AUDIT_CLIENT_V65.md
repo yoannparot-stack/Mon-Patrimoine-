@@ -16,7 +16,7 @@ Reprise de la référence V63 personnelle / V64 client, le 1er décembre 2026. V
 
 ## Recette réalisée avant compilation
 
-- 29 suites de contrôles métier, calculs, imports, accès, documents, crédits, épargne, guidage et optimisation : réussies.
+- 28 suites de contrôles métier, calculs, imports, accès, documents, crédits, épargne, guidage et optimisation : réussies.
 - 9 suites navigateur sur la candidate client sans déblocage personnel : réussies. Première ouverture, logement avant loyers, reprise de brouillon, paiement, versements fractionnés, correction, changement de locataire, historique, périodes, signatures, sauvegarde JSON réelle et restauration, refus d’accès, offre et absence d’achat automatique.
 - PDF réellement générés et texte extrait : périodes complètes, départ anticipé, avis indépendant et régularisation des charges. Journal de paiements inchangé après les ajustements d’export.
 - Formats mobiles 320, 393 et 430 px couverts dans les suites concernées. Captures relues : démarrage, étape suivante, documents et suivi.
