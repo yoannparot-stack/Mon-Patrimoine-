@@ -28,3 +28,5 @@ state=A.monthState([p({rentalManagement:{...splitData,payments:[splitData.paymen
 state=A.monthState([p({rentalManagement:{...splitData,payments:[splitData.payments[0],{...splitData.payments[1],paid:0,confirmed:false,paymentDate:''}]}})],splitNow);assert.equal(state.rows[0].state,'partial','a paid tenancy does not hide an unpaid one');
 assert.equal(JSON.stringify(splitData),snapshot);
 console.log('PASS tenant change: independent periods, incomplete review, duplicate scope, separate documents and preserved data');
+
+const archivedInput=p({archived:true,rentalManagement:{payments:[full]}}),archivedSnapshot=JSON.stringify(archivedInput);state=A.monthState([archivedInput],now);assert.equal(state.rows.length,0);assert.equal(state.complete,false);assert.equal(JSON.stringify(archivedInput),archivedSnapshot);state=A.monthState([archivedInput,p({id:"active"})],now);assert.deepEqual(state.rows.map(r=>r.id),["active"]);assert.equal(A.monthState([{...archivedInput,archived:false}],now).rows.length,1);
