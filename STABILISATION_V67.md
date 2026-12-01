@@ -30,3 +30,15 @@ La candidate doit être compilée et vérifiée dans la chaîne Android avant li
 La V67 personnelle est destinée au téléphone principal du titulaire. La V68 client s’utilise sur un appareil de test distinct : même identifiant Android, droits commerciaux conservés. Une sauvegarde précède la mise à jour ; aucune désinstallation n’est nécessaire.
 
 Cette étape ne publie pas l’application, n’active ni achats ni nouveau service payant et ne modifie pas les modalités d’assistance par e-mail. Les validations opérationnelles déjà rapportées par le titulaire et les preuves automatisées de cette passe restent identifiées séparément.
+
+## Validation finale de la candidate
+
+La chaîne https://github.com/yoannparot-stack/Mon-Patrimoine-/actions/runs/46762991059 est entièrement réussie : compilation, règles cloud, scénarios complets de la personnelle sur Android 14 / API 34 et Android 16 / API 36, installation et démarrage natifs de la bêta client sur ces deux API. Les parcours client détaillés sont contrôlés dans le navigateur mobile. Les douze cas de stabilisation passent dans les deux variantes, ainsi que les 28 suites métier et les suites de régression existantes.
+
+Source applicative compilée : `2e2883cff6f3a28384b940a6ae178401973efa61`. Les 25 fichiers applicatifs personnels et les 30 fichiers de préparation client sont identiques aux sources de la candidate dans les APK/AAB. Le certificat de signature persistant est conservé : `FED154B7A4201230DABE6C08D1365D471D62464DBBC596CA37C383479CBBEE35`.
+
+- ImmOptima-Test-v67.apk — 8033878 octets — SHA-256 `3c9a3b23ad50076b2e00b287cb9d8d4d44d6e880e72f2444ce0eb70a513796ab`.
+- ImmOptima-Client-Beta-v68.apk — 6525835 octets — SHA-256 `cc619fd4ffc3dcb34bb770bd47c62aa0fd598a20ce9d90348d4d5bf127106b47`.
+- ImmOptima-Beta-Google-Play-v68.aab — 6424853 octets — SHA-256 `a85ffb2ad22f789d6481be986ca7eafe4872a143fdff334d64a3e1669bab6d4c`.
+
+Les APK installées par la recette sont les fichiers de cette compilation. Les simulations d’accès et de stockage restent distinguées de la validation de l’étape 2 annoncée par le titulaire. La candidate n’est pas publiée sur Google Play.
