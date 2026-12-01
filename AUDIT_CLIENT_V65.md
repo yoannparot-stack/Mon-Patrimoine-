@@ -11,7 +11,6 @@ Reprise de la référence V63 personnelle / V64 client, le 1er décembre 2026. V
 | Pour un bien vacant ou personnel, les dépenses pouvaient disparaître du guidage alors qu’elles sont nécessaires au bilan. | Le guidage continue vers charges, taxe foncière, assurance et autres dépenses. Les loyers et le taux d’occupation restent exclus de ces parcours. |
 | La confirmation d’un bien personnel présentait encore les étapes dossier locatif et paiements. | Les étapes affichées suivent la situation : loué, vacant, personnel ou à préciser. |
 | Un DPE facultatif invalide était accepté lors de l’ajout. | Une valeur renseignée doit être comprise entre A et G ; une valeur inconnue peut rester vide. La saisie en minuscule est normalisée. |
-
 | Une confirmation de quittance pouvait rester visible lors de l’ouverture rapide d’une régularisation ou d’une copie. | Le message temporaire est remplacé par le nom du document effectivement affiché : quittance, reçu, avis ou régularisation. |
 
 ## Recette réalisée avant compilation
