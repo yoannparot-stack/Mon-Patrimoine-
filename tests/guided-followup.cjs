@@ -20,3 +20,9 @@ const before=JSON.stringify([minimal,complete,credit]);A.plan([minimal,complete]
 console.log('Guided follow-up: missing property/credit paths, explicit zero, paid rent, distinct records and completion passed');
 
 assert.equal(A.plan([],[],[{id:'a',name:'Livret',value:0}]).next,null);assert.equal(A.plan([],[],[{id:'a',name:'Livret',value:''}]).next.key,'value');assert.equal(A.plan([],[],[{id:'a',name:'',value:0}]).next.key,'name');
+
+for(const status of ['vacant','personal']){
+ const p={...complete,onboardingFlow:'property-first',onboardingRentalStatus:status,isMainResidence:status==='personal',rentHC:'',recoverable:'',occupancy:''};
+ for(const field of ['ownerCharges','tax','pno','otherMonthly'])assert.equal(A.next({...p,[field]:''}).key,field,'non-rental expenses remain part of the completion trail');
+ assert.equal(A.next(p),null,'no rent or occupancy is required for a non-rental property');
+}

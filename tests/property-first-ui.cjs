@@ -34,6 +34,7 @@ await page.locator('[data-solo-next]').click();
 assert.equal(await form.locator('[name=rentHC]').isVisible(),false,'no rent requested before the situation is chosen');
 await form.locator('[name=onboardingRentalStatus]').selectOption('rented');
 assert.equal(await form.locator('[name=rentHC]').count(),0);assert.equal(await form.locator('[name=type]').inputValue(),'');await form.locator('[name=type]').selectOption('Appartement');await form.locator('[name=address]').fill('Adresse fictive du logement');await form.locator('[name=surface]').fill('24');await form.locator('[name=rooms]').fill('1');
+await form.locator('details summary').click();await form.locator('[name=dpe]').fill('Z');await page.locator('[data-solo-next]').click();assert((await page.locator('[data-solo-error]').textContent()).includes('DPE de A à G'));assert.equal(await page.evaluate(()=>db.properties.length),0,'invalid optional DPE does not create a property');await form.locator('[name=dpe]').fill('d');
 await page.locator('[data-solo-next]').click();
 await page.waitForSelector('[data-property-continue]');
 assert.equal(await page.locator('.solo-result').count(),0);
@@ -107,6 +108,7 @@ save();
 showPage('dashboard')},status);
 assert.equal(await page.evaluate(()=>ImmOptimaJourney.monthState(db.properties).rows.length),0);
 assert(!['rental','payment'].includes(await page.evaluate(()=>ioClientNext(db.properties[0])?.kind)));
+await page.evaluate(()=>ioPropertyWelcome(db.properties[0].id));const pathText=await page.locator('.io-property-path').textContent();assert(pathText.includes('dépenses'));if(status==='personal')assert(!/locataire|loyers|paiements reçus/.test(pathText));await page.locator('[data-property-later]').click();
 }
  for(const width of [320,393,430]){await page.setViewportSize({width,height:851});
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}assert.deepEqual(errors,[]);

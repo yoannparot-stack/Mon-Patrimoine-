@@ -112,7 +112,7 @@
  function next(p,loans=[]){
   if(!p||p.archived)return null;const setup=PropertyFirst?.next(p,loans);if(setup)return setup;const profile={...p,rooms:p.optimization?.rooms??p.rooms};
   for(let stage=0;stage<stages.length;stage++)for(const key of stages[stage]){
-   if(['rooms','dpe'].includes(key)&&!R.housing(profile))continue;if(p.onboardingFlow==='property-first'&&['personal','vacant'].includes(p.onboardingRentalStatus)&&['rentHC','recoverable','ownerCharges','tax','pno','otherMonthly','occupancy','dpe'].includes(key))continue;
+   if(['rooms','dpe'].includes(key)&&!R.housing(profile))continue;if(p.onboardingFlow==='property-first'&&['personal','vacant'].includes(p.onboardingRentalStatus)&&['rentHC','recoverable','occupancy'].includes(key))continue;
    if(!R.filled(profile,key))return {kind:'property',id:p.id,key,stage,label:'Compléter : '+R.labels[key].toLowerCase(),reason:'Information à renseigner : '+R.labels[key].toLowerCase()};
   }
   const linked=loans.filter(l=>l.propertyId===p.id);

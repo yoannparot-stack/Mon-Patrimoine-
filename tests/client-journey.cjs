@@ -18,3 +18,13 @@ console.log('PASS client journey: missing versus partial/zero/confirmed, duplica
 state=A.monthState([p({occupancy:0,guidanceEnteredFields:['name','type','rentHC']})],now);assert.equal(state.rows.length,1,'an unentered occupancy converted to zero is not a declaration of vacancy');
 
 state=A.monthState([p({type:'Parking',rentHC:50})],now);assert.equal(state.rows.length,1,'rented parking is included in the monthly follow-up');
+
+// A tenant change can produce two valid, independent rent periods in one month.
+const splitMonth='2026-11',splitNow=new Date(2026,10,20),splitData={occupations:[{id:'old',start:'2026-01-01',end:'2026-11-14'},{id:'new',start:'2026-11-15',end:''}],payments:[{...full,month:splitMonth,id:'nov-old',occupationId:'old',periodStart:'2026-11-01',periodEnd:'2026-11-14',paymentDate:'2026-11-05'},{...full,month:splitMonth,id:'nov-new',occupationId:'new',periodStart:'2026-11-15',periodEnd:'2026-11-30',paymentDate:'2026-11-16'}]};
+const snapshot=JSON.stringify(splitData);
+state=A.monthState([p({rentalManagement:splitData})],splitNow);assert(state.complete,'distinct fully paid tenancies are not duplicate imports');assert.equal(state.rows[0].documentReady,false,'two receipts cannot be merged');
+state=A.monthState([p({rentalManagement:{...splitData,payments:splitData.payments.slice(0,1)}})],splitNow);assert.equal(state.rows[0].state,'unknown','a missing new tenancy is not marked paid');
+state=A.monthState([p({rentalManagement:{...splitData,payments:[splitData.payments[0],{...splitData.payments[0],id:'different-id'}]}})],splitNow);assert.equal(state.rows[0].state,'invalid','different IDs cannot hide duplicate tenancy/month entries');
+state=A.monthState([p({rentalManagement:{...splitData,payments:[splitData.payments[0],{...splitData.payments[1],paid:0,confirmed:false,paymentDate:''}]}})],splitNow);assert.equal(state.rows[0].state,'partial','a paid tenancy does not hide an unpaid one');
+assert.equal(JSON.stringify(splitData),snapshot);
+console.log('PASS tenant change: independent periods, incomplete review, duplicate scope, separate documents and preserved data');

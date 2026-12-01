@@ -12,3 +12,7 @@ assert.equal(P.next({...identified,onboardingRentalStatus:'later'}).kind,'contex
 const snapshot=JSON.stringify(prepared);P.next(prepared);assert.equal(JSON.stringify(prepared),snapshot);console.log('PASS property-first: identity before tenancy, tenancy before receipts and finances; vacant/personal/later, zero review, existing accounts and immutable data');
 
 assert.equal(P.next({...prepared,rentalManagement:{dossier,payments:{invalid:true}}},[],'2026-11').kind,'payment');const J=require('../client-journey.js');assert.equal(J.monthState([rented]).rows.length,0,'do not expose a payment shortcut before tenancy is prepared');assert.equal(J.monthState([prepared]).rows.length,1);
+
+const twoTenants={...prepared,rentalManagement:{dossier,occupations:[{id:'a',start:'2026-11-01',end:'2026-11-14'},{id:'b',start:'2026-11-15',end:''}],payments:[{month:'2026-11',occupationId:'a',rent:200,charges:0,paid:0,paymentDate:'',confirmed:false},{month:'2026-11',occupationId:'b',rent:300,charges:0,paid:0,paymentDate:'',confirmed:false}]}};
+assert.equal(P.next(twoTenants,[],'2026-11'),null,'two explicitly reviewed tenancies do not trap the setup');
+assert.equal(P.next({...twoTenants,rentalManagement:{...twoTenants.rentalManagement,payments:twoTenants.rentalManagement.payments.slice(0,1)}},[],'2026-11').kind,'payment');
