@@ -1,6 +1,6 @@
 # ImmOptima — parcours de test
 
-Dossier préparé le 18 novembre 2026. À remettre après ouverture effective du canal de test et vérification des services annoncés. Ce document n'envoie aucune invitation et ne démarre aucun délai Google Play.
+Consignes actualisées le 2 décembre 2026. À remettre après ouverture effective du canal de test et vérification des services annoncés. Ce document n'envoie aucune invitation et ne démarre aucun délai Google Play.
 
 ## Avant de commencer
 
@@ -11,7 +11,7 @@ Dossier préparé le 18 novembre 2026. À remettre après ouverture effective du
 
 ## 1. Obtenir un premier bilan en quelques minutes
 
-Choisissez Découverte, puis ajoutez un logement fictif. Nom : « Logement de démonstration ». Détenteur : « Bailleur fictif ». Adresse : « Adresse fictive pour test ».
+Choisissez Découverte, puis ajoutez un logement fictif en commençant par son identité, son adresse, son type, ses caractéristiques et sa situation. Complétez ensuite les montants utiles au bilan. Nom : « Logement de démonstration ». Détenteur : « Bailleur fictif ». Adresse : « Adresse fictive pour test ».
 
 | Montant | Valeur |
 |---|---:|
@@ -31,8 +31,8 @@ Vérifiez aussi qu'une taxe foncière laissée inconnue reste signalée : aucun 
 1. Dans le dossier du logement, renseignez « Bailleur fictif », « Adresse fictive bailleur », « Locataire fictif », « Adresse fictive logement », puis enregistrez le dossier.
 2. Pour le mois en cours, saisissez 650 € de loyer HC, 30 € de charges et 680 € réellement encaissés fictivement, avec la date du jour et la confirmation d'encaissement.
 3. Préparez la quittance : les coordonnées, la période et les montants doivent correspondre à la saisie. Testez l'enregistrement en PDF sur votre appareil, sans envoi à un locataire réel.
-4. Sur une autre période fictive, un paiement de 400 € sur 680 € dus doit produire un **reçu partiel**, avec 280 € restant dus, jamais une quittance intégrale.
-5. Pour tester la correction V49 : enregistrez un paiement avec un dossier encore incomplet, complétez ensuite le dossier et préparez la quittance. L'application doit demander confirmation avant d'actualiser les coordonnées de ce paiement. Refuser doit conserver ses anciennes données.
+4. Avec un essai actif ou le Premium pour une autre période fictive, un paiement de 400 € sur 680 € dus doit produire un **reçu partiel**, avec 280 € restant dus, jamais une quittance intégrale.
+5. Pour vérifier la reprise du dossier : enregistrez un paiement avec un dossier encore incomplet, complétez ensuite le dossier et préparez la quittance. L'application doit demander confirmation avant d'actualiser les coordonnées de ce paiement. Refuser doit conserver ses anciennes données.
 6. S'il manque une coordonnée, touchez son indication rouge : le bon champ doit s'ouvrir. Les éléments de la liste des diagnostics ne sont pas tous des prérequis à la quittance.
 
 ## 3. Sauvegarder et récupérer
@@ -58,3 +58,9 @@ Sur les pages principales et les formulaires : bouton Retour Android, lisibilit�
 Écrivez à **immoptima12@gmail.com** avec la version, l'étape, le résultat attendu et le résultat observé. Masquez noms, adresses, montants privés et identifiants dans les captures. Une capture de données fictives suffit généralement.
 
 Question finale : « Quelle action vous a été utile dès le premier bien, et qu'est-ce qui vous empêcherait de revenir le mois prochain ? »
+
+## Guide et assistance intégrés à la prochaine version
+
+Depuis Besoin d’aide, ouvrez Guide de démarrage ou Questions fréquentes. Ces textes sont préparés dans les sources de l’étape 5 ; les APK V69/V70 déjà livrées ne les incluent pas. Vérifiez la consultation hors connexion, la lisibilité, le bouton Retour et l’ouverture du brouillon d’e-mail sans envoi automatique. Le récapitulatif annuel est également accessible par la recherche.
+
+Supports : `docs/assistance/DEMARRAGE-RAPIDE.md` et `docs/assistance/FAQ-CLIENT.md`.
