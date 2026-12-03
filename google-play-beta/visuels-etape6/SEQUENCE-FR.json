@@ -1,0 +1,22 @@
+{
+  "status": "propositions_pour_revue_non_publiees",
+  "sourceCommit": "70b802634bd1062926103f89ce9f4780c4ebcd51",
+  "brandReference": "Maquette commerciale jointe par le titulaire le 3 décembre 2026",
+  "palette": ["#06233e", "#00bfe0", "#00d6a0", "#ffffff"],
+  "mainSignature": "Un seul outil pour tout votre patrimoine",
+  "screens": [
+    {"file":"01-dashboard.png","title":"Votre patrimoine. Enfin une vue claire.","subtitle":"Biens, crédits, revenus : les chiffres essentiels réunis.","alt":"Tableau de bord ImmOptima : patrimoine net, revenus, rendement et crédit remboursé, avec données fictives."},
+    {"file":"02-bien.png","title":"Chaque bien. Les bons chiffres.","subtitle":"Valeur, crédit, loyers et dépenses dans une même fiche.","alt":"Fiche d’un logement fictif dans ImmOptima avec les principaux indicateurs et les onglets de détail."},
+    {"file":"03-documents.png","title":"Vos loyers suivis. Vos documents prêts.","subtitle":"Quittances, avis et régularisations à vérifier avant remise.","alt":"Aperçu d’une quittance ImmOptima avec une période complète et des parties fictives."},
+    {"file":"04-banque.png","title":"Votre dossier bancaire. Déjà structuré.","subtitle":"Une synthèse lisible, prête à partager.","alt":"Synthèse bancaire ImmOptima affichant les loyers, crédits et indicateurs d’un patrimoine fictif."},
+    {"file":"05-optimisation.png","title":"Votre loyer. Un potentiel à étudier.","subtitle":"Comparez les scénarios, gardez la décision.","alt":"Optimisation ImmOptima présentant un scénario locatif simulé et indicatif pour un studio de démonstration."},
+    {"file":"06-aide.png","title":"Un premier bien. Vous êtes guidé.","subtitle":"Démarrage, recherche et réponses aux questions courantes.","alt":"Guide et questions fréquentes d’ImmOptima, consultables hors connexion."}
+  ],
+  "notes": [
+    "Données fictives uniquement. État Premium simulé dans le navigateur pour représenter les écrans multi-biens.",
+    "Les captures sources sont des rendus de Chromium mobile, pas des captures Android installées via Play.",
+    "Les planches générées sont des maquettes commerciales à relire, distinctes des captures sources fidèles.",
+    "Aucun APK, AAB, achat ou dépôt Google Play généré ou activé.",
+    "L’export des visuels finaux destinés à publier devra conserver les écrans exacts du futur binaire validé."
+  ]
+}
