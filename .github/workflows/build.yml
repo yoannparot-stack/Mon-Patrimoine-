@@ -249,6 +249,7 @@ jobs:
           sudo apt-get install -y poppler-utils
           set +e
           node tests/rental-arrears-ui.cjs
+          arrears_status=$?
           node tests/customer-documents-v63.cjs
           customer_documents_status=$?
           node tests/pdf-isolation-ui.cjs
@@ -283,7 +284,7 @@ jobs:
           documents_status=$?
           node tests/guided-followup-ui.cjs
           followup_status=$?
-          exit $((customer_documents_status || pdf_isolation_status || audit_status || property_first_status || stabilization_status || help_guide_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
+          exit $((arrears_status || customer_documents_status || pdf_isolation_status || audit_status || property_first_status || stabilization_status || help_guide_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
       - name: Upload browser verification
         if: always()
         uses: actions/upload-artifact@v4
