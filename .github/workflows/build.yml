@@ -225,7 +225,6 @@ jobs:
           node tests/landlord.cjs
           node tests/rental-management.cjs
           node tests/rental-arrears.cjs
-          node tests/rental-arrears-ui.cjs
           node tests/document-design.cjs
           node tests/access.cjs
           node tests/trial-callback.cjs
@@ -249,6 +248,7 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/rental-arrears-ui.cjs
           node tests/customer-documents-v63.cjs
           customer_documents_status=$?
           node tests/pdf-isolation-ui.cjs
