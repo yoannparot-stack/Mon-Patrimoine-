@@ -141,7 +141,7 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  qaStage='All four cards and the navigation must fit on ONE screen, including a short phone.';console.log(qaStage);
  // All four cards and the navigation must fit on ONE screen, including a short phone.
  for(const [width,height] of [[320,568],[360,640],[393,740],[412,780],[430,932]]){
-  await page.setViewportSize({width,height});await page.evaluate(()=>{showPage('dashboard');renderAll()});await page.waitForTimeout(100);
+  await page.setViewportSize({width,height});await page.evaluate(()=>{showPage('dashboard');renderAll()});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const geometry=await page.evaluate(()=>{const nav=document.getElementById('nav').getBoundingClientRect();const tiles=[...document.querySelectorAll('#dashboardGraph article')];return {height:innerHeight,scrollHeight:document.documentElement.scrollHeight,navTop:nav.top,tiles:tiles.map(t=>({top:t.getBoundingClientRect().top,bottom:t.getBoundingClientRect().bottom,content:[...t.querySelectorAll('.io-tile-title,.io-caption,.io-hero,.io-delta')].map(e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom}))}))}});
   assert(geometry.scrollHeight<=height+1,'dashboard vertical overflow '+width+'x'+height+': '+JSON.stringify(geometry));
   for(const tile of geometry.tiles){assert(tile.bottom<=geometry.navTop+1,'tile hidden under nav');for(const content of tile.content)assert(content.top>=tile.top-1&&content.bottom<=tile.bottom+1,'card text clipped '+width+'x'+height+': '+JSON.stringify(tile));}

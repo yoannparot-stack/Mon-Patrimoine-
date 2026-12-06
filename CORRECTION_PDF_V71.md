@@ -24,3 +24,9 @@ La recette Android est renforcée : les deux types de pièces sont enregistrés 
 - https://developer.android.com/reference/android/webkit/WebView#createPrintDocumentAdapter(java.lang.String)
 
 Les maquettes commerciales restent à revoir séparément. La génération demandée intègre les sources existantes, dont le guide client de l’étape 5. Aucun achat ni service de production supplémentaire n’est activé.
+
+## Date d’établissement demandée pendant la correction
+
+Le champ « Date d’établissement » est maintenant modifiable dans la préparation du document, avec la date du jour proposée pour une nouvelle pièce. Appliquer une autre date ne modifie ni le mois/période ni les mouvements d’encaissement. Une date invalide est refusée et toute signature est retirée si la date change, afin de signer le document réellement exporté. Les copies volontairement conservées reprennent cette date. La date personnalisée est vérifiée dans le PDF final navigateur et dans la recette Android native.
+
+Un contrôle de mise en page a révélé une assertion exécutée avant la fin des deux frames de rendu sur la machine de compilation. L’attente fixe de 100 ms du test est remplacée par une attente des frames ; les assertions de géométrie restent identiques. Aucun assouplissement de l’objectif d’affichage sur un écran.
