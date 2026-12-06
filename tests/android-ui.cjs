@@ -59,9 +59,10 @@ const adb=(...args)=>cp.execFileSync('adb',args,{encoding:'utf8'}).trim(),wait=m
  const saveNativePDF=async(name,expected)=>{
   const before=await evaluate('JSON.stringify(db)'),oldFiles=new Set(exportedFiles());
   await evaluate("document.getElementById('bankPdfReport').textContent='BANK_SENTINEL_NEVER_PRINT';document.querySelector('[data-rm-pdf]').click();true");
+  const destination=await nativeNode(/resource-id="com.android.printspooler:id\/destination_spinner"/,'destination');if(!uiNodes().some(n=>/text="Save as PDF"/.test(n))){tapNative(destination);tapNative(await nativeNode(/text="Save as PDF"/,'pdf-destination'))}
   tapNative(await nativeNode(/resource-id="com.android.printspooler:id\/print_button"/,'print-button'));
   tapNative(await nativeNode(/resource-id="[^"]*:id\/action_menu_save"|text="SAVE"|text="Save"/,'save-button'));
-  let saved;for(let i=0;i<40;i++){saved=exportedFiles().find(n=>!oldFiles.has(n));if(saved)break;await wait(500)}assert(saved,'PDF really saved on Android');
+  let saved;for(let i=0;i<40;i++){saved=exportedFiles().find(n=>!oldFiles.has(n));if(saved)break;await wait(500)}assert(saved,'PDF really saved on Android');let lastSize=0,stable=0;for(let i=0;i<60;i++){let size=0;try{size=Number(adb('shell','stat','-c','%s',"'"+saved.replace(/'/g,"'\\''")+"'"))}catch{}if(size>1024&&size===lastSize)stable++;else stable=0;lastSize=size;if(stable>=2)break;await wait(500)}assert(stable>=2,'PDF finished writing');
   const file=out+'/'+name+'.pdf';adb('pull',saved,file);assert(fs.readFileSync(file).subarray(0,5).toString()==='%PDF-');
   const text=cp.execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');fs.writeFileSync(out+'/'+name+'-text.txt',text);
   for(const x of expected)assert(text.toLocaleLowerCase().includes(x.toLocaleLowerCase()),name+' missing '+x);

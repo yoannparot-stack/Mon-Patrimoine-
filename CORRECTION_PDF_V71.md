@@ -30,3 +30,20 @@ Les maquettes commerciales restent à revoir séparément. La génération deman
 Le champ « Date d’établissement » est maintenant modifiable dans la préparation du document, avec la date du jour proposée pour une nouvelle pièce. Appliquer une autre date ne modifie ni le mois/période ni les mouvements d’encaissement. Une date invalide est refusée et toute signature est retirée si la date change, afin de signer le document réellement exporté. Les copies volontairement conservées reprennent cette date. La date personnalisée est vérifiée dans le PDF final navigateur et dans la recette Android native.
 
 Un contrôle de mise en page a révélé une assertion exécutée avant la fin des deux frames de rendu sur la machine de compilation. L’attente fixe de 100 ms du test est remplacée par une attente des frames ; les assertions de géométrie restent identiques. Aucun assouplissement de l’objectif d’affichage sur un écran.
+
+## Livraison et preuve Android finales
+
+- Sources compilées : `e3a6716f9d6aa0304068b4220a881561e75045bb`.
+- Compilation et tests navigateur/cloud : exécution `47652107438`, deuxième tentative. La première tentative avait rencontré des réponses HTTP 429 de Maven Central ; la reprise des mêmes sources a compilé les fichiers signés.
+- Vérification finale dédiée du même APK, sans recompilation : https://github.com/yoannparot-stack/Mon-Patrimoine-/actions/runs/47654495920 — Android API 34 et API 36 en succès. Le workflow vérifie l’empreinte de l’APK avant installation.
+- Quittance et régularisation réellement enregistrées via le sélecteur système, puis récupérées et ouvertes depuis le stockage. Dates d’établissement personnalisées, périodes complètes, montants, absence de contenu bancaire/formulaire, une page et encaissements inchangés contrôlés.
+- Les premières tentatives d’automatisation ne sélectionnaient pas la destination PDF, lisaient le fichier avant la fin d’écriture ou interprétaient les espaces du chemin via ADB. Ces erreurs de contrôle ont été corrigées. Le dialogue connu du lanceur Quickstep de l’émulateur est traité sans ignorer une erreur de l’application.
+- Les tests Android généraux initiaux avaient été interrompus par ces erreurs de contrôle ; ils ne sont pas déclarés intégralement réussis. Les suites navigateur complètes et la recette native ciblée finale sont réussies. Les APK client se sont installées et ont démarré sur les deux API ; leurs essais détaillés restent couverts dans le navigateur.
+
+| Livrable | Octets | SHA-256 |
+| --- | ---: | --- |
+| ImmOptima-Test-v71.apk | 8046166 | 5838132ec74c935d805988e2a3918a77d9926d0a030925ec7666533ecf38e063 |
+| ImmOptima-Client-Beta-v72.apk | 6534027 | f6306c507180b494f3e2435e1d9ecd615398ed438b9ee7c7ebbc57939a8e37e3 |
+| ImmOptima-Beta-Google-Play-v72.aab | 6432682 | 77e1e48d211578e923fbd2fed0f81f8f0da1baa9d7d115a37d9ccf3d190911c9 |
+
+Les 25 fichiers applicatifs personnels et les 28 fichiers/configurations client correspondent aux sources préparées. La signature persistante reste `FED154B7A4201230DABE6C08D1365D471D62464DBBC596CA37C383479CBBEE35`. Les trois fichiers ont reçu une confirmation de sauvegarde avec identités et métadonnées locales vérifiées. Le téléphone principal doit recevoir V71 personnelle en mise à jour, après export JSON et sans désinstallation. Aucune publication Play ni ouverture des achats engagée.
