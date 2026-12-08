@@ -46,13 +46,14 @@ await page.waitForFunction(()=>document.getElementById('dashboard').classList.co
 assert(await page.locator('#dashboardGraph').isHidden());
 assert(await page.locator('#ioPropertyStartProgress').isVisible());assert(await page.locator('#ioJourneyMonthEntry').isHidden(),'monthly payments are suggested only after the rental file is prepared');
 await page.screenshot({path:out+'/02-tableau-de-bord-guide.png',fullPage:true});
-await page.locator('#ioClientWelcome [data-client-next]').click();
-const property=page.locator('#propertyFormWrap form');
-const dossier=page.locator('#rmDossierForm');assert.equal(await page.locator('[data-rental-optional]').getAttribute('open'),null,'only the useful identity fields are shown first');
-for(const[k,v]of Object.entries({ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive du bailleur',tenantName:'Locataire fictif',address:'Adresse fictive du logement'}))await dossier.locator('[name='+k+']').fill(v);
-await dossier.locator('button.primary').click();
-await page.waitForFunction(()=>db.properties[0].rentalManagement?.dossier?.tenantName==='Locataire fictif');
-await page.locator('#ioFollowupManagement button').click();await page.waitForSelector('#propertyFormWrap [name=rentHC]:visible');await property.locator('[name=rentHC]').fill('500');await property.locator('[name=recoverable]').fill('0');await property.locator('[data-profile-next]').click();await page.waitForSelector('[data-property-continue]');await page.locator('[data-property-continue]').click();
+// Finances and rent are completed before the rental dossier is suggested.
+assert.equal(await page.evaluate(()=>ioClientNext(db.properties[0]).goal),'setupRent');
+await page.evaluate(()=>{const p=db.properties[0];Object.assign(p,{rentHC:500,recoverable:0,purchase:80000,notary:6000,works:0,furniture:0,otherCost:0,ownerCharges:20,tax:400,pno:10,otherMonthly:0,retainedValue:100000,acquisitionDate:'2020-01-01',guidanceCreditMode:'none',occupancy:100});p.guidanceEnteredFields=Object.keys(p);save();renderAll()});
+assert.equal(await page.evaluate(()=>ioClientNext(db.properties[0]).kind),'rental');
+await page.evaluate(()=>ioClientDoNext(db.properties[0].id));
+const dossier=page.locator('#rmDossierForm');for(const[k,v]of Object.entries({ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive du bailleur',tenantName:'Locataire fictif',address:'Adresse fictive du logement'}))await dossier.locator('[name='+k+']').fill(v);
+await dossier.locator('button.primary').click();await page.waitForFunction(()=>db.properties[0].rentalManagement?.dossier?.tenantName==='Locataire fictif');
+await page.evaluate(()=>ioRentalManagementClose());await page.evaluate(()=>ioClientDoNext(db.properties[0].id));
 const payment=page.locator('#rmPaymentForm'),date=await page.evaluate(()=>ImmOptimaRentalManagement.today());
 await payment.locator('[name=paid]').fill('500');
 await payment.locator('[name=paymentDate]').fill(date);
