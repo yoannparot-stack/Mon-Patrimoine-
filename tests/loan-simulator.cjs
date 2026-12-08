@@ -24,5 +24,5 @@ test('invalid and incomplete entries never produce apparently valid totals',()=>
 });
 test('boundaries remain finite and repay exactly; source is dated and never a personalised TAEG',()=>{
  for(const x of [{amount:100,years:35,rate:25,insurance:10,fees:100},{amount:10000000,years:35,rate:.00001,insurance:0,fees:0}]){const r=calculate(x);assert(Number.isFinite(r.cost));assert.equal(r.schedule.at(-1).balance,0);near(r.total,r.amount+r.cost);}
- assert.equal(reference.rate,3.32);assert.equal(reference.period,'août 2026');assert(reference.url.startsWith('https://www.banque-france.fr/'));assert.equal(reference.checked,'2026-11-02');
+ assert.equal(reference.rate,3.66);assert.equal(reference.period,'novembre 2026');assert(reference.url.startsWith('https://lobservatoire.creditlogement.fr/'));assert.equal(reference.checked,'2026-12-08');
 });
