@@ -2,10 +2,11 @@
 const assert=require('node:assert/strict'),P=require('../property-first.js'),G=require('../guided-followup.js');
 const base={id:'p',name:'Studio fictif',holder:'Propriétaire fictif',onboardingFlow:'property-first',onboardingRentalStatus:'rented',guidanceEnteredFields:['name','holder']};
 assert.equal(P.next(base).goal,'setupIdentity');
-const identified={...base,type:'Appartement',address:'Adresse fictive',surface:20,rooms:1,guidanceEnteredFields:['name','holder','type','address','surface','rooms']};assert.equal(P.next(identified).kind,'rental');
-const rented={...identified,rentHC:500,recoverable:0,guidanceEnteredFields:[...identified.guidanceEnteredFields,'rentHC','recoverable']};assert.equal(P.next(rented).kind,'rental');
+const identified={...base,type:'Appartement',address:'Adresse fictive',surface:20,rooms:1,guidanceEnteredFields:['name','holder','type','address','surface','rooms']};assert.equal(P.next(identified).goal,'setupRent');
+const rented={...identified,rentHC:500,recoverable:0,guidanceEnteredFields:[...identified.guidanceEnteredFields,'rentHC','recoverable']};assert.equal(P.next(rented).kind,'property');
 const dossier={ownerName:'Bailleur fictif',ownerAddress:'Adresse fictive',tenantName:'Locataire fictif',address:'Adresse fictive'};
-const prepared={...rented,rentalManagement:{dossier,payments:[]}};assert.equal(P.next(prepared,[],'2026-11').kind,'payment');
+const finances={purchase:80000,notary:6000,works:0,furniture:0,otherCost:0,ownerCharges:20,tax:400,pno:10,otherMonthly:0,acquisitionDate:'2020-01-01',retainedValue:100000,guidanceCreditMode:'none'};const complete={...rented,...finances,guidanceEnteredFields:[...rented.guidanceEnteredFields,...Object.keys(finances)]};assert.equal(P.next(complete).kind,'rental','rental dossier is last, after financial setup');
+const prepared={...complete,rentalManagement:{dossier,payments:[]}};assert.equal(P.next(prepared,[],'2026-11').kind,'payment');
 const reviewed={...prepared,rentalManagement:{dossier,payments:[{month:'2026-11',rent:500,charges:0,paid:0,confirmed:false,paymentDate:''}]}};assert.equal(P.next(reviewed,[],'2026-11'),null,'explicit zero is a review, never a fake receipt');
 for(const status of ['vacant','personal']){const p={...identified,onboardingRentalStatus:status};assert.equal(P.next(p),null);assert(!['rentHC','recoverable','occupancy','dpe','ownerCharges','tax','pno','otherMonthly'].includes(G.next(p).key),'non-rental client is not pushed into tenant data')}
 assert.equal(P.next({...identified,onboardingRentalStatus:'later'}).kind,'context');assert.equal(P.next({...base,onboardingFlow:undefined}),null,'existing portfolios keep their existing route');
