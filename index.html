@@ -965,6 +965,7 @@ function immoptimaCloseAnalysis(){const el=document.getElementById('ioAnalysisOv
 /* Standard fixed-rate amortization; current CRD anchors future estimates only.
    Reconstructed past balances are estimates, never presented as recorded history. */
 function immoptimaEstimatedLoanBalance(l,at){
+ if(l.rate===''||l.rate===null)return null;
  const start=ioDate(l.startDate),initial=Number(l.initial),n=Math.round(Number(l.years)*12),r=Number(l.rate||0)/1200;
  if(!start||!(at instanceof Date)||!Number.isFinite(+at)||!(initial>0)||!(n>0)||!Number.isFinite(r)||r<0)return null;
  if(at<start)return 0;
@@ -1648,6 +1649,8 @@ function ioProjectionRows({years=10,pa=0,fa=0,saveM=0,rentA=0,future=0}={}){
  return rows;
 }
 function renderProjection(){
+ if(db.loans.some(l=>Number(l.remaining)>0&&(l.rate===''||l.rate===null))){const t=totals();document.getElementById('ioProjectionNet').textContent='À compléter';document.getElementById('ioProjectionStart').textContent=euro(t.net);document.getElementById('ioProjectionChange').textContent='—';document.getElementById('projectionTable').innerHTML='<p class="hint">Une mensualité assurance comprise permet le suivi du solde mensuel. Pour projeter le capital restant dû, renseignez aussi le taux du crédit concerné. Aucun amortissement à taux zéro n’est supposé.</p>';const c=document.getElementById('projectionChart');c.getContext('2d').clearRect(0,0,c.width,c.height);return;}
+
  const years=Number(document.getElementById('pYears').value||10),pa=Number(document.getElementById('pProperty').value||0)/100,fa=Number(document.getElementById('pFinancial').value||0)/100,saveM=Number(document.getElementById('pSavings').value||0),rentA=Number(document.getElementById('pRent').value||0)/100,future=Number(document.getElementById('pFuture').value||0);
  const rows=ioProjectionRows({years,pa,fa,saveM,rentA,future});
  const first=rows[0],last=rows.at(-1),change=last.net-first.net;
