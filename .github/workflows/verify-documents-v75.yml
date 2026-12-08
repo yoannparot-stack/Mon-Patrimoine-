@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in $(seq 1 90); do
-            count=$(gh api repos/yoannparot-stack/Mon-Patrimoine-/actions/runs/48010868017/artifacts --jq '[.artifacts[] | select(.name=="ImmOptima-Firebase-Preview-TEST-APK")] | length')
+            count=$(gh api repos/yoannparot-stack/Mon-Patrimoine-/actions/runs/48011197979/artifacts --jq '[.artifacts[] | select(.name=="ImmOptima-Firebase-Preview-TEST-APK")] | length')
             if [ "$count" = 1 ]; then exit 0; fi
             sleep 10
           done
@@ -41,7 +41,7 @@ jobs:
         with:
           name: ImmOptima-Firebase-Preview-TEST-APK
           path: installed-apk
-          run-id: 48010868017
+          run-id: 48011197979
           github-token: ${{ github.token }}
       - name: Confirm exact signed APK
         run: |
