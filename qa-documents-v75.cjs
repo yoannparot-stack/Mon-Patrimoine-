@@ -21,6 +21,6 @@ for(const kind of ['offer','loan']){
  const text=cp.execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});assert(text.includes('Acquereur fictif'));assert(!text.includes('ImmOptima'));assert(!text.includes('BANK_SENTINEL'));assert(!text.includes('Montant emprunté'));assert.equal(await evaluate('JSON.stringify(db)'),before);checks.push(kind+'-signed-word-and-pdf');await evaluate('ioBankDocumentBack();true');await sleep(1000);
 }
 const rates=await evaluate("new Promise(resolve=>{addEventListener('immoptima-rates-updated',e=>resolve(e.detail),{once:true});ImmOptimaRates.refresh()})");fs.writeFileSync(out+'/rates-live.json',JSON.stringify(rates,null,2));
-fs.writeFileSync(out+'/results.json',JSON.stringify({passed:true,api:adb('shell','getprop','ro.build.version.sdk'),sourceRun:48010868017,apkSha256:process.env.EXPECTED_APK_SHA256,actualAndroidPrintSpooler:true,actualWordBinaryStorage:true,embeddedSignature:true,noBranding:true,paymentDataUnchanged:true,checks},null,2));
+fs.writeFileSync(out+'/results.json',JSON.stringify({passed:true,api:adb('shell','getprop','ro.build.version.sdk'),sourceRun:48011197979,apkSha256:process.env.EXPECTED_APK_SHA256,actualAndroidPrintSpooler:true,actualWordBinaryStorage:true,embeddedSignature:true,noBranding:true,paymentDataUnchanged:true,checks},null,2));
 }catch(e){cp.execFileSync('adb',['exec-out','screencap','-p'],{stdio:['ignore',fs.openSync(out+'/failure.png','w'),'inherit']});throw e}finally{ws.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
