@@ -1,0 +1,11 @@
+# État des lieux et courbes — aperçu avant APK
+
+Corrections : un crédit au seul montant mensuel ne supprime plus toutes les séries. Lorsque le taux manque, seuls les montants de dette déclarés aux dates connues servent de points ; aucune échéance théorique ni aucun taux nul n’est inventé. Les intervalles inconnus restent sans valeur (`null`), jamais zéro euros. Les points historiques réels gardent la priorité. Un premier point actuel peut être affiché. L’axe de période est conservé lors de l’ajustement mobile de la fiche.
+
+États des lieux : quatre variantes entrée/sortie et nu/meublé, identité et mandat, date/lieu, compteurs, clés, pièces et annexes personnalisables, états et observations par élément, photos avec légende, signatures des deux parties, inventaire meublé en 11 catégories minimales présélectionnées sans déclaration de présence. Quantité/état à confirmer. Absences rendues explicites. Comparaison de sortie liée à l’entrée, avec date de l’entrée et nouvelle adresse ; états, index et signatures de sortie à relever à nouveau. Brouillons sauvegardés avec le bien, copies signées préservées, sortie distincte, rollback et garde de compte lors des sauvegardes. PDF isolé sur le même moteur et la même charte que les quittances. Aucun envoi automatique ni calcul automatique d’une retenue sur le dépôt de garantie.
+
+Sources consultées le 14/12/2026 : décret 2016-382 art. 2 (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032324423) ; décret 2015-981 art. 2 (https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030967884/) ; fiches Service Public F31270 et F33671.
+
+Pas de nouvel APK généré : l’utilisateur a demandé à voir l’aspect avant compilation. Les captures viennent du rendu exact du code et les exemples sont fictifs.
+
+Validation : finance, document-design, property-readiness, client-preparation, graphs-observed, inspections et inspections-ui passent. Les quatre PDF sont rendus depuis le code, avec exemples fictifs. Le contrôle général tests/ui.cjs échoue sur un débordement de texte de carte de 1,22 px à 320 × 568 ; les étapes précédentes passent. Ce contrôle reste à résoudre avant le prochain APK. Le moteur Android existant est réutilisé ; le nouveau parcours n’a pas encore été testé dans un APK Android.
