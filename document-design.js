@@ -68,5 +68,5 @@ function capture({name='',role='owner',isCurrent=()=>true}={}){ensure();cancel()
  active={el,peers,focus,resolve,watch:setInterval(()=>{if(!isCurrent())cancel()},200)};el.querySelector('[data-pad-clear]').focus({preventScroll:true});
  })}
 root.ioSignatureBack=cancel;root.ioSignatureCancel=cancel;
-const api={esc,cash,day,month,receipt,notice,regularization,lease,signatureHtml,pageStyle,printableHtml,ensure,capture};root.ImmOptimaDocuments=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={brand,row,esc,cash,day,month,receipt,notice,regularization,lease,signatureHtml,pageStyle,printableHtml,ensure,capture};root.ImmOptimaDocuments=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
