@@ -11,7 +11,7 @@
  for(const k of ['market','rentComparison'])if(!supported[k])out[k]=[];
  if(credit==='unknown')out.cash.push('guidanceCreditMode');
  if(credit==='has'&&!linked.length){out.cash.push('credit');out.curves.push('credit')}
- for(const l of linked){if(l.closed===true)continue;const totalKnown=(l.paymentOverride===true&&filled(l,'payment'))||(Number(l.payment)>0&&filled(l,'payment'));if(!totalKnown&&missing(l,['initial','years','rate']).length)out.cash.push('credit');if(missing(l,['initial','years','rate','remaining','startDate']).length)out.curves.push('credit');if(!totalKnown&&!filled(l,'insuranceAmount')&&!filled(l,'insuranceRate'))out.cash.push('insuranceRate')}
+ for(const l of linked){if(l.closed===true)continue;const totalKnown=(l.paymentOverride===true&&filled(l,'payment'))||(Number(l.payment)>0&&filled(l,'payment'));if(!totalKnown&&missing(l,['initial','years','rate']).length)out.cash.push('credit');if(missing(l,totalKnown&&!filled(l,'rate')?['initial','remaining','startDate']:['initial','years','rate','remaining','startDate']).length)out.curves.push('credit');if(!totalKnown&&!filled(l,'insuranceAmount')&&!filled(l,'insuranceRate'))out.cash.push('insuranceRate')}
  if(credit==='unknown')out.curves.push('guidanceCreditMode');
  for(const k of Object.keys(out))out[k]=[...new Set(out[k])];return {missing:out,ready:Object.fromEntries(Object.entries(out).map(([k,v])=>[k,supported[k]&&!v.length])),supported,credit};}
  return Object.freeze({labels,groups,required,housing,filled,missing,assess});
