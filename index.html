@@ -707,7 +707,7 @@ header #nav button{min-width:0}header #nav button span{font-size:9px;max-width:1
   <details class="card io-account-settings" id="ioAccountPersonalize"><summary>Personnaliser mon espace</summary><h3>Nom du tableau</h3><div class="field"><label for="appName">Nom de votre espace</label><input id="appName"></div><button class="primary" onclick="saveSettings()">Enregistrer</button><h3>Détenteurs des biens</h3><p>Personnes ou sociétés qui détiennent vos biens. Un détenteur par ligne.</p><div class="field"><label for="holderList">Liste des détenteurs</label><textarea id="holderList" rows="5" placeholder="Ex. : Personne, société, SCI…"></textarea></div><button class="primary" onclick="saveHolders()">Enregistrer les détenteurs</button><p class="hint">Les détenteurs déjà affectés à un bien restent visibles pour conserver leur identification.</p></details>
   <details class="card io-account-settings" id="ioAccountData"><summary>Données et confidentialité</summary><p>Effacer les données de cet appareil ne supprime pas votre compte ni les copies sauvegardées. Exportez une sauvegarde avant toute suppression.</p><button type="button" class="secondary" data-account-delete>Supprimer mon compte ImmOptima</button><p class="hint">Une procédure distincte vérifie votre identité avant toute suppression en ligne. Elle ne résilie pas un abonnement Google Play.</p><button type="button" class="danger" onclick="resetAll()">Effacer les données de cet appareil</button></details>
 
-  <p class="io-account-version">ImmOptima · version de test V75</p>
+  <p class="io-account-version">ImmOptima · version de test V77</p>
 </section>
 </main>
 <footer>Prototype commercial — les données patrimoniales restent locales sur cet appareil. Le moteur marché n'envoie que les informations immobilières strictement nécessaires aux sources publiques.</footer>
@@ -1113,7 +1113,7 @@ function immoptimaFitDashboard(){
  const top=graph.getBoundingClientRect().top,available=Math.floor(height-nav.getBoundingClientRect().height-top-8-(Number.parseFloat(getComputedStyle(document.body).getPropertyValue('--io-help-height'))||0));
  if(available<220){document.body.classList.remove('io-dashboard-fit');return;}
  document.body.classList.toggle('io-dashboard-extra-tight',available<320);
- document.body.classList.toggle('io-dashboard-mini',available<280);
+ document.body.classList.toggle('io-dashboard-mini',available<320);
  document.body.classList.toggle('io-dashboard-tight',available<=460);
  document.body.style.setProperty('--io-cockpit-height',available+'px');
  document.body.style.setProperty('--io-dashboard-scale',String(Math.min(1,available/640)));
