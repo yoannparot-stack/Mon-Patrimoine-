@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-19",
+  "items": [
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Climat et assurance : les changements à examiner pour votre bien",
+      "summary": "Une analyse de l’ANIL détaille une loi publiée en décembre sur l’adaptation au changement climatique. Elle examine notamment les risques liés aux sols et les mécanismes d’assurance. Consultez les dispositions et leur calendrier avant d’en déduire une obligation pour votre logement.",
+      "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2026/changement-climatique-politique-dadaptation-et-mecanismes-dassurance/",
+      "source": "ANIL · analyse juridique",
+      "kind": "news",
+      "category": "Travaux & énergie",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Janvier 2027 : repérez les nouveautés qui concernent votre logement",
+      "summary": "Service Public rassemble les changements annoncés pour janvier. Sa rubrique logement aborde notamment le DPE et les aides au logement. Ouvrez le dossier pour distinguer les sujets qui concernent votre situation et consulter leurs conditions.",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18706",
+      "source": "Service Public",
+      "kind": "news",
+      "category": "Location",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Impayés et aides au logement : préparez les changements de 2027",
+      "summary": "L’ADIL de Loire-Atlantique explique les nouvelles modalités de traitement des impayés liées aux aides au logement. Sa publication présente les situations de maintien ou de suspension et les cas transitoires. Une lecture utile pour comprendre le cadre avant de traiter un dossier.",
+      "url": "https://www.anil.org/adil-44/les-info-semaines-de-ladil/041226-aides-au-logement-et-impayes-de-loyers-ce-qui-change-au-1er-janvier-2027/",
+      "source": "ADIL de Loire-Atlantique · réseau ANIL",
+      "kind": "news",
+      "category": "Location",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": "2025-11-11",
+      "title": "Un défaut dans le logement : identifiez le problème avant d’agir",
+      "summary": "Humidité, installations dégradées ou risque pour la sécurité : les situations demandent des réponses différentes. L’ANIL présente les points à examiner et les interlocuteurs possibles. Ce conseil permet de mieux qualifier un problème avant d’engager les démarches adaptées.",
+      "url": "https://www.anil.org/parole-expert-logement-habitat-indigne-logement-non-decent/",
+      "source": "ANIL · Parole d’expert",
+      "kind": "advice",
+      "category": "Travaux & énergie",
+      "publishedAt": null
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Achat immobilier : les conseils de notaires en vidéos",
+      "summary": "Le réseau de notaires AND propose des tutoriels consacrés aux étapes d’un achat ou d’une vente. Compromis, diagnostics et demande de prêt figurent parmi les sujets présentés. Choisissez la vidéo correspondant à votre projet pour préparer vos échanges avec le notaire.",
+      "url": "https://and.notaires.fr/tutos-documentation/",
+      "source": "AND · réseau de notaires",
+      "kind": "video",
+      "category": "Marché & patrimoine",
+      "publishedAt": null
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Gérer sa location : faites le point sur les démarches",
+      "summary": "L’ANIL présente les démarches du bailleur et les possibilités de gestion par un professionnel. Sa fiche aide à distinguer les missions et les vérifications à effectuer. Consultez-la pour organiser votre location ou préparer un échange avec un gestionnaire.",
+      "url": "https://www.anil.org/votre-besoin/gerer-un-bien/bailleur/gestion-de-la-location/",
+      "source": "ANIL · guide du bailleur",
+      "kind": "advice",
+      "category": "Location",
+      "publishedAt": null
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-19",
+      "updatedAt": null,
+      "title": "Révision du loyer : retrouvez l’indice adapté à votre logement",
+      "summary": "L’Insee explique comment utiliser l’indice de référence des loyers. Les séries à consulter dépendent notamment de la localisation du logement. Retrouvez les données et les explications à la source avant de préparer une révision.",
+      "url": "https://www.insee.fr/fr/information/1300612",
+      "source": "Insee",
+      "kind": "advice",
+      "category": "Location",
+      "publishedAt": null
+    }
+  ]
+}
