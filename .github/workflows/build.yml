@@ -17,6 +17,9 @@ on:
       - 'landlord-tools.js'
       - 'rental-management.js'
       - 'rental-inspections.js'
+      - 'real-estate-news.js'
+      - 'news-selection.json'
+      - 'android-news-patch.py'
       - 'client-guidance.js'
       - 'property-readiness.js'
       - 'first-use.js'
@@ -129,6 +132,8 @@ jobs:
           cp rental-optimization.js "$(dirname "$ASSET_FILE")/rental-optimization.js"
           cp document-design.js "$(dirname "$ASSET_FILE")/document-design.js"
           cp landlord-tools.js "$(dirname "$ASSET_FILE")/landlord-tools.js"
+          cp real-estate-news.js "$(dirname "$ASSET_FILE")/real-estate-news.js"
+          cp news-selection.json "$(dirname "$ASSET_FILE")/news-selection.json"
           cp rental-inspections.js "$(dirname "$ASSET_FILE")/rental-inspections.js"
           cp rental-management.js "$(dirname "$ASSET_FILE")/rental-management.js"
           cp property-readiness.js "$(dirname "$ASSET_FILE")/property-readiness.js"
@@ -188,6 +193,7 @@ jobs:
           python3 android-billing-patch.py "$ROOT"
           python3 android-account-deletion-patch.py "$ROOT"
           python3 android-documents-patch.py "$ROOT"
+          python3 android-news-patch.py "$ROOT"
           python3 scripts/apply-brand-icons.py "$ROOT"
 
       - name: Set up Java
@@ -228,6 +234,7 @@ jobs:
           node tests/loan-simulator.cjs
           node tests/finance.cjs
           node tests/graphs-observed.cjs
+          node tests/news.cjs
           node tests/inspections.cjs
           node tests/rental.cjs
           node tests/rental-model.cjs
@@ -259,6 +266,8 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/news-ui.cjs
+          news_status=$?
           node tests/inspections-ui.cjs
           inspections_status=$?
           node tests/refinements-v75-ui.cjs
@@ -299,7 +308,7 @@ jobs:
           documents_status=$?
           node tests/guided-followup-ui.cjs
           followup_status=$?
-          exit $((inspections_status || refinements_status || arrears_status || customer_documents_status || pdf_isolation_status || audit_status || property_first_status || stabilization_status || help_guide_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
+          exit $((news_status || inspections_status || refinements_status || arrears_status || customer_documents_status || pdf_isolation_status || audit_status || property_first_status || stabilization_status || help_guide_status || legacy_status || simplicity_status || journey_status || solo_status || navigation_status || offer_status || deletion_status || receipts_status || beginner_status || documents_status || followup_status))
       - name: Upload browser verification
         if: always()
         uses: actions/upload-artifact@v4
