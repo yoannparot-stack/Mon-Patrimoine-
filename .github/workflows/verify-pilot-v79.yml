@@ -61,7 +61,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: node tests/android-ui.cjs && node qa-inspections-v77.cjs && node qa-pilot-v79.cjs
+          script: node qa-pilot-v79.cjs && node tests/android-ui.cjs && node qa-inspections-v77.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
