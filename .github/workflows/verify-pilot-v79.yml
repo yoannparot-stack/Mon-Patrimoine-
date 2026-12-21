@@ -54,7 +54,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false ws@8.18.0
           sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y tesseract-ocr poppler-utils
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
