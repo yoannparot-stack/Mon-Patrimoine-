@@ -19,10 +19,13 @@ s=s.replace(anchor,'''@JavascriptInterface public void setPilotReminders(String 
                     else pilotNotificationStatus();
                 });
             }
-            @JavascriptInterface public boolean consumePilotReminderTap() {
-                if(!immoptimaRentalOrigin())return false;
-                boolean value=getIntent().getBooleanExtra("immoptimaPilotOpen",false);
-                getIntent().removeExtra("immoptimaPilotOpen");return value;
+            @JavascriptInterface public void consumePilotReminderTap() {
+                runOnUiThread(() -> {
+                    if(!immoptimaRentalOrigin())return;
+                    boolean value=getIntent().getBooleanExtra("immoptimaPilotOpen",false);
+                    getIntent().removeExtra("immoptimaPilotOpen");
+                    if(value)webView.evaluateJavascript("window.ioPilotOpen && window.ioPilotOpen('reminders')",null);
+                });
             }
             @JavascriptInterface public void savePilotAttachment(String data,String filename,String mime) {
                 runOnUiThread(() -> {if(!immoptimaRentalOrigin())return;
