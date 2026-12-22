@@ -1,3 +1,11 @@
+# Lot autorisé pour génération V85 / bêta V86
+
+Feu vert explicite de l’utilisateur : générer l’APK et la bêta avec toutes les corrections ci-dessous, y compris le guidage de l’état des lieux. Les mentions d’attente ci-dessous retracent les instructions antérieures ; cette autorisation les remplace. Aucun dépôt Google Play n’est demandé.
+
+## Aide de l’état des lieux
+
+Le bloc d’erreur présente chaque champ manquant sous forme d’action cliquable. Le clic ouvre les rubriques et sous-rubriques fermées, place le champ au centre et lui donne le focus. Les champs sont marqués et la liste se met à jour pendant la correction, sans modifier la copie sauvegardée ni enregistrer automatiquement le brouillon. Couverture : coordonnées, dates entrée/sortie, états pièce par pièce, compteurs, clés, mobilier retenu. Aucune valeur n’est remplie automatiquement. Vérification `tests/inspection-help-ui.cjs`.
+
 # Corrections en attente du prochain feu vert APK
 
 Statut : correction préparée dans le code et vérifiée, sans génération d’APK ni de bêta. Attendre une nouvelle autorisation explicite de l’utilisateur avant toute compilation. Les livrables V83 / V84 déjà fournis restent inchangés.
