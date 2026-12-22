@@ -1,4 +1,6 @@
-# Lot autorisé pour génération V85 / bêta V86
+# Lot terminé — APK V85 / bêta V86
+
+Livrables générés et sauvegardés ; vérification Android 14 et 16 réussie. Référence : `INTEGRATION_V85_V86.md`. Aucun point de ce lot ne reste en attente de génération.
 
 Feu vert explicite de l’utilisateur : générer l’APK et la bêta avec toutes les corrections ci-dessous, y compris le guidage de l’état des lieux. Les mentions d’attente ci-dessous retracent les instructions antérieures ; cette autorisation les remplace. Aucun dépôt Google Play n’est demandé.
 
