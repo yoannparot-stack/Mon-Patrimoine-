@@ -22,6 +22,7 @@ on:
       - 'android-news-patch.py'
       - 'management-pilot.js'
       - 'management-files.js'
+      - 'visual-refresh.js'
       - 'management-pilot-ui.js'
       - 'android-management-patch.py'
       - 'client-guidance.js'
@@ -138,6 +139,7 @@ jobs:
           cp landlord-tools.js "$(dirname "$ASSET_FILE")/landlord-tools.js"
           cp management-pilot.js "$(dirname "$ASSET_FILE")/management-pilot.js"
           cp management-files.js "$(dirname "$ASSET_FILE")/management-files.js"
+          cp visual-refresh.js "$(dirname "$ASSET_FILE")/visual-refresh.js"
           cp management-pilot-ui.js "$(dirname "$ASSET_FILE")/management-pilot-ui.js"
           cp real-estate-news.js "$(dirname "$ASSET_FILE")/real-estate-news.js"
           cp news-selection.json "$(dirname "$ASSET_FILE")/news-selection.json"
@@ -173,7 +175,7 @@ jobs:
           GRADLE_FILE="$(find android-project -path '*/app/build.gradle' -print -quit)"
           test -n "$GRADLE_FILE"
           sed -i "s/applicationId 'com.monpatrimoine.app.test'/applicationId 'com.immoptima.app'/" "$GRADLE_FILE"
-          sed -i "s/versionCode 4/versionCode 79/" "$GRADLE_FILE"
+          sed -i "s/versionCode 4/versionCode 81/" "$GRADLE_FILE"
           grep -nE "applicationId|versionCode" "$GRADLE_FILE"
           grep -F "applicationId 'com.immoptima.app'" "$GRADLE_FILE"
 
@@ -276,8 +278,11 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/visual-refresh-ui.cjs
+          visual_status=$?
           node tests/management-pilot-ui.cjs
           pilot_status=$?
+          if [ "$visual_status" != 0 ]; then exit "$visual_status"; fi
           node tests/news-ui.cjs
           news_status=$?
           node tests/inspections-ui.cjs
@@ -412,7 +417,7 @@ jobs:
           umask 077
           ROOT="$(dirname "$(find android-project -name settings.gradle -print -quit)")"
           cp beta-prepared/* "$ROOT/app/src/main/assets/"
-          sed -i "s/versionCode 79/versionCode 80/; s/1.3.2-preview/1.3.2-beta80/" "$ROOT/app/build.gradle"
+          sed -i "s/versionCode 81/versionCode 82/; s/1.3.2-preview/1.3.2-beta82/" "$ROOT/app/build.gradle"
           gradle -p "$ROOT" :app:bundleRelease :app:assembleRelease --stacktrace
           mkdir -p beta-out
           cp "$ROOT/app/build/outputs/bundle/release/app-release.aab" beta-out/ImmOptima-Beta-Google-Play-v80.aab
