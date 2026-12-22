@@ -19,3 +19,14 @@ Pilotage locatif remplace Optimisation au cinquième emplacement de la barre bas
 Optimisation reste accessible depuis Plus. Ce menu est regroupé en « Mes outils immobiliers » (Actualités & conseils, Optimisation, Épargne et autres dettes, Analyses avancées) et « Aide et compte » (Compte et paramètres, Aide et tutoriel). La zone « Mes données » conserve Sauvegarder et Importer. Les sous-titres des actualités et d’Optimisation décrivent leur véritable usage.
 
 Aperçu produit par capture du code réel en affichage mobile, avec données d’exemple, sans génération d’APK. Tests : `tests/plus-navigation-ui.cjs` couvre les rubriques, les accès, la sélection de navigation, Retour, sauvegarde/tutoriel/compte, annulation d’un brouillon et les largeurs 320/360/393/430 ; `tests/management-pilot-ui.cjs` conserve la couverture du pilotage complet. Les attentes de navigation des régressions principales sont adaptées à cet échange. Ces changements s’ajoutent à la correction du dashboard ci-dessus et restent en attente du feu vert APK.
+
+## Quittances et suivi locatif — 22 décembre 2026
+
+Aucune compilation autorisée. Ces corrections s’ajoutent aux changements ci-dessus.
+
+- Impression A4 des documents locatifs : marges internes, paragraphes, avis et signature rééquilibrés, sans hauteur imposée ni contenu masqué. Cas de régression : 1 080 € encaissés pour 540 € dus, excédent explicite, quittance + avis suivant + date manuelle + signature sur une page. Les documents longs peuvent toujours se répartir naturellement sur plusieurs pages.
+- Suivi locatif : en-tête bleu nuit, statut du mois distinct, six onglets en grille régulière, explications secondaires repliables, actions séparées. Pas de bouton de versement groupé quand aucun versement n’est sélectionnable. Accès principal à la copie conservée quand elle existe.
+- Copies : un export PDF conserve son instantané (date, période, avis, signature), sans dupliquer un instantané identique ni modifier les encaissements. La copie se rouvre depuis l’historique, le suivi et le dossier documentaire. La consultation ne réinitialise plus les signatures. Les retouches portent sur l’aperçu, jamais sur la copie déjà conservée. Le dossier permet de retirer une copie explicitement ; le plafond existant de 30 copies et la limite de taille restent protégés. La conservation ne prouve pas l’enregistrement effectif du PDF dans Android.
+- Les anciens PDF non conservés dans le dossier ne peuvent pas être récupérés rétroactivement par l’application : un nouvel exemplaire reste possible depuis l’encaissement.
+
+Validation : tests de calculs locatifs, répartition de dette et intégration ; parcours du pilotage et des copies ; régression `tests/rental-retrieval-ui.cjs` (PDF A4 et accès aux copies signées, aucun paiement supplémentaire, réexport sans doublon, largeurs 320/393/430). Le sélecteur d’enregistrement Android sera à revérifier sur le prochain APK autorisé ; aucun nouvel APK/AAB n’a été construit ici.
