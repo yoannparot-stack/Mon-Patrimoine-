@@ -56,6 +56,8 @@ const CSS=`
 .io-v81 .io-opt-banner>.io-icon{color:#0865dc;background:#e6f3ff;width:30px;height:30px;padding:4px;border-radius:50%;box-sizing:border-box}.io-v81 .io-v83-opt-review{display:block;color:#0865dc;font-size:11px;font-weight:650;margin-top:8px}
 #ioNews .io-news-card{padding:10px;margin-bottom:10px}#ioNews .io-news-card h3{font-size:15px;line-height:1.28;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#ioNews .io-news-summary{-webkit-line-clamp:2;font-size:11px;line-height:1.4}#ioNews .io-news-thumb{width:63px;height:70px;margin-top:2px}#ioNews .io-news-card-foot{margin-top:7px;padding-top:5px;gap:5px}#ioNews .io-news-card-foot>div{font-size:10px}#ioNews .io-news-card-foot b,#ioNews .io-news-card-foot small{display:inline}#ioNews .io-news-card-foot small:before{content:' · '}#ioNews .io-news-card-foot small{font-size:9px}#ioNews .io-news-link{font-size:11px;min-height:36px}#ioNews .io-news-more summary{min-height:24px;font-size:9px}#ioNews .io-news-news .io-news-badge{background:#0865d7;color:white}#ioNews .io-news-advice .io-news-badge{background:#12b99d;color:white}#ioNews .io-news-video .io-news-badge{background:#8239cd;color:white}
 
+.io-v81 body.io-opt-fit main{padding-bottom:calc(var(--io-nav-height,64px) + var(--io-help-height,40px) + 8px)!important}
+
 `;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(window);
