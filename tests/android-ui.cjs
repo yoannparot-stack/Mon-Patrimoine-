@@ -57,7 +57,7 @@ const adb=(...args)=>cp.execFileSync('adb',args,{encoding:'utf8'}).trim(),wait=m
  const nativeNode=async(pattern,name)=>{for(let i=0;i<24;i++){const nodes=uiNodes(),node=nodes.find(n=>pattern.test(n)&&/enabled="true"/.test(n));fs.writeFileSync(out+'/pdf-'+name+'-window.xml',nodes.join('\n'));if(node)return node;await wait(500)}throw Error('Native PDF control unavailable: '+name)};
  const exportedFiles=()=>{let raw='';try{raw=adb('shell','find','/sdcard/Download','/sdcard/Documents','-type','f')}catch(e){raw=String(e.stdout||'')}return raw.split('\n').filter(n=>n.toLowerCase().endsWith('.pdf'))};
  const saveNativePDF=async(name,expected)=>{
-  const before=await evaluate('JSON.stringify(db)'),oldFiles=new Set(exportedFiles());
+  const before=await evaluate('JSON.stringify(db.properties.map(p=>p.rentalManagement?.payments))'),oldFiles=new Set(exportedFiles());
   await evaluate("document.getElementById('bankPdfReport').textContent='BANK_SENTINEL_NEVER_PRINT';document.querySelector('[data-rm-pdf]').click();true");
   const destination=await nativeNode(/resource-id="com.android.printspooler:id\/destination_spinner"/,'destination');if(!uiNodes().some(n=>/text="Save as PDF"/.test(n))){tapNative(destination);tapNative(await nativeNode(/text="Save as PDF"/,'pdf-destination'))}
   tapNative(await nativeNode(/resource-id="com.android.printspooler:id\/print_button"/,'print-button'));
@@ -68,7 +68,7 @@ const adb=(...args)=>cp.execFileSync('adb',args,{encoding:'utf8'}).trim(),wait=m
   for(const x of expected)assert(text.toLocaleLowerCase().includes(x.toLocaleLowerCase()),name+' missing '+x);
   for(const x of ['BANK_SENTINEL','Synthèse du patrimoine locatif','Montant de ce versement','Je confirme avoir vérifié','Saisissez les paiements'])assert(!text.includes(x),name+' includes live app content '+x);
   assert(/Pages:\s+1\b/.test(cp.execFileSync('pdfinfo',[file],{encoding:'utf8'})),'single A4 document page');
-  assert.equal(await evaluate('JSON.stringify(db)'),before,'native PDF save preserves payment data');console.log('PASS saved Android PDF '+name);
+  assert.equal(await evaluate('JSON.stringify(db.properties.map(p=>p.rentalManagement?.payments))'),before,'native PDF save preserves payment data');assert(await evaluate('db.properties.some(p=>p.rentalManagement?.documents?.length>0)'), 'export keeps a recoverable document copy');console.log('PASS saved Android PDF '+name);
  };
  const dismissLauncherAnr=async()=>{const nodes=uiNodes();if(!nodes.some(n=>/Quickstep|System UI/.test(n)))return;const button=nodes.find(n=>/resource-id="android:id\/aerr_wait"|text="Wait"/.test(n));assert(button,'known emulator system Wait button');const [l,t,r,b]=bounds(button);adb('shell','input','tap',String(Math.round((l+r)/2)),String(Math.round((t+b)/2)));await wait(500)};
  const capture=async(name,expected,allowBrandInBody=false)=>{
