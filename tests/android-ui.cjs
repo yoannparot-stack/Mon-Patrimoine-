@@ -106,7 +106,7 @@ const adb=(...args)=>cp.execFileSync('adb',args,{encoding:'utf8'}).trim(),wait=m
   let r,last='',stable=0;
   for(let i=0;i<40;i++){
    r=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {x:r.x+r.width/2,y:r.y+r.height/2,w:innerWidth,unobscured:!!hit&&(hit===e||e.contains(hit))}})()`);
-   const key=JSON.stringify([Math.round(r.x*2),Math.round(r.y*2),r.w,r.unobscured]);stable=r.unobscured&&key===last?stable+1:0;last=key;if(stable>=3)break;await wait(60);
+   const key=JSON.stringify([Math.round(r.x*2),Math.round(r.y*2),r.w,r.unobscured]);stable=r.unobscured&&key===last?stable+1:0;last=key;if(stable>=3)break;if(!r.unobscured)await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});true`);await wait(60);
   }
   assert(stable>=3,'native target must be stable and unobscured: '+selector);
   assert(activeWebView?.attached===true&&activeWebView.width>0&&Number.isFinite(activeWebView.screenX)&&Number.isFinite(activeWebView.screenY),'attached native WebView bounds');
