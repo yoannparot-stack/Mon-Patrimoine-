@@ -713,6 +713,7 @@ header #nav button{min-width:0}header #nav button span{font-size:9px;max-width:1
 <footer>Prototype commercial — les données patrimoniales restent locales sur cet appareil. Le moteur marché n'envoie que les informations immobilières strictement nécessaires aux sources publiques.</footer>
 
 <div id="ioOptCompare" role="dialog" aria-modal="true" aria-label="Comparer les scénarios locatifs" hidden></div>
+<script src="compatibility.js"></script>
 <script src="rental-local-data.js"></script>
 <script src="rental-optimization.js"></script>
 <script src="mortgage-rates.js" defer></script>
@@ -721,6 +722,7 @@ header #nav button{min-width:0}header #nav button span{font-size:9px;max-width:1
 <script src="landlord-tools.js"></script>
 <script src="rental-management.js"></script>
 <script src="property-readiness.js"></script>
+<script src="analysis-engine.js"></script>
 <script src="client-guidance.js" defer></script>
 <script src="first-use.js" defer></script>
 <script src="client-experience.js" defer></script>
@@ -748,6 +750,9 @@ header #nav button{min-width:0}header #nav button span{font-size:9px;max-width:1
 <script src="management-pilot-ui.js" defer></script>
 <script src="bank-documents.js" defer></script>
 <script src="visual-refresh.js" defer></script>
+<script src="customer-operations.js" defer></script>
+<script src="customer-workspace.js" defer></script>
+<script src="analysis-refresh.js" defer></script>
 <script>
 const KEY='mon_patrimoine_v13_1_clean';
 // Internal validation build: no purchase or subscription required.
@@ -803,16 +808,21 @@ function ioValidatePortfolio(value){
   for(const row of rows){
    if(!plain(row)||typeof row.id!=='string'||!row.id.trim()||row.id.length>200||row.id.includes('\0')||ids.has(row.id))throw Error('Identifiant absent ou en double : '+group);
    ids.add(row.id);
-   for(const k of numeric[group]){const v=row[k];if(v===null||v===undefined||v==='')continue;if(!['string','number'].includes(typeof v)||!Number.isFinite(Number(v))||(k!=='market12m'&&Number(v)<0))throw Error('Montant invalide : '+k)}
+   for(const k of numeric[group]){const v=row[k];if(v===null||v===undefined||v==='')continue;if(!['string','number'].includes(typeof v)||String(v).trim()===''||k==='occupancy'&&Number(v)>100||!Number.isFinite(Number(v))||(k!=='market12m'&&Number(v)<0))throw Error('Montant invalide : '+k)}
    for(const k of ['name','address','holder','type','bank','notes','propertyId'])if(row[k]!==null&&row[k]!==undefined&&typeof row[k]!=='string')throw Error('Texte invalide : '+k);
    for(const k of ['sources','guidanceEnteredFields'])if(row[k]!==undefined&&!Array.isArray(row[k]))throw Error('Liste invalide : '+k);
    if(row.optimization!==undefined&&!plain(row.optimization))throw Error('Hypothèses locatives invalides');
    if(row.sources!==undefined&&!row.sources.every(plain))throw Error('Sources invalides');
    if(row.optimization?.references!==undefined&&(!Array.isArray(row.optimization.references)||!row.optimization.references.every(plain)))throw Error('Références locatives invalides');
    if(row.rentalManagement!==undefined&&!plain(row.rentalManagement))throw Error('Dossier locatif invalide');
-   if(row.managementPilot!==undefined&&(!plain(row.managementPilot)||['planned','documents','monthlyChecks'].some(k=>row.managementPilot[k]!==undefined&&(!Array.isArray(row.managementPilot[k])||row.managementPilot[k].length>(k==='monthlyChecks'?60:100)||!row.managementPilot[k].every(plain)))))throw Error('Dossier de pilotage invalide');
+   if(row.managementPilot!==undefined&&(!plain(row.managementPilot)||['planned','documents','monthlyChecks','incidents','departures','reviews','bankImports'].some(k=>row.managementPilot[k]!==undefined&&(!Array.isArray(row.managementPilot[k])||row.managementPilot[k].length>({monthlyChecks:60,reviews:60,departures:60,bankImports:2000}[k]||100)||!row.managementPilot[k].every(plain)))))throw Error('Dossier de pilotage invalide');
    if(row.managementPilot?.plan!==undefined&&(!plain(row.managementPilot.plan)||row.managementPilot.plan.vacancy!==undefined&&(!Array.isArray(row.managementPilot.plan.vacancy)||row.managementPilot.plan.vacancy.length>24||row.managementPilot.plan.vacancy.some(m=>typeof m!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)))))throw Error('Hypothèses de trésorerie invalides');
    if(['expenses','reminders'].some(k=>row.rentalManagement?.[k]!==undefined&&(!Array.isArray(row.rentalManagement[k])||row.rentalManagement[k].length>(k==='expenses'?500:50)||!row.rentalManagement[k].every(plain))))throw Error('Journal de suivi invalide');
+   if(row.managementPilot?.incidents?.some(x=>typeof x.id!=='string'||typeof x.title!=='string'||!['reported','quoted','scheduled','completed','closed'].includes(x.status)||!Array.isArray(x.documentIds)||!Array.isArray(x.history)))throw Error('Suivi de travaux invalide');
+   if(row.managementPilot?.departures?.some(x=>typeof x.occupationId!=='string'||!plain(x.identity)||!Array.isArray(x.items)||x.items.length>30))throw Error('Départ invalide');
+   if(row.managementPilot?.reviews?.some(x=>typeof x.month!=='string'||typeof x.fingerprint!=='string'))throw Error('Bilan mensuel invalide');
+   if(row.managementPilot?.bankImports?.some(x=>typeof x.key!=='string'||typeof x.signature!=='string'||!Number.isFinite(x.amount)||x.amount<=0))throw Error('Rapprochement invalide');
+   if(row.annualStatements!==undefined&&(!plain(row.annualStatements)||Object.entries(row.annualStatements).some(([year,x])=>!/^\d{4}$/.test(year)||!plain(x)||!Number.isFinite(x.interest)||x.interest<0||!Number.isFinite(x.insurance)||x.insurance<0||typeof x.reference!=='string')))throw Error('Attestation de crédit invalide');
    if(row.rentalManagement?.payments!==undefined&&(!Array.isArray(row.rentalManagement.payments)||!row.rentalManagement.payments.every(plain)))throw Error('Paiements invalides');
   }
  }
@@ -878,6 +888,7 @@ function loanInsurance(l){if(l.insuranceAmountOverride===true||(l.insuranceAmoun
 function loanPrincipalPayment(l){return Math.max(0,monthlyLoanPayment(l)-loanInsurance(l))}
 function principalRepaid(l){return Math.max(0,(Number(l.initial)||0)-(Number(l.remaining)||0))}
 function totals(){
+  if(typeof ImmOptimaAnalysis!=='undefined')return ImmOptimaAnalysis.aggregate(db.properties,db.loans,db.assets,db.otherDebt??0,{global:true});
   const propValue=db.properties.filter(p=>!p.archived).reduce((s,p)=>s+(Number(p.retainedValue)||Number(p.currentValue)||0),0);
   const propCost=db.properties.filter(p=>!p.archived).reduce((s,p)=>s+propertyCost(p),0);
   const debt=db.loans.reduce((s,l)=>s+(Number(l.remaining)||0),0)+(Number(db.otherDebt)||0);
@@ -928,12 +939,12 @@ function immoptimaRecordDashboardSnapshot(){
  for(const holder of [...new Set(holders)]){
   const properties=holder==='Tous'?db.properties.filter(p=>!p.archived):db.properties.filter(p=>!p.archived&&(p.holder||((p.structure==='SARL de famille')?'SARL de famille':'À attribuer'))===holder);
   const t=totalsFor(properties);
-  const entry={date:day,holder,demo:properties.length&&properties.every(p=>p.demo===DEMO_MARK)?DEMO_MARK:undefined,calculationVersion:3,complete:properties.every(p=>p.retainedValue!==undefined&&p.retainedValue!==''&&Number(p.retainedValue)>0),composition:properties.map(p=>p.id).sort().join('|'),principal:t.principal,initial:ioLoanStats(properties).initial,net:t.net,debt:t.debt,rent:t.rent,cashNet:t.cashNet,charges:t.charges,payments:t.payments,gross:t.gross,grossYield:t.grossYield,netYield:t.netYield};
+  const entry={date:day,holder,demo:properties.length&&properties.every(p=>p.demo===DEMO_MARK)?DEMO_MARK:undefined,calculationVersion:4,ready:t.ready,complete:properties.every(p=>p.retainedValue!==undefined&&p.retainedValue!==''&&Number(p.retainedValue)>0),composition:properties.map(p=>p.id).sort().join('|'),principal:t.principal,initial:ioLoanStats(properties).initial,net:t.net,debt:t.debt,rent:t.rent,cashNet:t.cashNet,charges:t.charges,payments:t.payments,gross:t.gross,grossYield:t.grossYield,netYield:t.netYield};
   const index=db.dashboardSnapshots.findIndex(r=>r.date===day&&r.holder===holder);
   if(index>=0)db.dashboardSnapshots[index]=entry;else db.dashboardSnapshots.push(entry);
  }
  if(!Array.isArray(db.propertySnapshots))db.propertySnapshots=[];
- for(const p of db.properties){const t=totalsFor([p]),entry={date:day,propertyId:p.id,demo:p.demo,calculationVersion:3,complete:p.retainedValue!==undefined&&p.retainedValue!==''&&Number(p.retainedValue)>0,composition:p.id,principal:t.principal,value:t.gross,debt:t.debt,net:t.net,cashNet:t.cashNet,rent:t.rent,charges:t.charges,grossYield:t.grossYield,netYield:t.netYield};const i=db.propertySnapshots.findIndex(r=>r.date===day&&r.propertyId===p.id);if(i<0)db.propertySnapshots.push(entry);else db.propertySnapshots[i]=entry;}
+ for(const p of db.properties){const t=totalsFor([p]),entry={date:day,propertyId:p.id,demo:p.demo,calculationVersion:4,ready:t.ready,complete:p.retainedValue!==undefined&&p.retainedValue!==''&&Number(p.retainedValue)>0,composition:p.id,principal:t.principal,value:t.gross,debt:t.debt,net:t.net,cashNet:t.cashNet,rent:t.rent,charges:t.charges,grossYield:t.grossYield,netYield:t.netYield};const i=db.propertySnapshots.findIndex(r=>r.date===day&&r.propertyId===p.id);if(i<0)db.propertySnapshots.push(entry);else db.propertySnapshots[i]=entry;}
  if(db.propertySnapshots.length>12000)db.propertySnapshots=db.propertySnapshots.slice(-12000);
  if(db.dashboardSnapshots.length>12000)db.dashboardSnapshots=db.dashboardSnapshots.slice(-12000);
 }
@@ -1009,12 +1020,12 @@ function ioOwnerCharges(p){return (Number(p.ownerCharges)||0)+(Number(p.tax)||0)
 function ioGetSeries(kind,period='all',property=null){
  const props=property?[property]:dashboardProperties(),t=totalsFor(props),holder=document.getElementById('ioHolderFilter')?.value||'Tous',keys=IO_CONFIG[kind]?.keys||['net'],cutoff=ioCutoff(period),today=ioToday();
  const raw=property?(db.propertySnapshots||[]).filter(r=>r.propertyId===property.id):(db.dashboardSnapshots||[]).filter(r=>r.holder===holder);
- const dedup=new Map();raw.forEach(r=>{if(!ioDate(r.date)||r.date>today||+ioDate(r.date)<cutoff)return;if(r.complete===false)return;if(['income','yield'].includes(kind)&&![2,3].includes(r.calculationVersion))return;if(!keys.every(k=>r[k]!==null&&r[k]!==''&&Number.isFinite(Number(r[k]))))return;dedup.set(r.date,{...r,value:Number(r.value??r.gross),estimated:false})});
+ const dedup=new Map();raw.forEach(r=>{if(!ioDate(r.date)||r.date>today||+ioDate(r.date)<cutoff)return;if(r.complete===false)return;if(['income','yield'].includes(kind)&&![2,3,4].includes(r.calculationVersion))return;if(r.ready&&keys.some(k=>r.ready[k]===false))return;if(!keys.every(k=>r[k]!==null&&r[k]!==''&&Number.isFinite(Number(r[k]))))return;dedup.set(r.date,{...r,value:Number(r.value??r.gross),estimated:false})});
  let points=[...dedup.values()].sort((a,b)=>a.date.localeCompare(b.date));const hasRealHistory=points.length>=2||(points.length===1&&points[0].date<today);
  if(!hasRealHistory){points=ioEstimatedRows(props,period);if(points.length<2)points=[...dedup.values()];}
  const debtKnown=props.every(p=>{const ls=propertyLoans(p);return ls.length?ls.every(l=>l.remaining!==''&&l.remaining!==null&&l.remaining!==undefined&&Number.isFinite(Number(l.remaining))):p.guidanceCreditMode==='none'||!Array.isArray(p.guidanceEnteredFields)});
  const valueKnown=props.length>0&&props.every(p=>Number(p.retainedValue||p.currentValue)>0);
- const current={principal:debtKnown?t.principal:null,date:today,net:debtKnown&&valueKnown?t.net:null,debt:debtKnown?t.debt:null,gross:valueKnown?t.gross:null,value:valueKnown?t.gross:null,rent:t.rent,charges:t.charges,payments:t.payments,cashNet:t.cashNet,grossYield:t.grossYield,netYield:t.netYield,estimated:false,current:true,complete:props.every(p=>Number(p.retainedValue)>0),composition:props.map(p=>p.id).sort().join('|')};
+ const current={principal:debtKnown&&t.ready?.principal!==false?t.principal:null,date:today,net:debtKnown&&valueKnown?t.net:null,debt:debtKnown?t.debt:null,gross:valueKnown?t.gross:null,value:valueKnown?t.gross:null,rent:t.rent,charges:t.charges,payments:t.payments,cashNet:t.ready?.cashNet===false?null:t.cashNet,grossYield:t.ready?.grossYield===false?null:t.grossYield,netYield:t.ready?.netYield===false?null:t.netYield,estimated:false,current:true,complete:props.every(p=>Number(p.retainedValue)>0),composition:props.map(p=>p.id).sort().join('|')};
  // Append today's actual values; never relabel or overwrite a past recorded observation.
  if(points.length&&points[points.length-1].date===today)points[points.length-1]=current;else points.push(current);
  return {keys,points,partial:!hasRealHistory&&props.some(p=>propertyLoans(p).some(l=>l.rate===''||l.rate===null||l.rate===undefined||Array.isArray(l.guidanceEnteredFields)&&!l.guidanceEnteredFields.includes('rate'))),estimated:!hasRealHistory&&points.some(p=>p.estimated),legacy:raw.some(r=>r.calculationVersion!==2)&&['income','yield'].includes(kind)};
@@ -1171,6 +1182,7 @@ function renderDashboard(){queueMicrotask(()=>window.ioSimpSummaryLinks?.());
  window.ioClientDashboard?.();const incomplete=props.filter(p=>Object.values(ioPropertyDisplayState(p)).some(v=>!v)).length;const notice=document.getElementById('ioCashWarning');if(incomplete&&notice)notice.textContent=(notice.textContent?notice.textContent+' · ':'')+incomplete+' bien(s) à compléter : résultats provisoires.';
 }
 function totalsFor(properties){
+ if(typeof ImmOptimaAnalysis!=='undefined')return ImmOptimaAnalysis.aggregate(properties,db.loans);
  const propValue=properties.reduce((s,p)=>s+(Number(p.retainedValue)||Number(p.currentValue)||0),0);
  const propCost=properties.reduce((s,p)=>s+propertyCost(p),0);
  const ids=new Set(properties.map(p=>p.id));
@@ -1654,6 +1666,7 @@ function ioPrintBankReport(mode){
 
 
 function ioProjectionRows({years=10,pa=0,fa=0,saveM=0,rentA=0,future=0}={}){
+ if(typeof ImmOptimaAnalysis!=='undefined')return ImmOptimaAnalysis.project(db,{years,pa,fa,saveM,rentA,future}).rows;
  const t=totals();let prop=t.propValue,fin=t.assets,rent=t.rent,futureDebt=0;
  const balances=db.loans.map(l=>({loan:l,balance:Math.max(0,Number(l.remaining)||0)})),rows=[];
  for(let y=0;y<=Math.max(0,Math.min(50,years));y++){
@@ -1666,7 +1679,8 @@ function ioProjectionRows({years=10,pa=0,fa=0,saveM=0,rentA=0,future=0}={}){
  return rows;
 }
 function renderProjection(){
- if(db.loans.some(l=>Number(l.remaining)>0&&(l.rate===''||l.rate===null))){const t=totals();document.getElementById('ioProjectionNet').textContent='À compléter';document.getElementById('ioProjectionStart').textContent=euro(t.net);document.getElementById('ioProjectionChange').textContent='—';document.getElementById('projectionTable').innerHTML='<p class="hint">Une mensualité assurance comprise permet le suivi du solde mensuel. Pour projeter le capital restant dû, renseignez aussi le taux du crédit concerné. Aucun amortissement à taux zéro n’est supposé.</p>';const c=document.getElementById('projectionChart');c.getContext('2d').clearRect(0,0,c.width,c.height);return;}
+ const checkedProjection=typeof ImmOptimaAnalysis!=='undefined'?ImmOptimaAnalysis.project(db,{years:Number(document.getElementById('pYears').value||10),pa:Number(document.getElementById('pProperty').value||0)/100,fa:Number(document.getElementById('pFinancial').value||0)/100,saveM:Number(document.getElementById('pSavings').value||0),rentA:Number(document.getElementById('pRent').value||0)/100,future:Number(document.getElementById('pFuture').value||0)}):null;
+ if(checkedProjection&&!checkedProjection.complete||!checkedProjection&&db.loans.some(l=>Number(l.remaining)>0&&(l.rate===''||l.rate===null||l.rate===undefined))){const t=totals();document.getElementById('ioProjectionNet').textContent='À compléter';document.getElementById('ioProjectionStart').textContent=euro(t.net);document.getElementById('ioProjectionChange').textContent='—';document.getElementById('projectionTable').innerHTML='<p class="hint">Une mensualité assurance comprise permet le suivi du solde mensuel. Pour projeter le capital restant dû, renseignez aussi le taux du crédit concerné. Aucun amortissement à taux zéro n’est supposé.</p>';if(checkedProjection)document.getElementById('projectionTable').innerHTML='<p class="hint">Complétez les informations pour obtenir une projection cohérente.</p><ul>'+checkedProjection.issues.map(x=>'<li>'+esc(x.label)+(x.pid?' <button class="secondary" data-analysis-property="'+esc(x.pid)+'">Compléter le bien</button>':'')+(x.loanId?' <button class="secondary" data-analysis-loan="'+esc(x.loanId)+'">Compléter le crédit</button>':'')+'</li>').join('')+'</ul>';const c=document.getElementById('projectionChart');c.getContext('2d').clearRect(0,0,c.width,c.height);return;}
 
  const years=Number(document.getElementById('pYears').value||10),pa=Number(document.getElementById('pProperty').value||0)/100,fa=Number(document.getElementById('pFinancial').value||0)/100,saveM=Number(document.getElementById('pSavings').value||0),rentA=Number(document.getElementById('pRent').value||0)/100,future=Number(document.getElementById('pFuture').value||0);
  const rows=ioProjectionRows({years,pa,fa,saveM,rentA,future});
