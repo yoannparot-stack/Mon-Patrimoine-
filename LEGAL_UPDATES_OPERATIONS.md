@@ -2,7 +2,7 @@
 
 ## État réel
 
-Le code client, le catalogue embarqué et le service Firebase sont préparés. Aucun APK/AAB n’a été généré, aucune fonction n’a été déployée et aucune tâche Cloud Scheduler n’a été activée dans cette intervention. L’APK V85 et la bêta V86 déjà livrés restent inchangés. Le mécanisme sera utilisable sur les téléphones après déploiement du service, publication du premier catalogue revu et livraison d’une version incluant les nouveaux scripts.
+Le code client et le catalogue embarqué sont inclus dans l’APK V87 et la bêta V88, générés le 27 décembre 2026 après le feu vert de l’utilisateur. Le service Firebase est préparé mais aucune fonction n’a été déployée et aucune tâche Cloud Scheduler n’a été activée : les accès de déploiement ne sont pas connectés à cette session. Le catalogue automatique des modèles ne sera actif qu’après déploiement du service et publication du premier catalogue revu. La rubrique client « Veille juridique » fonctionne séparément dans Actualités & conseils avec les flux publics existants et la sélection sourcée ; elle n’exige pas ce nouveau service. Les livrables V85 / V86 restent inchangés. Voir INTEGRATION_V87_V88.md pour les vérifications et livrables de cette génération.
 
 ## Fonctionnement
 
