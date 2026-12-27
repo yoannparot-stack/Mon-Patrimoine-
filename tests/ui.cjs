@@ -170,10 +170,10 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
    assert(geometry.scroll<=geometry.height+1,'analysis scroll while help closed '+kind+' '+width+'x'+height+': '+JSON.stringify(geometry));
    assert(geometry.headerTop>=0&&geometry.helpBottom<=height&&geometry.helpTop>=0,'header and help visible '+kind);
    assert(geometry.plotHeight>=70,'graph remains readable '+kind+' '+JSON.stringify(geometry));assert(geometry.width<=width,'no horizontal overflow');
-   await page.locator('#ioAnalysisBody details summary').click();await page.waitForTimeout(100);
+   await page.locator('#ioAnalysisBody details.io-analysis-help summary').click();await page.waitForTimeout(100);
    assert(await page.evaluate(()=>document.getElementById('ioAnalysisOverlay').scrollHeight>document.getElementById('ioAnalysisOverlay').clientHeight+20),'help expands scrollable page '+kind);
    await page.evaluate(()=>{const o=document.getElementById('ioAnalysisOverlay');o.scrollTop=o.scrollHeight});
-   await page.locator('#ioAnalysisBody details summary').click();await page.waitForTimeout(100);
+   await page.locator('#ioAnalysisBody details.io-analysis-help summary').click();await page.waitForTimeout(100);
    assert(await page.evaluate(()=>{const o=document.getElementById('ioAnalysisOverlay');return o.scrollTop===0&&o.scrollHeight<=o.clientHeight+1}),'closing help restores first viewport '+kind);
    await page.evaluate(()=>immoptimaCloseAnalysis());
   }
