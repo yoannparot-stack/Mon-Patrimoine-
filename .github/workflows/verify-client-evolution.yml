@@ -1,4 +1,5 @@
 name: Verify client evolution without generating APK
+# Recheck readable charts, WebKit controls and the compatible Android source overlay.
 on:
   push:
     paths:
