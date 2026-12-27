@@ -24,6 +24,11 @@ on:
       - 'real-estate-news.js'
       - 'news-selection.json'
       - 'android-news-patch.py'
+      - 'compatibility.js'
+      - 'analysis-engine.js'
+      - 'analysis-refresh.js'
+      - 'customer-operations.js'
+      - 'customer-workspace.js'
       - 'management-pilot.js'
       - 'management-files.js'
       - 'visual-refresh.js'
@@ -141,6 +146,7 @@ jobs:
           cp rental-optimization.js "$(dirname "$ASSET_FILE")/rental-optimization.js"
           cp document-design.js "$(dirname "$ASSET_FILE")/document-design.js"
           cp landlord-tools.js "$(dirname "$ASSET_FILE")/landlord-tools.js"
+          for file in compatibility.js analysis-engine.js analysis-refresh.js customer-operations.js customer-workspace.js; do cp "$file" "$(dirname "$ASSET_FILE")/$file"; done
           cp management-pilot.js "$(dirname "$ASSET_FILE")/management-pilot.js"
           cp management-files.js "$(dirname "$ASSET_FILE")/management-files.js"
           cp visual-refresh.js "$(dirname "$ASSET_FILE")/visual-refresh.js"
@@ -268,6 +274,7 @@ jobs:
           node tests/trial-callback.cjs
           python3 scripts/check-approved-v83.py
           node tests/charge-recovery.cjs
+          node tests/customer-operations.cjs
           node tests/legal-news.cjs
           node tests/client-preparation.cjs
           node tests/rental-collection.cjs
@@ -289,6 +296,8 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/customer-workspace-ui.cjs || exit $?
+          node tests/responsive-complete-ui.cjs || exit $?
           node tests/legal-news-ui.cjs || exit $?
           node tests/rental-client-tools-ui.cjs || exit $?
           node tests/inspection-help-ui.cjs || exit $?
