@@ -1,3 +1,13 @@
+# Lot autorisé — APK V87 et bêta V88
+
+Feu vert explicite de l’utilisateur : intégrer la veille juridique avec la même harmonie visuelle et générer l’APK ainsi que la bêta avec tout le lot en attente. Cette autorisation remplace les anciennes instructions d’attente reproduites plus bas. Le catalogue juridique serveur reste non déployé faute d’accès Firebase connecté ; la rubrique d’information juridique utilise les flux publics existants et la sélection sourcée. Ne pas présenter le service de modèles comme actif tant que son déploiement et sa première publication revue ne sont pas vérifiés.
+
+La veille apparaît dans Actualités & conseils : filtre Juridique, synthèses, publics concernés, dates de publication/mise à jour et d’application distinctes, actions à envisager, source, marquage comme lu et compteur compact dans le dashboard. Aucun envoi de notification ou de courrier à un tiers.
+
+---
+
+Historique du lot préparé :
+
 # Lot en attente — courriers de charges, présentation locative et mises à jour juridiques
 
 Instruction du 27 décembre 2026 : intégrer le tout **sans générer d’APK ni de bêta**. Aucun déploiement serveur n’est lancé. Toutes les modifications de préparation portent [skip ci]. Les livrables V85 / V86 déjà fournis restent inchangés.
