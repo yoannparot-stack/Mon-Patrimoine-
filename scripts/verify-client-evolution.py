@@ -1,5 +1,5 @@
 """Run the repository's existing checks plus the client evolution checks; never build Android."""
-import pathlib, subprocess, sys, shlex
+import pathlib, subprocess, sys, shlex, re, glob
 
 mode = sys.argv[1] if len(sys.argv) > 1 else 'unit'
 source = pathlib.Path('.github/workflows/build.yml').read_text()
@@ -17,8 +17,10 @@ else:
 out = pathlib.Path('qa-out/client-evolution-logs'); out.mkdir(parents=True, exist_ok=True)
 failures = []
 for index, command in enumerate(dict.fromkeys(commands)):
-    result = subprocess.run(shlex.split(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    (out / (str(index).zfill(2) + '-' + pathlib.Path(shlex.split(command)[-1]).name + '.log')).write_text(result.stdout)
+    args = [expanded for arg in shlex.split(command) for expanded in (sorted(glob.glob(arg)) if glob.has_magic(arg) else [arg])]
+    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    log_name = re.sub(r'[^A-Za-z0-9_.-]', '_', pathlib.Path(shlex.split(command)[-1]).name)
+    (out / (str(index).zfill(2) + '-' + log_name + '.log')).write_text(result.stdout)
     print(('PASS ' if result.returncode == 0 else 'FAIL ') + command, flush=True)
     if result.returncode:
         failures.append(command)
