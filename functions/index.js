@@ -41,3 +41,6 @@ Object.assign(exports,require('./play-billing.cjs'));
 
 // Account deletion endpoints remain disabled until deployment and publisher review.
 Object.assign(exports,require('./account-deletion.cjs'));
+
+// Read-only legal model updates and official-source monitoring; no client dossier data.
+Object.assign(exports,require('./legal-updates.cjs'));
