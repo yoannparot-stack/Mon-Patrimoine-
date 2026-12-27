@@ -1,0 +1,12 @@
+'use strict';
+const {createHash}=require('node:crypto'),schema=require('./legal-schema.cjs');
+// Only fixed public sources from the reviewed catalogue are fetched. No client URLs.
+function urls(catalog){return [...new Set(schema.validate(catalog).models.flatMap(m=>m.sources))]}
+function normalizePage(text){const raw=String(text),main=raw.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i),body=(main?main[1]:raw).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<!--[\s\S]*?-->/g,'');const links=[...new Set([...body.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1]))].sort();return body.replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|#160);/g,' ').replace(/\s+/g,' ').trim()+' | links: '+links.join(' ');}
+
+function stable(v){return JSON.stringify((function order(x){if(Array.isArray(x))return x.map(order);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,order(x[k])]));return x})(v));}
+function allowedUrl(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['www.service-public.gouv.fr','www.service-public.fr','www.legifrance.gouv.fr','www.anil.org','www.economie.gouv.fr','www.insee.fr'].includes(u.hostname)}catch{return false}}
+async function fetchOfficial(url,fetcher=fetch){const signal=AbortSignal.timeout(15000);for(let i=0;i<4;i++){if(!allowedUrl(url))throw Error('Source non autorisée');const r=await fetcher(url,{redirect:'manual',signal,headers:{Accept:'text/html','User-Agent':'ImmOptima-Legal-Reference-Watch/1.0'}});if([301,302,303,307,308].includes(r.status)){const location=r.headers.get('location');if(!location)throw Error('Redirection invalide');url=new URL(location,url).href;continue;}return r;}throw Error('Trop de redirections');}
+function fingerprint(text){return createHash('sha256').update(normalizePage(text)).digest('hex')}
+function reconcile(catalog,previous,current,now){const next=JSON.parse(JSON.stringify(catalog));const changed=new Set();for(const url of urls(catalog))if(!previous?.[url]||!current[url]||current[url]!==previous[url])changed.add(url);for(const m of next.models)if(m.sources.some(s=>changed.has(s))&&m.status!=='withdrawn')m.status='review-required';if(JSON.stringify(next.models)!==JSON.stringify(catalog.models)){next.revision++;next.effectiveAt=now;}return {catalog:next,changed:[...changed]};}
+module.exports={stable,fetchOfficial,allowedUrl,urls,normalizePage,fingerprint,reconcile,validate:schema.validate};
