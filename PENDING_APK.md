@@ -1,4 +1,6 @@
-# Lot autorisé — APK V87 et bêta V88
+# Lot livré — APK V87 et bêta V88
+
+Livrables générés et sauvegardés. Tous les contrôles sur Android 14 et 16 ont réussi, y compris les PDF, la bêta et les notifications. Référence : `INTEGRATION_V87_V88.md`. Le service de mise à jour des modèles reste à activer côté Firebase.
 
 Feu vert explicite de l’utilisateur : intégrer la veille juridique avec la même harmonie visuelle et générer l’APK ainsi que la bêta avec tout le lot en attente. Cette autorisation remplace les anciennes instructions d’attente reproduites plus bas. Le catalogue juridique serveur reste non déployé faute d’accès Firebase connecté ; la rubrique d’information juridique utilise les flux publics existants et la sélection sourcée. Ne pas présenter le service de modèles comme actif tant que son déploiement et sa première publication revue ne sont pas vérifiés.
 
