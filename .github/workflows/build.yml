@@ -17,6 +17,10 @@ on:
       - 'landlord-tools.js'
       - 'rental-management.js'
       - 'rental-inspections.js'
+      - 'legal-updates.js'
+      - 'legal-catalog.json'
+      - 'charge-recovery.js'
+      - 'rental-ui-refresh.js'
       - 'real-estate-news.js'
       - 'news-selection.json'
       - 'android-news-patch.py'
@@ -144,6 +148,10 @@ jobs:
           cp real-estate-news.js "$(dirname "$ASSET_FILE")/real-estate-news.js"
           cp news-selection.json "$(dirname "$ASSET_FILE")/news-selection.json"
           cp rental-inspections.js "$(dirname "$ASSET_FILE")/rental-inspections.js"
+          cp legal-updates.js "$(dirname "$ASSET_FILE")/legal-updates.js"
+          cp legal-catalog.json "$(dirname "$ASSET_FILE")/legal-catalog.json"
+          cp charge-recovery.js "$(dirname "$ASSET_FILE")/charge-recovery.js"
+          cp rental-ui-refresh.js "$(dirname "$ASSET_FILE")/rental-ui-refresh.js"
           cp rental-management.js "$(dirname "$ASSET_FILE")/rental-management.js"
           cp property-readiness.js "$(dirname "$ASSET_FILE")/property-readiness.js"
           cp client-simplicity.js "$(dirname "$ASSET_FILE")/client-simplicity.js"
@@ -259,6 +267,7 @@ jobs:
           node tests/access.cjs
           node tests/trial-callback.cjs
           python3 scripts/check-approved-v83.py
+          node tests/charge-recovery.cjs
           node tests/client-preparation.cjs
           node tests/rental-collection.cjs
           node tests/rental-advertised.cjs
@@ -279,6 +288,7 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/rental-client-tools-ui.cjs || exit $?
           node tests/inspection-help-ui.cjs || exit $?
           node tests/rental-retrieval-ui.cjs || exit $?
           node tests/plus-navigation-ui.cjs || exit $?
