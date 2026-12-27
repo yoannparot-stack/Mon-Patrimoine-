@@ -1,3 +1,23 @@
+# Lot en attente — courriers de charges, présentation locative et mises à jour juridiques
+
+Instruction du 27 décembre 2026 : intégrer le tout **sans générer d’APK ni de bêta**. Aucun déploiement serveur n’est lancé. Toutes les modifications de préparation portent [skip ci]. Les livrables V85 / V86 déjà fournis restent inchangés.
+
+## Ajouts préparés
+
+- Relance amiable et mise en demeure de charges : période, décompte, paiements affectés, solde exact, date, délai demandé après réception, justificatifs et signature. Reprise explicite d’une régularisation conservée avec coordonnées historiques ; aucun impayé déduit automatiquement, aucun nouveau paiement créé, aucun envoi automatique ni frais de relance ajouté.
+- Garde-fous sur les régularisations et forfaits, les dates d’exigibilité, la communication du décompte et la vérification des paiements/échéanciers. Les copies et le brouillon restent dans le dossier du bien et dans les sauvegardes.
+- Présentation harmonisée des loyers/quittances, dossier logement et outils bailleur : en-tête bleu nuit, onglets alignés, cartes blanches et formulaires plus lisibles sur mobile.
+- Liens vers les champs manquants : ouverture de toutes les rubriques fermées, focus, repère visuel et mise à jour des listes à mesure de la saisie.
+- Catalogue juridique et récupération automatique des versions revues ; veille quotidienne des sources officielles préparée côté serveur, sans validation automatique des évolutions. Versions et dates des modèles, repli hors ligne, conservation de l’édition des documents déjà établis et signalement des modèles à revoir ou nécessitant un moteur plus récent.
+
+**Activation restante :** le service de catalogue/veille doit être mis en ligne et un premier catalogue revu doit être publié. Ces opérations n’ont pas été effectuées. Voir `LEGAL_UPDATES_OPERATIONS.md` pour le fonctionnement et la procédure concrète. Une future version de l’application devra inclure les scripts préparés pour que les téléphones puissent utiliser ce mécanisme.
+
+Les tests ciblés sont décrits dans `LEGAL_UPDATES_OPERATIONS.md`. Attendre un nouveau feu vert explicite avant toute génération Android.
+
+---
+
+Historique du lot livré précédemment :
+
 # Lot terminé — APK V85 / bêta V86
 
 Livrables générés et sauvegardés ; vérification Android 14 et 16 réussie. Référence : `INTEGRATION_V85_V86.md`. Aucun point de ce lot ne reste en attente de génération.
