@@ -1,18 +1,37 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-19",
+  "reviewedAt": "2026-12-27",
   "items": [
     {
       "curated": true,
-      "reviewedAt": "2026-12-19",
-      "updatedAt": null,
+      "reviewedAt": "2026-12-27",
+      "publishedAt": "2026-03-06",
+      "updatedAt": "2026-12-08",
+      "title": "Impayés et aides au logement : préparez le changement de règles",
+      "summary": "Service Public présente de nouvelles règles pour les impayés des bénéficiaires d’aides personnelles au logement. Elles concernent les situations signalées à partir du 1er janvier 2027. La fiche précise les conditions et démarches à vérifier selon le dossier.",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18832",
+      "source": "Service Public",
+      "kind": "legal",
+      "category": "Location",
+      "audience": "Bailleurs dont le locataire bénéficie d’une aide personnelle au logement.",
+      "effectiveAt": "2027-01-01",
+      "effectiveNote": "Pour les impayés signalés à partir de cette date, selon les conditions de la source.",
+      "action": "Relisez les conditions de signalement à la Caf ou à la MSA et les démarches adaptées avant d’agir. L’application n’effectue aucun signalement."
+    },
+    {
+      "curated": true,
+      "reviewedAt": "2026-12-27",
+      "updatedAt": "2026-12-17",
       "title": "Climat et assurance : les changements à examiner pour votre bien",
       "summary": "Une analyse de l’ANIL détaille une loi publiée en décembre sur l’adaptation au changement climatique. Elle examine notamment les risques liés aux sols et les mécanismes d’assurance. Consultez les dispositions et leur calendrier avant d’en déduire une obligation pour votre logement.",
       "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2026/changement-climatique-politique-dadaptation-et-mecanismes-dassurance/",
       "source": "ANIL · analyse juridique",
-      "kind": "news",
+      "kind": "legal",
       "category": "Travaux & énergie",
-      "publishedAt": "2026-12-17"
+      "publishedAt": null,
+      "audience": "Propriétaires et acquéreurs ; bailleurs pour les informations sur les risques.",
+      "effectiveNote": "Calendrier différent selon les mesures ; certains textes d’application restent attendus.",
+      "action": "Consultez les dispositions relatives à votre bien et vérifiez les informations sur les risques à remettre lors d’une vente ou d’une location."
     },
     {
       "curated": true,
