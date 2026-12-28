@@ -21,6 +21,15 @@ https://www.service-public.gouv.fr/particuliers/vosdroits/F188
 
 ## Vérification et livraison
 
-Suites locales logiques, tests des formulaires/offre/pilotage et matrice Chromium : réussis avant construction. La matrice comprend 306 contrôles sur neuf configurations de largeur et taille de texte. Les autres contrôles navigateur, la construction signée et les essais sur APK installé sont lancés par le workflow du commit livré. Les résultats définitifs, les empreintes des APK et le lien d’exécution seront consignés après réussite.
+Suites locales logiques, tests des formulaires/offre/pilotage et matrice Chromium : réussis avant construction. La matrice comprend 306 contrôles sur neuf configurations de largeur et taille de texte. Les contrôles navigateur complets, la construction signée, l’installation de la bêta et les parcours sur APK installé réussissent sur émulateurs Android 14 (API 34) et Android 16 (API 36). Les huit tâches de validation du workflow sont réussies. Les essais natifs vérifient notamment l’enregistrement et la réouverture des PDF, les états des lieux d’entrée/sortie nus et meublés signés, le partage de l’offre avec PDF, les détails financiers facultatifs et les trois états du pilotage. Les notifications, leur refus/autorisation et l’ouverture depuis une notification sont vérifiés. La tâche de pilotage API 36 a nécessité une relance après une interruption du transport de test CDP (« Promise was collected »), survenue après le succès de la notification réelle ; la relance complète est réussie.
+
+Source construite : `4cec571ba75df435c1233ff337ea72494e13ee10`.
+Exécution : https://github.com/yoannparot-stack/Mon-Patrimoine-/actions/runs/52343709317
+
+Livraisons conservées dans la Bibliothèque :
+- `ImmOptima-Test-v91.apk` — 9 465 172 octets ; SHA-256 `eebf424729fc8a61429502436920129018a8fa09741130864c62846fce779dce`.
+- `ImmOptima-Client-Beta-v92.apk` — 7 838 345 octets ; SHA-256 `0840f2cc8efa4e23be0b94ed32f18984fae6114d0ec29c0e5c63ba8225a661ea`.
+
+Les ressources embarquées ont été comparées aux sources attendues : 14 modules du paquet personnel et les 53 ressources préparées de la bêta. Les tests documentent les scénarios exercés ; ils ne constituent pas une garantie d’absence de défaut sur tout appareil.
 
 Les tests utilisent des personnes fictives et des adresses example.invalid. Aucune publication Play, aucun achat, aucun courriel réel et aucun déploiement Firebase ne font partie de cette livraison.
