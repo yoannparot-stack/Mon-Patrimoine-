@@ -314,6 +314,7 @@ jobs:
           set +e
           node tests/followup-pdf-ui.cjs || exit $?
           node tests/rental-followup-ui.cjs || exit $?
+          node tests/correspondence-context-ui.cjs || exit $?
           node tests/customer-workspace-ui.cjs || exit $?
           node tests/responsive-complete-ui.cjs || exit $?
           node tests/legal-news-ui.cjs || exit $?
