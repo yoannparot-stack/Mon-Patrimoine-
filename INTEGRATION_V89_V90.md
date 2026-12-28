@@ -23,4 +23,12 @@ Tests déterministes des états d’envoi, relance et réception, contacts histo
 
 Le moteur PDF embarqué utilise pdfmake 0.2.20, html-to-pdfmake 2.5.32 et les polices Roboto, avec leurs licences incluses. Aucun serveur ne reçoit les documents. La mise en page de la pièce jointe est adaptée au moteur embarqué ; le texte complet, les montants, les images de signature et la pagination sont contrôlés. Les tests natifs vérifient la génération du PDF réel et son texte, le partage Android et l’absence de faux statut envoyé. Aucun courriel réel n’est envoyé dans les tests. Les services Firebase non déployés et les achats de production ne sont pas activés par cette livraison. Le coût et le fonctionnement d’une messagerie propre au téléphone restent indépendants de l’application.
 
-Statut de livraison : compilation et contrôles natifs à confirmer par le résultat GitHub Actions du commit livré.
+Statut de livraison : compilation signée et les huit jobs de vérification GitHub Actions réussis. Source APK : b54ba0785e7c81589bc36cb7f4968c3ba4f0c090.
+
+Exécution : https://github.com/yoannparot-stack/Mon-Patrimoine-/actions/runs/52265482408
+
+Contrôles réussis : 35 suites logiques locales ; parcours navigateur du workflow ; 306 contrôles de rendu par moteur Chromium, Firefox et WebKit ; installation, pilotage et parcours complets sur émulateurs Android API 34 et 36. Les parcours natifs vérifient les PDF locatifs, quatre états des lieux et le PDF du suivi avec partage Android, conservation locale et confirmation explicite. Ces résultats ne garantissent pas l’absence de défaut sur tous les téléphones.
+
+Livrable personnel : ImmOptima-Test-v89.apk, 9 452 884 octets.
+SHA-256 : a30ce906e9225a3617e4297a24aefe2abf47893d56dfc4a56d02372904936e48.
+Les ressources JavaScript ajoutées dans l’APK ont été comparées aux sources validées. La bêta V90 et son AAB sont disponibles dans les artefacts du même workflow ; aucune publication Play effectuée.
