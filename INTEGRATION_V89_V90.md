@@ -1,0 +1,26 @@
+# ImmOptima — intégration locataire et préparation V89 / V90
+
+Autorisation utilisateur du 28 décembre 2026 : intégrer les évolutions, vérifier et générer l’APK. Aucun dépôt Google Play ni envoi à un locataire demandé.
+
+## Intégration dans les écrans existants
+
+- Dossier du bien et pilotage : coordonnées du locataire, candidatures locales avec pièces PDF/JPEG/PNG, équipements et garanties, préparation annuelle par bien et détenteur.
+- Bail, document locatif et état des lieux : préparation d’un PDF initial conservé localement, ouverture du partage Android avec destinataire et message, confirmation manuelle de l’envoi, attente de retour, rappel/relance et ajout du PDF signé reçu. Aucun code, certificat ou preuve d’identité présumé ; aucun espace locataire hébergé.
+- Le PDF initial reste distinct du PDF retourné ; la relance reprend le PDF initial. Les coordonnées historiques ne sont pas remplacées par celles du locataire courant. Les rappels passent par le mécanisme existant et disparaissent du suivi actif après réception/annulation.
+- Les pièces restent sur l’appareil dans le stockage local déjà utilisé. Le dossier complet doit être exporté pour transférer les fichiers ; la sauvegarde du patrimoine conserve leurs références. Aucune collecte de documents sensibles via serveur public.
+- La candidature est saisie depuis les informations reçues et un formulaire texte vierge peut être transmis ; aucune page publique de dépôt. La sélection est manuelle.
+- Fiscalité : reprise des flux réellement renseignés, attestations de crédit, détention et régime déclarés, liste des vérifications et exports CSV/JSON. Les encaissements incluant les charges ne sont pas annoncés comme une base fiscale à reporter. Aucun calcul d’impôt, abattement, amortissement ou dépôt de déclaration.
+- Banque : import CSV et propositions de rapprochement à confirmer, contrôle des doublons et affectation des paiements existants. Aucune connexion bancaire automatique ni prestataire payant ajouté.
+- États des lieux : photos, constats et signatures sur smartphone conservent le moteur existant.
+
+## Corrections de compatibilité
+
+La fiche du bien conserve sa hauteur minimale de graphique. La fiabilité des données est intégrée à l’aide existante pour éviter le recouvrement de son bouton. Les menus natifs WebKit sont remplacés visuellement par des sélecteurs standards avec flèche et largeur contenue ; les options restent sélectionnables. Pas de masquage global des débordements.
+
+## Vérification
+
+Tests déterministes des états d’envoi, relance et réception, contacts historiques, fichiers locaux et échecs de sauvegarde. Parcours navigateur réels, matrices d’affichage, préparation client isolée, compilation Android et tests sur APK installé.
+
+Les tests natifs vérifient la génération du PDF réel et son texte, le partage Android et l’absence de faux statut envoyé. Aucun courriel réel n’est envoyé dans les tests. Les services Firebase non déployés et les achats de production ne sont pas activés par cette livraison. Le coût et le fonctionnement d’une messagerie propre au téléphone restent indépendants de l’application.
+
+Statut de livraison : compilation et contrôles natifs à confirmer par le résultat GitHub Actions du commit livré.
