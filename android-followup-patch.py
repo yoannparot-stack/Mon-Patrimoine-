@@ -4,7 +4,7 @@ import sys
 p=Path(sys.argv[1])/'app/src/main/java/com/monpatrimoine/app/MainActivity.java'
 s=p.read_text()
 anchor='@JavascriptInterface public void printBankSummary() {'
-assert s.count(anchor)==1 and 'renderFollowupPdf(' not in s
+assert s.count(anchor)==1 and 'shareFollowupPdf(' not in s
 s=s.replace(anchor,'''@JavascriptInterface public void openFollowupContact(String kind,String value){
                 runOnUiThread(() -> {if(!immoptimaRentalOrigin()||value==null)return;try{
                     android.content.Intent intent;
@@ -14,66 +14,13 @@ s=s.replace(anchor,'''@JavascriptInterface public void openFollowupContact(Strin
                     startActivity(intent);
                 }catch(Exception e){android.widget.Toast.makeText(MainActivity.this,"Aucune application adaptée n’est disponible.",android.widget.Toast.LENGTH_LONG).show();}});
             }
-            @JavascriptInterface public void renderFollowupPdf(String html,String title,String requestId){
-                runOnUiThread(() -> {if(immoptimaRentalOrigin()) beginFollowupPdf(html,title,requestId);});
-            }
             @JavascriptInterface public void shareFollowupPdf(String data,String filename,String email,String subject,String body){
                 runOnUiThread(() -> {if(immoptimaRentalOrigin()) shareFollowupPdfFile(data,filename,email,subject,body);});
             }
             '''+anchor,1)
 marker='    private void beginSaveFile(String content, String filename, String mimeType) {'
 assert s.count(marker)==1
-methods=r'''    private android.webkit.WebView followupPdfView;
-    private void followupPdfResult(String id,String data,String error){
-        if(immoptimaRentalOrigin())webView.evaluateJavascript("window.ioFollowupPdfResult && window.ioFollowupPdfResult("+org.json.JSONObject.quote(id)+","+org.json.JSONObject.quote(data)+","+org.json.JSONObject.quote(error)+")",null);
-    }
-    private void beginFollowupPdf(String html,String title,String requestId){
-        if(requestId==null||!requestId.matches("[a-zA-Z0-9_-]{1,100}"))return;
-        if(followupPdfView!=null){followupPdfResult(requestId,"","Un PDF est déjà en cours de préparation.");return;}
-        if(html==null||html.length()>4000000||!html.startsWith("<!doctype html>")){followupPdfResult(requestId,"","Document invalide ou trop volumineux.");return;}
-        final android.webkit.WebView paper=new android.webkit.WebView(this);followupPdfView=paper;
-        paper.getSettings().setJavaScriptEnabled(false);paper.getSettings().setAllowFileAccess(false);paper.getSettings().setAllowContentAccess(false);paper.getSettings().setBlockNetworkLoads(true);
-        final String job=title==null?"Document ImmOptima":title.substring(0,Math.min(title.length(),150));
-        final java.util.concurrent.atomic.AtomicBoolean finished=new java.util.concurrent.atomic.AtomicBoolean(false);
-        final android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper());
-        final java.util.function.BiConsumer<String,String> finish=(data,error)->{
-            if(!finished.compareAndSet(false,true))return;
-            if(followupPdfView==paper)followupPdfView=null;
-            followupPdfResult(requestId,data,error);paper.stopLoading();paper.destroy();
-        };
-        handler.postDelayed(()->finish.accept("","La préparation du PDF a expiré. Réessayez."),30000);
-        paper.setWebViewClient(new android.webkit.WebViewClient(){
-            boolean started=false;
-            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view,String url){return true;}
-            @Override public void onPageFinished(android.webkit.WebView view,String url){
-                if(started||finished.get())return;started=true;
-                try{
-                    final android.print.PrintDocumentAdapter adapter=paper.createPrintDocumentAdapter(job);
-                    final android.print.PrintAttributes attrs=new android.print.PrintAttributes.Builder().setMediaSize(android.print.PrintAttributes.MediaSize.ISO_A4).setResolution(new android.print.PrintAttributes.Resolution("pdf","PDF",300,300)).setMinMargins(android.print.PrintAttributes.Margins.NO_MARGINS).setColorMode(android.print.PrintAttributes.COLOR_MODE_COLOR).build();
-                    adapter.onStart();
-                    adapter.onLayout(null,attrs,new android.os.CancellationSignal(),new android.print.PrintDocumentAdapter.LayoutResultCallback(){
-                        @Override public void onLayoutFailed(CharSequence error){adapter.onFinish();finish.accept("","Création du PDF impossible.");}
-                        @Override public void onLayoutCancelled(){adapter.onFinish();finish.accept("","Préparation du PDF annulée.");}
-                        @Override public void onLayoutFinished(android.print.PrintDocumentInfo info,boolean changed){
-                            if(finished.get())return;
-                            try{
-                                final java.io.File file=java.io.File.createTempFile("immoptima-pdf-",".pdf",getCacheDir());
-                                final android.os.ParcelFileDescriptor fd=android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_WRITE|android.os.ParcelFileDescriptor.MODE_TRUNCATE);
-                                adapter.onWrite(new android.print.PageRange[]{android.print.PageRange.ALL_PAGES},fd,new android.os.CancellationSignal(),new android.print.PrintDocumentAdapter.WriteResultCallback(){
-                                    private void done(String message){try{fd.close();}catch(Exception ignored){}adapter.onFinish();try{if(!message.isEmpty())throw new java.io.IOException(message);if(file.length()<5||file.length()>5242880)throw new java.io.IOException("PDF trop volumineux (5 Mo maximum).");byte[] bytes=java.nio.file.Files.readAllBytes(file.toPath());finish.accept(android.util.Base64.encodeToString(bytes,android.util.Base64.NO_WRAP),"");}catch(Exception e){finish.accept("",e.getMessage()==null?"PDF indisponible.":e.getMessage());}finally{file.delete();}}
-                                    @Override public void onWriteFinished(android.print.PageRange[] pages){done("");}
-                                    @Override public void onWriteFailed(CharSequence error){done("Création du PDF impossible.");}
-                                    @Override public void onWriteCancelled(){done("Préparation du PDF annulée.");}
-                                });
-                            }catch(Exception e){adapter.onFinish();finish.accept("","Création du PDF impossible.");}
-                        }
-                    },new android.os.Bundle());
-                }catch(Exception e){finish.accept("","Création du PDF impossible.");}
-            }
-        });
-        paper.loadDataWithBaseURL(null,html,"text/html","UTF-8",null);
-    }
-    private void shareFollowupPdfFile(String data,String filename,String email,String subject,String body){
+methods=r'''    private void shareFollowupPdfFile(String data,String filename,String email,String subject,String body){
         try{
             if(email==null||email.length()>254||email.contains("\n")||email.contains("\r")||!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches())throw new IllegalArgumentException();
             if(data==null||data.length()>7000000||filename==null||!filename.matches("[a-zA-Z0-9_-]+[.]pdf"))throw new IllegalArgumentException();

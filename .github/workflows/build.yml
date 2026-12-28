@@ -32,6 +32,9 @@ on:
       - 'rental-followup.js'
       - 'rental-followup-ui.js'
       - 'android-followup-patch.py'
+      - 'followup-pdf.js'
+      - 'vendor-*.js'
+      - 'vendor-licenses.txt'
       - 'management-pilot.js'
       - 'management-files.js'
       - 'visual-refresh.js'
@@ -149,7 +152,7 @@ jobs:
           cp rental-optimization.js "$(dirname "$ASSET_FILE")/rental-optimization.js"
           cp document-design.js "$(dirname "$ASSET_FILE")/document-design.js"
           cp landlord-tools.js "$(dirname "$ASSET_FILE")/landlord-tools.js"
-          for file in compatibility.js analysis-engine.js analysis-refresh.js customer-operations.js customer-workspace.js rental-followup.js rental-followup-ui.js; do cp "$file" "$(dirname "$ASSET_FILE")/$file"; done
+          for file in compatibility.js analysis-engine.js analysis-refresh.js customer-operations.js customer-workspace.js rental-followup.js rental-followup-ui.js followup-pdf.js vendor-pdfmake.js vendor-pdf-fonts.js vendor-html-pdf.js vendor-licenses.txt; do cp "$file" "$(dirname "$ASSET_FILE")/$file"; done
           cp management-pilot.js "$(dirname "$ASSET_FILE")/management-pilot.js"
           cp management-files.js "$(dirname "$ASSET_FILE")/management-files.js"
           cp visual-refresh.js "$(dirname "$ASSET_FILE")/visual-refresh.js"
@@ -309,6 +312,7 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
           set +e
+          node tests/followup-pdf-ui.cjs || exit $?
           node tests/rental-followup-ui.cjs || exit $?
           node tests/customer-workspace-ui.cjs || exit $?
           node tests/responsive-complete-ui.cjs || exit $?

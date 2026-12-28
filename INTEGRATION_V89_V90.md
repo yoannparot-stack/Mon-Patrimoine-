@@ -21,6 +21,6 @@ La fiche du bien conserve sa hauteur minimale de graphique. La fiabilité des do
 
 Tests déterministes des états d’envoi, relance et réception, contacts historiques, fichiers locaux et échecs de sauvegarde. Parcours navigateur réels, matrices d’affichage, préparation client isolée, compilation Android et tests sur APK installé.
 
-Les tests natifs vérifient la génération du PDF réel et son texte, le partage Android et l’absence de faux statut envoyé. Aucun courriel réel n’est envoyé dans les tests. Les services Firebase non déployés et les achats de production ne sont pas activés par cette livraison. Le coût et le fonctionnement d’une messagerie propre au téléphone restent indépendants de l’application.
+Le moteur PDF embarqué utilise pdfmake 0.2.20, html-to-pdfmake 2.5.32 et les polices Roboto, avec leurs licences incluses. Aucun serveur ne reçoit les documents. La mise en page de la pièce jointe est adaptée au moteur embarqué ; le texte complet, les montants, les images de signature et la pagination sont contrôlés. Les tests natifs vérifient la génération du PDF réel et son texte, le partage Android et l’absence de faux statut envoyé. Aucun courriel réel n’est envoyé dans les tests. Les services Firebase non déployés et les achats de production ne sont pas activés par cette livraison. Le coût et le fonctionnement d’une messagerie propre au téléphone restent indépendants de l’application.
 
 Statut de livraison : compilation et contrôles natifs à confirmer par le résultat GitHub Actions du commit livré.
