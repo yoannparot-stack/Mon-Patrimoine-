@@ -8,7 +8,7 @@ if mode == 'unit':
     commands = [line.strip() for line in block.splitlines() if line.strip().startswith(('node tests/', 'node --test functions/', 'python3 tests/', 'python3 scripts/check-approved'))]
     commands += ['node tests/customer-operations.cjs']
 elif mode == 'browser':
-    block = source[source.index('          node tests/legal-news-ui.cjs'):source.index('      - name: Build debug APK')]
+    block = source[source.index('          node tests/legal-news-ui.cjs'):source.index('      - name: Upload browser verification')]
     commands = [line.strip().split(' ||')[0] for line in block.splitlines() if line.strip().startswith('node tests/') and 'responsive-complete-ui' not in line]
     commands += ['node tests/customer-workspace-ui.cjs']
 else:

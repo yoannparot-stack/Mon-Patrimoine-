@@ -291,6 +291,14 @@ jobs:
           npm ci --ignore-scripts --prefix rental-public
           npm --prefix rental-public test
 
+      - name: Build debug APK
+        run: |
+          ROOT="$(find android-project -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)"
+          cd "$ROOT"
+          gradle :app:assembleDebug --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/apk-out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apk-out/ImmOptima-Firebase-Preview-debug.apk"
+
       - name: Set up browser regression tests
         uses: actions/setup-node@v4
         with:
@@ -368,14 +376,6 @@ jobs:
           name: ImmOptima-Web-Verification
           path: qa-out/
           if-no-files-found: warn
-
-      - name: Build debug APK
-        run: |
-          ROOT="$(find android-project -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)"
-          cd "$ROOT"
-          gradle :app:assembleDebug --stacktrace
-          mkdir -p "$GITHUB_WORKSPACE/apk-out"
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apk-out/ImmOptima-Firebase-Preview-debug.apk"
 
       - name: Sign APK with persistent test certificate when configured
         env:

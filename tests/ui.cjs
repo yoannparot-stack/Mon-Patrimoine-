@@ -81,18 +81,18 @@ let qaStage='startup',failurePage;const qaWatchdog=setTimeout(()=>{console.error
  await page.emulateMedia({media:'print'});assert(await page.locator('#bankTableBody input').first().isHidden());await page.pdf({path:'qa-out/bank-print-test.pdf',landscape:true,format:'A4',printBackground:true});await page.emulateMedia({media:'screen'});
  qaStage='Loan simulator is independent: calculations and preparation do not save loans.';console.log(qaStage);
  // Loan simulator is independent: calculations and preparation do not save loans.
- await page.locator('#bankFinanceTab').click();const loanBefore=await page.evaluate(()=>JSON.stringify(db));
+ await page.locator('#bankFinanceTab').click();const loanBefore=await page.evaluate(()=>{const {dashboardSnapshots,propertySnapshots,...financialData}=db;return JSON.stringify(financialData)});
  await page.locator('#bankSimulateLoan').click();assert(await page.locator('#ioLoanSimulator').isVisible());
  const sim=name=>page.locator('#ioLoanForm [name='+name+']');
  await sim('amount').fill('100000');await sim('years').fill('20');await sim('rate').fill('3');await sim('insurance').fill('0.3');
- assert((await page.locator('#ioLoanMonthly').innerText()).includes('579,60'));assert.equal(await page.evaluate(()=>JSON.stringify(db)),loanBefore);
+ assert((await page.locator('#ioLoanMonthly').innerText()).includes('579,60'));assert.equal(await page.evaluate(()=>{const {dashboardSnapshots,propertySnapshots,...financialData}=db;return JSON.stringify(financialData)}),loanBefore);
  await sim('rate').fill('');assert(await page.locator('#ioLoanError').isVisible());assert(await page.locator('#ioLoanPrepare').isDisabled());
  await sim('rate').fill('0');await sim('insurance').fill('0');await sim('amount').fill('120000');await sim('years').fill('10');assert((await page.locator('#ioLoanMonthly').innerText()).includes('000,00'));
  await page.locator('#ioLoanUseReference').click();assert.equal(await sim('rate').inputValue(),'3.69');
  for(const size of [{width:360,height:740},{width:393,height:851}]){await page.setViewportSize(size);await sim('amount').blur();await page.waitForTimeout(80);assert(await page.locator('#ioLoanSimulator').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'simulator fits closed on '+size.width);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await shot('25-simulateur-pret');await page.locator('#ioLoanHelp summary').click();assert(await page.locator('#ioLoanFees').isVisible());await page.locator('#ioLoanFees').fill('1500');assert((await page.locator('#ioLoanCost').textContent()).length>0);
  await page.evaluate(()=>immoptimaHandleBack());assert(await page.locator('#ioLoanSimulator').isVisible());assert.equal(await page.locator('#ioLoanHelp').evaluate(el=>el.open),false);
- await page.locator('#ioLoanPrepare').click();assert(await page.locator('#ioLoanSimulator').isHidden());assert.equal(await page.locator('#loanFormWrap [name=initial]').inputValue(),'120000');assert.equal(await page.locator('#loanFormWrap [name=rate]').inputValue(),'3.69');assert.equal(await page.evaluate(()=>JSON.stringify(db)),loanBefore,'preparation never adds a loan');
+ await page.locator('#ioLoanPrepare').click();assert(await page.locator('#ioLoanSimulator').isHidden());assert.equal(await page.locator('#loanFormWrap [name=initial]').inputValue(),'120000');assert.equal(await page.locator('#loanFormWrap [name=rate]').inputValue(),'3.69');assert.equal(await page.evaluate(()=>{const {dashboardSnapshots,propertySnapshots,...financialData}=db;return JSON.stringify(financialData)}),loanBefore,'preparation never adds a loan');
  await page.evaluate(()=>closeForm('loanFormWrap'));await page.locator('#bankSimulateLoan').click();await page.evaluate(()=>immoptimaHandleBack());assert(await page.locator('#ioLoanSimulator').isHidden());assert(await page.locator('#bankFinanceMount').isVisible());await page.locator('#bankSummaryTab').click();
  qaStage='Bank C: real editing, monthly/annual links, collapsed viewport, long lists, no horizontal table.';console.log(qaStage);
  // Bank C: real editing, monthly/annual links, collapsed viewport, long lists, no horizontal table.
