@@ -1,0 +1,86 @@
+{
+  "status": "textes_prepares_visuels_a_realiser_non_publies",
+  "date": "2026-12-29",
+  "appTitle": "ImmOptima : Gestion Locative",
+  "visualSubtitle": "Gestion locative et patrimoine",
+  "signature": "Un seul outil pour tout votre patrimoine",
+  "supportEmail": "immoptima12@gmail.com",
+  "screenCanvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "featureGraphic": {
+    "width": 1024,
+    "height": 500,
+    "title": "ImmOptima",
+    "subtitle": "Gestion locative et patrimoine",
+    "signature": "Un seul outil pour tout votre patrimoine"
+  },
+  "icon": {
+    "width": 512,
+    "height": 512
+  },
+  "palette": [
+    "#06233e",
+    "#00bfe0",
+    "#00d6a0",
+    "#ffffff"
+  ],
+  "screens": [
+    {
+      "order": 1,
+      "title": "Votre patrimoine, en un regard",
+      "subtitle": "Les chiffres essentiels réunis au même endroit.",
+      "screen": "Tableau de bord avec bien, crédit, revenu et solde estimé avant impôts",
+      "alt": "Tableau de bord ImmOptima renseigné avec un patrimoine fictif."
+    },
+    {
+      "order": 2,
+      "title": "Comprenez ce que rapporte votre bien",
+      "subtitle": "Loyers, dépenses et crédit : visualisez votre équilibre.",
+      "screen": "Fiche d’un bien fictif, indicateurs cohérents avec le tableau de bord",
+      "alt": "Fiche immobilière présentant revenus, dépenses et crédit saisis."
+    },
+    {
+      "order": 3,
+      "title": "Vos quittances sans tout ressaisir",
+      "subtitle": "Coordonnées et période reprises, PDF prêt à vérifier.",
+      "screen": "Quittance complète après paiement confirmé, identité fictive",
+      "alt": "Quittance de loyer avec une période complète et des coordonnées fictives."
+    },
+    {
+      "order": 4,
+      "title": "Repérez les paiements à vérifier",
+      "subtitle": "Un statut clair et la prochaine action à effectuer.",
+      "screen": "Pilotage d’un paiement partiel et bouton d’action",
+      "alt": "Pilotage locatif signalant un paiement partiel enregistré."
+    },
+    {
+      "order": 5,
+      "title": "Préparez une relance adaptée",
+      "subtitle": "Choisissez le motif et le document à joindre.",
+      "screen": "Nouveau formulaire de relance par motif, période et document sélectionnés",
+      "alt": "Formulaire de relance locative avec motif et document de référence."
+    },
+    {
+      "order": 6,
+      "title": "Les informations utiles, au même endroit",
+      "subtitle": "Locataire, documents, équipements : retrouvez vos repères.",
+      "screen": "Dossier du logement avec les accès réellement disponibles",
+      "alt": "Dossier d’un logement fictif réunissant les accès locataire et documents."
+    }
+  ],
+  "productionInstructions": [
+    "Utiliser les écrans réels de la prochaine version validée, avec des données exclusivement fictives et des montants cohérents entre les écrans.",
+    "Ne pas réutiliser les données personnelles des captures envoyées par le titulaire.",
+    "Ne pas modifier ni recréer artificiellement l’interface dans les captures ; le cadre et les accroches restent distincts de l’écran réel.",
+    "Conserver la palette et le logo existants ; textes courts et lisibles, sans promesse de rendement ou de classement.",
+    "Exporter les captures et l’image de présentation en PNG sans transparence ou JPEG ; icône PNG 32 bits conforme.",
+    "Les anciens visuels et propositions restent archivés, ce plan ne constitue pas un export d’images.",
+    "Vérifier lisibilité, dimensions et présence des fonctions dans le binaire déposé avant publication."
+  ],
+  "sources": [
+    "https://support.google.com/googleplay/android-developer/answer/9859152?hl=fr",
+    "https://support.google.com/googleplay/android-developer/answer/9866151?hl=fr"
+  ]
+}

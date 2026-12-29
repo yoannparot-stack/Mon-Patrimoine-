@@ -1,20 +1,35 @@
-ImmOptima
+ImmOptima : Gestion Locative
 
 Description courte
-Vos biens, vos loyers et votre épargne réunis pour piloter votre patrimoine.
+Gérez vos locations, suivez vos loyers et pilotez votre patrimoine immobilier
 
 Description complète
-ImmOptima réunit les informations utiles au suivi de votre patrimoine immobilier et financier.
+Un loyer à vérifier, une quittance à préparer, une échéance à ne pas oublier ?
 
-Ajoutez votre premier logement avec un parcours guidé, renseignez vos loyers, charges et crédits, puis consultez un bilan fondé sur vos saisies. Le solde mensuel présenté est une estimation avant impôts. Les informations inconnues restent signalées.
+ImmOptima accompagne les propriétaires dans leur gestion locative et le suivi de leur patrimoine immobilier. Retrouvez vos informations, suivez vos encaissements et préparez vos documents depuis votre téléphone, en réutilisant les données déjà renseignées.
 
-Préparez votre suivi locatif : dossier du logement, encaissements déclarés, quittances après paiement intégral confirmé, reçus de paiement partiel et récapitulatif des montants saisis. Les trames de documents doivent être relues et adaptées à votre situation.
+GARDEZ UNE VUE CLAIRE SUR VOTRE PATRIMOINE
+Consultez vos biens, vos loyers, vos crédits et votre épargne. Retrouvez vos principaux indicateurs et un solde mensuel estimé avant impôts, calculé à partir de vos saisies. Les informations manquantes restent signalées.
 
-Retrouvez votre épargne et préparez votre synthèse bancaire à partir de vos données. Une aide locale permet de rechercher une action avec vos propres mots : crédit, loyer, quittance ou sauvegarde.
+SUIVEZ VOS LOCATIONS
+Enregistrez les paiements reçus, repérez les versements partiels et retrouvez les périodes à vérifier. Le pilotage vous guide vers les informations à compléter et les échéances renseignées à traiter.
 
-Gardez la maîtrise de vos sauvegardes. Les exports de fichiers, Google Drive et la sauvegarde liée au compte sont des parcours distincts. La connexion Google est nécessaire aux fonctions liées au compte ; la sauvegarde en ligne nécessite une autorisation distincte. Les conditions et destinations sont précisées dans la politique de confidentialité.
+PRÉPAREZ VOS DOCUMENTS SANS TOUT RESSAISIR
+Établissez vos quittances après paiement intégral confirmé, vos reçus de paiement partiel, vos avis d’échéance et vos décomptes de régularisation des charges. Reprenez les coordonnées du logement et du locataire, vérifiez les informations, puis exportez vos documents en PDF.
 
-Les estimations de marché et les scénarios locatifs sont indicatifs et non exhaustifs. ImmOptima ne récupère pas automatiquement les mouvements de votre banque et ne garantit ni rendement ni hausse de loyer.
+SIMPLIFIEZ VOS RELANCES
+Choisissez le motif : loyer, charges, régularisation ou taxe d’ordures ménagères. Reprenez les périodes et les montants disponibles, vérifiez les règlements, puis choisissez le document à joindre au courrier. Préparez votre envoi depuis votre messagerie, avec un texte adapté au document.
+
+RETROUVEZ LES INFORMATIONS UTILES
+Conservez les coordonnées des locataires et suivez les documents, les équipements, les garanties et les échéances renseignées. Des champs clairement identifiés vous accompagnent dans les démarches.
+
+PRÉPAREZ VOS PROJETS
+Étudiez vos hypothèses de financement, préparez une offre d’achat et réunissez vos informations dans une synthèse bancaire.
+
+GARDEZ LA MAIN SUR VOS DONNÉES
+Exportez vos données pour conserver une sauvegarde. Les sauvegardes de fichiers, Google Drive et celles liées au compte suivent des parcours distincts, décrits dans la politique de confidentialité.
+
+Les simulations et estimations sont indicatives et dépendent des données disponibles. Aucun rendement n’est garanti. Les documents doivent être relus et adaptés à votre situation. ImmOptima ne remplace pas un professionnel du droit, de la fiscalité ou du financement.
 
 Découverte : votre bilan et vos premières analyses pour un bien, selon les données renseignées. Découvrez les encaissements et quittances sur un mois. Pour un bien, l’export JSON et le récapitulatif annuel de vos saisies restent accessibles sans Premium.
 
@@ -26,6 +41,6 @@ Après expiration, vos données restent conservées et exportables en JSON. Avec
 
 Cette bêta gratuite fonctionne sur invitation. Aucun achat n’est activé. Les tarifs de présentation de l’offre future sont 3,99 € par mois et 39,99 € par an.
 
-Assistance et confidentialité : immoptima12@gmail.com.
+Assistance : immoptima12@gmail.com.
 
-BROUILLON — non soumis. Revoir contre le binaire et les services réellement activés.
+BROUILLON — non soumis. Revoir contre le binaire et les services réellement activés. Les relances par motif visent la prochaine version, pas les anciens APK V91/V92.
