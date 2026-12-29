@@ -35,3 +35,7 @@ Mise à jour : 29 décembre 2026. Proposition de pages, sans publication et sans
 Les champs [FORMULE], [DATE], [RÉFÉRENCES], [NOM ET ADRESSE] du formulaire de rétractation restent volontairement à remplir par le client pour sa propre demande : ce ne sont pas des renseignements administratifs manquants chez l’éditeur.
 
 Le D-U-N-S demandé est suivi séparément pour l’inscription Google Play. Il n’est pas utilisé pour remplir fictivement les champs TVA, médiateur ou hébergement.
+
+## Propositions préparées à validation
+
+Voir `DECISIONS-A-VALIDER.md` : candidat médiateur et budget, hébergement, confidentialité, durées, suppression par mail, offre, rétractation et assistance. Ces orientations ne sont ni acceptées par défaut ni déjà déployées. La nouvelle capture indique FR48133156471 ; ce numéro est consigné comme information d’annuaire à vérifier, et ne confirme pas le régime de TVA.

@@ -28,7 +28,8 @@ Directeur de la publication : Yoann PAROT.
 SIRET de l’établissement principal : 13315647100012.
 Immatriculation au Registre national des entreprises (RNE) : 3 décembre 2026.
 Code APE : 58.29C.
-TVA : [RÉGIME ET, LE CAS ÉCHÉANT, NUMÉRO DE TVA À CONFIRMER].
+Numéro présenté comme TVA sur la fiche transmise par le titulaire : FR48133156471. Attribution et validité à confirmer auprès du SIE ou du service officiel approprié.
+Régime de TVA : [FRANCHISE EN BASE OU RÉGIME AVEC TVA À CONFIRMER].
 
 ## Assistance
 
@@ -202,3 +203,7 @@ Les fichiers déjà exportés, les copies Drive et les données locales de vos a
 L’arrêt de l’abonnement n’est pas une condition préalable imposée pour accepter une demande de suppression. Les conséquences sur l’accès au service doivent être expliquées clairement et les demandes de remboursement légalement fondées restent examinées.
 
 
+
+## Choix proposés pour finaliser les points ouverts
+
+Les orientations détaillées figurent dans `DECISIONS-A-VALIDER.md`. Elles restent proposées, non approuvées et non mises en œuvre. Le numéro TVA de la nouvelle capture est consigné sans déduction de régime.

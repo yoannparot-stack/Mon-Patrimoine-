@@ -39,3 +39,7 @@ Les textes sont une base rédactionnelle, pas une déclaration de conformité ou
 ## Mise à jour du 29 décembre — justificatifs INPI
 
 Les trois captures montrent la forme entrepreneur individuel, le SIREN 133156471, le SIRET principal 13315647100012, l’APE 58.29C, le RNE au 3 décembre 2026, l’adresse de domiciliation et le contact téléphonique du titulaire. Le statut de mandataire affiché et son horodatage ne sont pas assimilés à une date de début d’activité. La date de démarrage au 1er janvier 2027 provient des échanges avec le titulaire. Les captures n’établissent pas le régime de TVA, un contrat d’hébergement, une adhésion à un médiateur ou l’activation d’un service technique.
+
+## Orientations prêtes à valider
+
+`DECISIONS-A-VALIDER.md` rassemble les dix groupes de choix concrets proposés le 29 décembre, avec coûts identifiés, durées proposées, limites d’autorisation et trois preuves extérieures encore nécessaires. La capture TVA est enregistrée comme information fournie par le titulaire, à confirmer, et ne transforme pas le régime fiscal en fait acquis.

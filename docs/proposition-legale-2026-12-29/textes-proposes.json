@@ -8,7 +8,7 @@
       "sections": [
         {
           "title": "Éditeur",
-          "text": "L’application ImmOptima est éditée par Yoann PAROT, entrepreneur individuel (EI), sous le nom commercial ImmOptima.\nSIREN : 133 156 471.\nAdresse de domiciliation : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.\nTéléphone professionnel : 06 75 85 06 86.\nAdresse électronique : immoptima12@gmail.com.\nDirecteur de la publication : Yoann PAROT.\nSIRET de l’établissement principal : 13315647100012.\nImmatriculation au Registre national des entreprises (RNE) : 3 décembre 2026.\nCode APE : 58.29C.\nTVA : [RÉGIME ET, LE CAS ÉCHÉANT, NUMÉRO DE TVA À CONFIRMER]."
+          "text": "L’application ImmOptima est éditée par Yoann PAROT, entrepreneur individuel (EI), sous le nom commercial ImmOptima.\nSIREN : 133 156 471.\nAdresse de domiciliation : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.\nTéléphone professionnel : 06 75 85 06 86.\nAdresse électronique : immoptima12@gmail.com.\nDirecteur de la publication : Yoann PAROT.\nSIRET de l’établissement principal : 13315647100012.\nImmatriculation au Registre national des entreprises (RNE) : 3 décembre 2026.\nCode APE : 58.29C.\nNuméro présenté comme TVA sur la fiche transmise par le titulaire : FR48133156471. Attribution et validité à confirmer auprès du SIE ou du service officiel approprié.\nRégime de TVA : [FRANCHISE EN BASE OU RÉGIME AVEC TVA À CONFIRMER]."
         },
         {
           "title": "Assistance",
@@ -150,6 +150,8 @@
     "address": "93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France",
     "phone": "06 75 85 06 86",
     "supportEmail": "immoptima12@gmail.com",
-    "vatStatus": "not_confirmed"
+    "vatStatus": "not_confirmed",
+    "vatNumberReported": "FR48133156471",
+    "vatNumberStatus": "reported_in_user_supplied_directory_screenshot_not_verified"
   }
 }
