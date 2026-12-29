@@ -81,6 +81,10 @@
         {
           "title": "Vos droits",
           "text": "Vous pouvez exercer, dans les conditions applicables, vos droits d’accès, rectification, effacement, limitation, opposition et portabilité. Vous pouvez retirer un consentement facultatif sans remettre en cause les traitements antérieurs licites et introduire une réclamation auprès de la CNIL : https://www.cnil.fr/.\nAdressez votre demande à immoptima12@gmail.com en précisant le compte et le droit concerné. Une vérification proportionnée de l’identité peut être nécessaire ; aucune pièce d’identité n’est demandée systématiquement. Une réponse est apportée dans les délais prévus par le RGPD, avec information en cas de prolongation autorisée.\nPour une donnée de locataire traitée pour le compte d’un bailleur, la demande est orientée vers le responsable compétent et l’éditeur lui apporte l’assistance requise. L’export du patrimoine ne remplace pas nécessairement une réponse complète à une demande d’accès."
+        },
+        {
+          "title": "Prévention des essais répétés — à finaliser",
+          "text": "Pour empêcher la répétition de l’essai gratuit avec une même adresse vérifiée, un registre minimal d’éligibilité est prévu, distinct du compte et conservé après sa suppression pendant [DURÉE FINIE APRÈS EXPIRATION À FIXER ET JUSTIFIER AVANT ACTIVATION]. Il contient un identifiant pseudonyme dérivé de l’adresse vérifiée avec une clé secrète côté serveur, la date de début d’essai et l’échéance de conservation. Il ne contient pas le dossier patrimonial ni l’adresse en clair. Ce traitement reste un traitement de données personnelles ; sa base et les modalités d’opposition doivent être documentées avant activation. Il n’est pas activé par cette proposition."
         }
       ]
     },

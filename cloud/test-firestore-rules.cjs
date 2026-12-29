@@ -27,7 +27,7 @@ require('firebase/compat/firestore');
   await assertFails(doc.delete());
   await assertFails(owner.doc('users/owner/portfolios/other').set(create));
   // Paid collection must never be enabled or its quotas reset by an APK client.
-  for(const adminPath of ['rentalService/config','rentalAccess/owner','rentalQuota/global-2026-11-01','billingService/config','playPurchases/token-hash','deletionService/config','accountDeletions/other']){
+  for(const adminPath of ['rentalService/config','rentalAccess/owner','rentalQuota/global-2026-11-01','billingService/config','playPurchases/token-hash','deletionService/config','accountDeletions/other','trialService/config','trialIdentities/test-marker']){
    await env.withSecurityRulesDisabled(async context=>context.firestore().doc(adminPath).set({enabled:true,calls:4}));
    for(const client of [owner,intruder,anon]){
     await assertFails(client.doc(adminPath).get());
@@ -43,7 +43,10 @@ require('firebase/compat/firestore');
   await assertFails(intruder.doc('rentalTrials/owner').get());
   await assertFails(trial.set({startedAt:firebase.firestore.Timestamp.fromMillis(Date.now()+86400000)}));
   await assertFails(trial.set({startedAt:firebase.firestore.FieldValue.serverTimestamp(),owner:true}));
-  await assertSucceeds(trial.set({startedAt:firebase.firestore.FieldValue.serverTimestamp()}));
+  await assertFails(trial.set({startedAt:firebase.firestore.FieldValue.serverTimestamp()}));
+  await env.withSecurityRulesDisabled(async c=>c.firestore().doc('rentalTrials/owner').set({startedAt:firebase.firestore.Timestamp.fromMillis(Date.now()-1000)}));
+  await assertFails(trialProbe());
+  await env.withSecurityRulesDisabled(async c=>c.firestore().doc('rentalTrials/owner').set({startedAt:firebase.firestore.Timestamp.fromMillis(Date.now()-1000),identityBound:true}));
   await assertSucceeds(trial.get());console.log('TRIAL activation confirmed', (await trial.get()).data().startedAt.toMillis());await assertSucceeds(trialProbe());
   await assertFails(trial.set({startedAt:firebase.firestore.FieldValue.serverTimestamp()}));
   await assertFails(trial.delete());await assertFails(probe.set({allowed:true}));
@@ -51,10 +54,10 @@ require('firebase/compat/firestore');
   // The active trial never permits a multi-property cloud write.
   await assertFails(doc.set({...create,revision:3,payload:{...payload,properties:[{id:'one'},{id:'two'}]}}));
   for(const since of [Date.now()-90*86400000-1000,Date.now()+86400000]){
-   await env.withSecurityRulesDisabled(async c=>c.firestore().doc('rentalTrials/owner').set({startedAt:firebase.firestore.Timestamp.fromMillis(since)}));
+   await env.withSecurityRulesDisabled(async c=>c.firestore().doc('rentalTrials/owner').set({startedAt:firebase.firestore.Timestamp.fromMillis(since),identityBound:true}));
    await assertSucceeds(trial.get());await assertFails(trialProbe());
   }
-  console.log('PASS 90-day account trial: explicit server timestamp, immutable activation, own-account reads, active server probe, expired/future denied, no multi entitlement');
+  console.log('PASS 90-day account trial: server-only identity-bound activation, immutable activation, own-account reads, active server probe, expired/future denied, no multi entitlement');
   const accessPath='accountAccess/owner';
   const multi={...create,revision:3,payload:{...payload,properties:[{id:'one'},{id:'two'}]}};
   await assertFails(doc.set(multi));

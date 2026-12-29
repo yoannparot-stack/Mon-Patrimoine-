@@ -44,3 +44,6 @@ Object.assign(exports,require('./account-deletion.cjs'));
 
 // Read-only legal model updates and official-source monitoring; no client dossier data.
 Object.assign(exports,require('./legal-updates.cjs'));
+
+// Trial identity protection requires explicit service policy and secret before activation.
+Object.assign(exports,require('./trial-identity.cjs'));

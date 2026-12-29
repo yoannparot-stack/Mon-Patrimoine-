@@ -5,7 +5,7 @@ const TARGET_PROJECT='immoptima-6af3b';
 function validateUid(uid){if(typeof uid!=='string'||!uid||uid.length>128||/[\x00-\x20\x7f/]/.test(uid)||uid==='.'||uid==='..')throw Error('INVALID_UID')}
 async function audit({db,auth,uid,now=Date.now(),maxDocuments=500}){
  validateUid(uid);if(!Number.isSafeInteger(maxDocuments)||maxDocuments<1||maxDocuments>2000)throw Error('INVALID_BUDGET');
- let visited=0;const counts={},limitations=['Current database and Authentication only; provider logs, managed backups, local files, Drive and Play records are outside this audit.','Old-session denial and identity/request verification require separate real tests.','Quota hashes cover the current UTC day and three preceding days; older retained hashes are not certified absent.'];
+ let visited=0;const counts={},limitations=['The separate pseudonymous trial-eligibility register is outside this UID audit; any justified retention must be disclosed and expire according to policy.','Current database and Authentication only; provider logs, managed backups, local files, Drive and Play records are outside this audit.','Old-session denial and identity/request verification require separate real tests.','Quota hashes cover the current UTC day and three preceding days; older retained hashes are not certified absent.'];
  async function walk(ref){if(++visited>maxDocuments)throw Error('AUDIT_BUDGET_EXCEEDED');let n=(await ref.get()).exists?1:0;
   // listDocuments includes missing parent documents with existing subcollections.
   for(const col of await ref.listCollections())for(const child of await col.listDocuments())n+=await walk(child);

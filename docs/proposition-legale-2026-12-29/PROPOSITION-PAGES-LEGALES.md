@@ -209,3 +209,7 @@ L’arrêt de l’abonnement n’est pas une condition préalable imposée pour 
 ## Choix proposés pour finaliser les points ouverts
 
 Les orientations détaillées figurent dans `DECISIONS-A-VALIDER.md`. Elles restent proposées, non approuvées et non mises en œuvre. Le numéro TVA de la nouvelle capture est consigné sans déduction de régime.
+
+## Complément confidentialité — essai unique
+
+Pour empêcher la répétition de l’essai gratuit avec une même adresse vérifiée, un registre minimal d’éligibilité est prévu, distinct du compte et conservé après sa suppression pendant [DURÉE FINIE APRÈS EXPIRATION À FIXER ET JUSTIFIER AVANT ACTIVATION]. Il contient un identifiant pseudonyme dérivé de l’adresse vérifiée avec une clé secrète côté serveur, la date de début d’essai et l’échéance de conservation. Il ne contient pas le dossier patrimonial ni l’adresse en clair. Ce traitement reste un traitement de données personnelles ; sa base et les modalités d’opposition doivent être documentées avant activation. Il n’est pas activé par cette proposition.

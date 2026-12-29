@@ -10,7 +10,7 @@
 - Suppression : le mode manuel proposé implique une action de l’éditeur ou d’une personne habilitée, avec vérification puis effacement effectif des données et du compte ; l’envoi d’un mail ne réalise pas cet effacement. Le délai cible de sept jours n’est pas une automatisation. La mise en service nécessite une procédure opérationnelle vérifiée.
 - Publicité : absente au lancement ; ajout possible ultérieurement après décision distincte, modification technique, information, déclarations Google Play et consentements requis. Aucun ciblage publicitaire à partir des données patrimoniales ou de locataires n’est proposé.
 - Options payantes : recommandation de lancement avec un seul Premium et deux périodicités. De nouveaux modules pourront être vendus séparément plus tard sans retirer des fonctions déjà promises aux clients existants, sans facturation rétroactive et après souscription explicite. Aucun prix ou module supplémentaire n’est fixé à cette étape.
-- Pas d’adhésion payante au médiateur autorisée. Piste à vérifier : offre d’adhésion gratuite annoncée par CGM06 ; coût total, conditions d’accès, compétence logiciel et éventuels frais par litige non établis. Le conciliateur de justice gratuit n’est pas présenté comme un substitut à la désignation du médiateur de la consommation.
+- Pas d’adhésion payante au médiateur autorisée. Une adhésion annoncée gratuite mais conditionnée à une cotisation ne convient pas. Comparaison SMP/CM2C ci-dessous, sans prestataire désigné. Le conciliateur de justice gratuit n’est pas présenté comme un substitut à la désignation du médiateur de la consommation.
 
 Ces validations portent sur les orientations ; elles ne certifient pas les paramètres cloud, le régime fiscal, les contrats ou l’activation des parcours. Aucun achat, publication ni APK n’est déclenché.
 
@@ -32,7 +32,7 @@ La validation du titulaire ne remplace pas cette confirmation fiscale. Aucun seu
 
 **Alternative payante non approuvée : CM2C**, sous réserve de confirmation écrite de sa compétence pour la fourniture d’une application de gestion locative/patrimoniale par abonnement (activité d’édition de logiciels), puis d’une adhésion effective.
 
-Barème affiché sur sa page tarifaire lors de la recherche : jusqu’à 10 personnes, **48 € pour trois ans**, paiement en une fois ; médiation à distance **36 €**, présentiel sur devis. Le périmètre, le traitement fiscal du prix, les éventuels frais par dossier et les conditions contractuelles doivent être confirmés avant engagement. Aucun coût n’est présenté comme un forfait couvrant tous les litiges sans supplément.
+Barème affiché sur sa page tarifaire lors de la recherche : jusqu’à 10 personnes, **48 € pour trois ans**, paiement en une fois ; médiation à distance **36 €**, autres modalités à confirmer. Le périmètre, le traitement fiscal du prix, les éventuels frais par dossier et les conditions contractuelles doivent être confirmés avant engagement. Aucun coût n’est présenté comme un forfait couvrant tous les litiges sans supplément.
 
 Cette alternative n’est pas retenue à ce stade : le titulaire demande en priorité une solution gratuite. Son nom ne devient pas « notre médiateur » dans les CGV avant conclusion. Aucune adhésion ni paiement effectué.
 
@@ -131,22 +131,31 @@ Trois preuves extérieures restent indispensables : confirmation du régime/num�
 
 Les autres références de rétractation, conformité, suppression Google Play et sous-traitance figurent dans le README du dossier. Les orientations sont rédigées pour discussion et ne constituent pas une certification juridique de l’application.
 
-## Médiation gratuite — résultat de recherche et demande prête à copier
+## Médiation — correction du coût réel et accord préalable
 
-La médiation de la consommation est gratuite pour le consommateur ; son financement incombe normalement au professionnel. Aucune offre entièrement gratuite et directement accessible à ImmOptima, sans adhésion ni frais par dossier, n’a été confirmée.
+Une adhésion dite gratuite avec cotisation obligatoire ne répond pas à l’objectif du titulaire. La piste CGM06 n’est pas retenue comme solution gratuite. Aucun dispositif entièrement gratuit pour ImmOptima n’a été confirmé. On ne peut pas mentionner un médiateur de sa seule initiative : contact et convention/couverture préalable sont nécessaires.
 
-CGM06 annonce une adhésion gratuite à un dispositif : https://www.cgm06.com/dispositif-de-mediation-a-la-consommation/ . Cette annonce ne prouve ni l’absence d’adhésion payante au centre, ni la prise en charge gratuite d’un litige, ni l’éligibilité à l’activité d’édition de logiciel. Ne pas inscrire ce dispositif comme médiateur d’ImmOptima avant preuve de couverture.
+| Prestataire à qualifier | Coût fixe affiché | Médiation éventuelle |
+|---|---|---|
+| SMP, chiffre d’affaires TTC auprès de particuliers inférieur à 60 000 € | 30 € TTC en paiement unique pour 3 ans | 150 € HT simple, 350 € HT complexe |
+| CM2C, jusqu’à 10 personnes | 48 € pour 3 ans, qualification fiscale à confirmer dans la convention | 36 € à distance, qualification fiscale à confirmer |
 
-Message préparé, non envoyé :
+SMP est moins cher à l’entrée, pas nécessairement si un litige survient. Faire confirmer par écrit la compétence pour les abonnements logiciels ImmOptima, le prix final et les conditions. Aucun nom n’est ajouté aux CGV comme médiateur effectif avant convention, aucun message ou engagement envoyé.
 
-> Bonjour, je suis entrepreneur individuel, SIREN 133156471, code APE 58.29C. Je développe ImmOptima, une application de gestion locative et patrimoniale vendue par abonnement à des particuliers via Google Play. Votre page annonce une adhésion gratuite à un dispositif de médiation. Cette offre est-elle accessible à mon activité et à une entreprise domiciliée en Indre-et-Loire ? Nécessite-t-elle une cotisation ou l’achat d’un autre service ? Quels sont les frais par dossier ou par médiation et quel médiateur référencé couvre exactement cette activité ? Merci de me transmettre les conditions écrites permettant de connaître le coût total avant tout engagement.
+Sources officielles :
+- https://www.mediateur-consommation-smp.fr/grille-tarifaire/
+- https://www.cm2c.net/tarifs.php
+- https://www.economie.gouv.fr/mediation-conso/vous-etes-un-professionnel/choisir-un-mediateur-de-la-consommation
 
-Sources complémentaires :
-- Financement : https://www.economie.gouv.fr/mediation-conso/foire-aux-questions
-- Convention et compétence : https://www.economie.gouv.fr/mediation-conso/vous-etes-un-professionnel/choisir-un-mediateur-de-la-consommation
-- Piste CGM06 : https://www.cgm06.com/dispositif-de-mediation-a-la-consommation/
-- Consentement publicitaire mobile : https://www.cnil.fr/fr/recommandations-applications-mobiles
-- Évolution des produits et prix : https://support.google.com/googleplay/android-developer/answer/12154973?hl=fr
+## Domaine et Firebase
+
+Le domaine personnalisé est facultatif. Firebase fournit une adresse `web.app` ou `firebaseapp.com` et HTTPS ; les pages statiques peuvent rester dans les quotas gratuits. Acheter un domaine sert à afficher une adresse de marque plus simple et, avec un service mail distinct si nécessaire, une adresse de messagerie professionnelle. Il ne débloque pas de fonction de l’application. Le renouvellement du domaine est payant.
+
+Cela ne signifie pas que tous les services Firebase sont gratuits : le contrôle d’essai côté Cloud Functions exige Blaze et un compte de facturation, avec quotas gratuits puis coûts selon usage. Aucun passage à Blaze autorisé ni réalisé ici.
+
+## Essai unique par mail vérifié
+
+Demande retenue : une même adresse vérifiée ne doit pas obtenir plusieurs périodes gratuites en réinstallant ou recréant un compte. Code serveur et adaptation Android préparés ; pas activés. Le registre d’éligibilité minimal distinct du compte doit survivre à sa suppression pendant une durée finie justifiée restant à fixer. Il ne contient pas l’email en clair ni le dossier du client ; il reste une donnée personnelle pseudonymisée. La notice, la durée et les suppressions effectives sont nécessaires avant activation. Voir `../ESSAI_UNIQUE_PAR_EMAIL.md` pour la transition des anciens comptes et les limites.
 
 ## Options futures — recommandation
 

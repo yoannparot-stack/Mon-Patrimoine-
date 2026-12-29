@@ -42,4 +42,8 @@ Voir `DECISIONS-A-VALIDER.md` : candidat médiateur et budget, hébergement, con
 
 ## Dernier retour du titulaire
 
-Firebase retenu ; objectif de réponse par mail fixé à 48–72 heures ; blocage Premium après 90 jours sans souscription, sans prélèvement automatique. Médiation payante non approuvée, piste CGM06 à qualifier. Publicité et options possibles à étudier après lancement, sans activation actuelle. Voir le dossier de décisions actualisé.
+Firebase retenu ; objectif de réponse par mail fixé à 48–72 heures ; blocage Premium après 90 jours sans souscription, sans prélèvement automatique. Médiation payante non approuvée, comparaison SMP/CM2C à finaliser. Publicité et options possibles à étudier après lancement, sans activation actuelle. Voir le dossier de décisions actualisé.
+
+## Dernières précisions
+
+Accord/convention du médiateur requis avant mention. SMP : coût fixe affiché 30 € TTC/3 ans sous 60 000 € de CA particuliers, frais par médiation distincts. Domaine facultatif ; Cloud Functions exige Blaze. Essai unique par mail vérifié préparé, non activé ; durée et notice du registre minimal à finaliser avant déploiement.
