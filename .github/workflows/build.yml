@@ -314,6 +314,7 @@ jobs:
           sudo apt-get install -y poppler-utils
           set +e
           node tests/followup-pdf-ui.cjs || exit $?
+          # Rollback checks compare the full portfolio within one browser task.
           node tests/rental-followup-ui.cjs || exit $?
           node tests/correspondence-context-ui.cjs || exit $?
           node tests/recovery-reasons-ui.cjs || exit $?
