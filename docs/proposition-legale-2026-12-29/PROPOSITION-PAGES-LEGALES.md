@@ -84,6 +84,7 @@ Les exigences de compatibilité et les mises à jour nécessaires seront précis
 
 Une difficulté peut être signalée à immoptima12@gmail.com en précisant la version et le problème, sans joindre de mot de passe ni de dossier patrimonial complet. L’éditeur peut demander uniquement les éléments nécessaires à l’analyse.
 Une modification substantielle des conditions ou du service est portée à la connaissance de l’utilisateur avant sa prise d’effet lorsque cela est requis. Elle ne s’applique pas rétroactivement pour retirer des droits acquis. Les droits du consommateur et la possibilité de saisir les juridictions compétentes restent préservés.
+L’assistance est assurée par mail avec un objectif de première réponse sous 48 à 72 heures ; cet objectif ne constitue pas un délai garanti de résolution et ne modifie pas les délais légaux applicables.
 
 
 
@@ -141,6 +142,7 @@ Cette page décrit une proposition commerciale à finaliser. Aucun achat réel n
 Découverte : bilan et premières analyses d’un bien, accès de découverte aux encaissements et quittances sur un mois. Pour un bien, export JSON et récapitulatif annuel des saisies accessibles selon les conditions de l’application.
 Essai : 90 jours de suivi Premium pour un bien, après connexion et activation volontaire confirmée. L’essai ne devient pas automatiquement payant et n’inclut pas le multi-biens.
 Premium : suivi sur plusieurs mois, nouveaux documents et outils associés, gestion de plusieurs biens, dans les limites de l’offre affichée. Les règles définitives et fonctions incluses doivent correspondre à la version et aux droits réellement activés.
+À l’issue des 90 jours, sans souscription payante, les fonctions Premium deviennent indisponibles. L’essai ne déclenche aucun paiement automatique. Les données ne sont pas effacées et restent exportables ; les accès de lecture conservés doivent correspondre à la version distribuée.
 
 ## Prix et souscription
 

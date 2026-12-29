@@ -1,6 +1,18 @@
-# ImmOptima — ensemble des choix proposés à validation
+# ImmOptima — décisions retenues et points ouverts
 
-29 décembre 2026. Proposition de décisions, non encore approuvées par le titulaire. Aucun achat, contrat, déploiement, activation de facturation, suppression de données ou génération Android n’est engagé par ce dossier. La fiche commerciale reste en attente.
+29 décembre 2026. Mise à jour après le retour du titulaire : Google/Firebase et le reste du cadre sont retenus, avec les précisions ci-dessous. La médiation payante n’est pas approuvée ; une solution gratuite est recherchée. La publicité et les options sont des possibilités futures, non activées. Aucun achat, contrat, déploiement, activation de facturation, suppression de données ou génération Android n’est engagé par ce dossier. La fiche commerciale reste en attente.
+
+## Synthèse du dernier retour du titulaire
+
+- Google/Firebase retenu ; aucun achat de nom de domaine nécessaire au lancement, sous-domaine Firebase fourni. Un domaine personnalisé reste facultatif et pourra être raccordé plus tard.
+- Assistance par mail : objectif de première réponse **48 à 72 heures**, remplaçant les deux jours ouvrés proposés. Cet objectif concerne la première réponse, pas une résolution garantie ni une promesse de réponse immédiate. Il ne modifie pas les délais propres aux demandes RGPD.
+- Fin d’essai : **sans paiement après 90 jours, l’accès Premium est bloqué**, sans débit automatique. Les données restent conservées et exportables ; les accès de lecture conservés doivent être explicités et correspondre au binaire. Aucune prolongation Premium gratuite implicite n’est prévue.
+- Suppression : le mode manuel proposé implique une action de l’éditeur ou d’une personne habilitée, avec vérification puis effacement effectif des données et du compte ; l’envoi d’un mail ne réalise pas cet effacement. Le délai cible de sept jours n’est pas une automatisation. La mise en service nécessite une procédure opérationnelle vérifiée.
+- Publicité : absente au lancement ; ajout possible ultérieurement après décision distincte, modification technique, information, déclarations Google Play et consentements requis. Aucun ciblage publicitaire à partir des données patrimoniales ou de locataires n’est proposé.
+- Options payantes : recommandation de lancement avec un seul Premium et deux périodicités. De nouveaux modules pourront être vendus séparément plus tard sans retirer des fonctions déjà promises aux clients existants, sans facturation rétroactive et après souscription explicite. Aucun prix ou module supplémentaire n’est fixé à cette étape.
+- Pas d’adhésion payante au médiateur autorisée. Piste à vérifier : offre d’adhésion gratuite annoncée par CGM06 ; coût total, conditions d’accès, compétence logiciel et éventuels frais par litige non établis. Le conciliateur de justice gratuit n’est pas présenté comme un substitut à la désignation du médiateur de la consommation.
+
+Ces validations portent sur les orientations ; elles ne certifient pas les paramètres cloud, le régime fiscal, les contrats ou l’activation des parcours. Aucun achat, publication ni APK n’est déclenché.
 
 ## 1. Identification et TVA
 
@@ -18,15 +30,15 @@ La validation du titulaire ne remplace pas cette confirmation fiscale. Aucun seu
 
 ## 2. Médiation de la consommation
 
-**Candidat proposé : CM2C**, sous réserve de confirmation écrite de sa compétence pour la fourniture d’une application de gestion locative/patrimoniale par abonnement (activité d’édition de logiciels), puis d’une adhésion effective.
+**Alternative payante non approuvée : CM2C**, sous réserve de confirmation écrite de sa compétence pour la fourniture d’une application de gestion locative/patrimoniale par abonnement (activité d’édition de logiciels), puis d’une adhésion effective.
 
 Barème affiché sur sa page tarifaire lors de la recherche : jusqu’à 10 personnes, **48 € pour trois ans**, paiement en une fois ; médiation à distance **36 €**, présentiel sur devis. Le périmètre, le traitement fiscal du prix, les éventuels frais par dossier et les conditions contractuelles doivent être confirmés avant engagement. Aucun coût n’est présenté comme un forfait couvrant tous les litiges sans supplément.
 
-Proposition à valider : retenir CM2C pour demander confirmation d’éligibilité et examiner sa convention. Son nom ne devient pas « notre médiateur » dans les CGV avant conclusion. Aucune adhésion ni paiement effectué.
+Cette alternative n’est pas retenue à ce stade : le titulaire demande en priorité une solution gratuite. Son nom ne devient pas « notre médiateur » dans les CGV avant conclusion. Aucune adhésion ni paiement effectué.
 
 ## 3. Hébergement et budget
 
-**Choix proposé : conserver Google/Firebase**, sans ajouter de plateforme payante pour les seules pages légales. Prévoir des pages statiques Firebase Hosting sous le sous-domaine fourni, sans nom de domaine payant au départ, sans publicité ni mesure d’audience facultative.
+**Orientation retenue : conserver Google/Firebase**, sans ajouter de plateforme payante pour les seules pages légales. Prévoir des pages statiques Firebase Hosting sous le sous-domaine fourni, sans nom de domaine payant au départ, sans publicité ni mesure d’audience facultative au lancement. Le sous-domaine fourni n’oblige pas à acheter ultérieurement un domaine personnalisé.
 
 Une inspection historique du projet, consignée le 15 novembre 2026, mentionne Spark et Firestore `eur3`. Ce n’est pas une preuve de l’état actuel de la console, ni de la localisation exclusive de tous les traitements. La configuration actuelle des sources prépare Hosting et des fonctions : elle ne prouve pas leur déploiement.
 
@@ -37,7 +49,7 @@ Avant publication : vérifier le titulaire du projet, le forfait, les régions d
 ## 4. Données et choix de confidentialité
 
 - Les fonctions locales restent distinctes des fonctions connectées. La sauvegarde en ligne doit résulter du parcours d’autorisation prévu et ne pas être présentée comme implicite à la seule lecture des CGU.
-- Pas de revente de données, pas de publicité ciblée et pas de nouvel outil d’analyse marketing dans la version de lancement proposée. Ces choix devront être vérifiés dans les dépendances et la configuration livrées.
+- Pas de revente de données, pas de publicité ciblée et pas de nouvel outil d’analyse marketing dans la version de lancement proposée. Ces choix devront être vérifiés dans les dépendances et la configuration livrées. Ils décrivent le lancement, sans interdire une évolution publicitaire future préalablement annoncée et conforme aux consentements et obligations applicables.
 - Les pièces de candidats, photos et signatures restent limitées aux besoins de la gestion. Les exports et envois sont déclenchés par le propriétaire ; aucun accès général au carnet de contacts n’est proposé.
 - Décrire les services de géocodage/estimation effectivement actifs et les caractéristiques du bien envoyées. Ne pas annoncer « aucune donnée ne quitte le téléphone ».
 - Éditeur responsable pour ses traitements de compte, assistance, sécurité et obligations commerciales. Pour les traitements de données locataires effectués pour le bailleur, qualifier les rôles et joindre une annexe de sous-traitance adaptée si l’éditeur agit pour son compte, avec sous-traitants, sécurité, assistance, incidents, restitution et effacement. Aucun consentement unique ne remplace l’ensemble des fondements et contrats.
@@ -76,7 +88,7 @@ Conserver le fonctionnement déjà préparé plutôt que créer une conversion a
 - Premium : **3,99 € par mois ou 39,99 € par an** pour l’offre française proposée, prix total et taxes applicables affichés avant confirmation. Le prix présenté par Google Play doit correspondre aux textes ; aucune modification fiscale n’est déduite de la nouvelle capture.
 - Souscription volontaire via Google Play ; renouvellement automatique uniquement pour le contrat payant explicitement confirmé.
 - Résiliation accessible dans l’application vers la gestion Google Play et dans Google Play ; maintien de l’accès jusqu’à la fin de la période payée selon les droits applicables.
-- L’expiration de l’accès Premium n’efface pas les données. Le tableau exact des accès conservés doit correspondre à l’application ; la bêta actuelle reste sans achats réels.
+- Après les 90 jours, l’absence de souscription payante bloque les fonctions Premium, sans débit automatique ni prolongation implicite. L’expiration de l’accès Premium n’efface pas les données. Le tableau exact des accès conservés doit correspondre à l’application ; la bêta actuelle reste sans achats réels.
 - Pas d’évolution de tarif appliquée sans les informations et consentements requis ; pas de supplément non annoncé pour une fonction déjà comprise dans la période payée.
 
 ## 8. Rétractation, conformité et réclamations
@@ -89,7 +101,7 @@ Insérer l’encadré réglementaire de garantie adéquat pour la fourniture con
 
 ## 9. Assistance
 
-**Choix proposé : assistance par mail à immoptima12@gmail.com**, avec un objectif de première réponse sous **2 jours ouvrés**, annoncé comme un objectif et non une permanence 24 h/24. Un dossier complexe peut nécessiter un délai supplémentaire communiqué au client. Les demandes de droits RGPD suivent leurs délais légaux propres.
+**Choix proposé : assistance par mail à immoptima12@gmail.com**, avec un objectif de première réponse sous **48 à 72 heures**, annoncé comme un objectif et non une permanence 24 h/24. Un dossier complexe peut nécessiter un délai supplémentaire communiqué au client. Les demandes de droits RGPD suivent leurs délais légaux propres.
 
 Afficher le téléphone et l’adresse là où ils sont légalement nécessaires, sans les répéter dans les parcours commerciaux ni en faire une promesse de hotline. Donner un modèle de signalement simple : version, écran concerné, description du problème et capture anonymisée si utile.
 
@@ -118,3 +130,26 @@ Trois preuves extérieures restent indispensables : confirmation du régime/num�
 - Pièces comptables : https://entreprendre.service-public.gouv.fr/vosdroits/F23208
 
 Les autres références de rétractation, conformité, suppression Google Play et sous-traitance figurent dans le README du dossier. Les orientations sont rédigées pour discussion et ne constituent pas une certification juridique de l’application.
+
+## Médiation gratuite — résultat de recherche et demande prête à copier
+
+La médiation de la consommation est gratuite pour le consommateur ; son financement incombe normalement au professionnel. Aucune offre entièrement gratuite et directement accessible à ImmOptima, sans adhésion ni frais par dossier, n’a été confirmée.
+
+CGM06 annonce une adhésion gratuite à un dispositif : https://www.cgm06.com/dispositif-de-mediation-a-la-consommation/ . Cette annonce ne prouve ni l’absence d’adhésion payante au centre, ni la prise en charge gratuite d’un litige, ni l’éligibilité à l’activité d’édition de logiciel. Ne pas inscrire ce dispositif comme médiateur d’ImmOptima avant preuve de couverture.
+
+Message préparé, non envoyé :
+
+> Bonjour, je suis entrepreneur individuel, SIREN 133156471, code APE 58.29C. Je développe ImmOptima, une application de gestion locative et patrimoniale vendue par abonnement à des particuliers via Google Play. Votre page annonce une adhésion gratuite à un dispositif de médiation. Cette offre est-elle accessible à mon activité et à une entreprise domiciliée en Indre-et-Loire ? Nécessite-t-elle une cotisation ou l’achat d’un autre service ? Quels sont les frais par dossier ou par médiation et quel médiateur référencé couvre exactement cette activité ? Merci de me transmettre les conditions écrites permettant de connaître le coût total avant tout engagement.
+
+Sources complémentaires :
+- Financement : https://www.economie.gouv.fr/mediation-conso/foire-aux-questions
+- Convention et compétence : https://www.economie.gouv.fr/mediation-conso/vous-etes-un-professionnel/choisir-un-mediateur-de-la-consommation
+- Piste CGM06 : https://www.cgm06.com/dispositif-de-mediation-a-la-consommation/
+- Consentement publicitaire mobile : https://www.cnil.fr/fr/recommandations-applications-mobiles
+- Évolution des produits et prix : https://support.google.com/googleplay/android-developer/answer/12154973?hl=fr
+
+## Options futures — recommandation
+
+Commencer avec l’abonnement Premium prévu et observer les usages avant d’ajouter des niveaux. Exemples uniquement pour étude future : connexion bancaire par prestataire, signature certifiée par prestataire ou outils avancés générant des coûts. Leur ajout nécessite un développement, des contrats et une nouvelle information ; aucun de ces services n’est annoncé comme livré aujourd’hui.
+
+Un nouveau module peut être proposé sur souscription distincte, y compris aux nouveaux clients, tout en définissant clairement ce que les anciens abonnés conservent. Des tarifs différents entre anciens et nouveaux clients sont techniquement possibles sur Google Play ; cela ne permet pas de modifier rétroactivement les prestations promises. Préparer un historique de droits par offre avant une telle évolution. Ne pas promettre un tarif à vie sans décision spécifique.

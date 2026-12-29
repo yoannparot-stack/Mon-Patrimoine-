@@ -43,3 +43,7 @@ Les trois captures montrent la forme entrepreneur individuel, le SIREN 133156471
 ## Orientations prêtes à valider
 
 `DECISIONS-A-VALIDER.md` rassemble les dix groupes de choix concrets proposés le 29 décembre, avec coûts identifiés, durées proposées, limites d’autorisation et trois preuves extérieures encore nécessaires. La capture TVA est enregistrée comme information fournie par le titulaire, à confirmer, et ne transforme pas le régime fiscal en fait acquis.
+
+## Précisions du titulaire — lancement et évolutions
+
+Les choix sont suivis dans `DECISIONS-A-VALIDER.md` : Firebase retenu sans obligation d’acheter un domaine, assistance mail 48–72 heures, fin d’essai Premium bloquée sans achat. Une publicité ou des modules payants supplémentaires pourront être étudiés ultérieurement. La médiation reste ouverte : aucune adhésion payante autorisée. Les textes opérationnels ne sont pas déclarés définitifs par ces choix.

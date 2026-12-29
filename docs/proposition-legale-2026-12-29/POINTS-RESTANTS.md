@@ -39,3 +39,7 @@ Le D-U-N-S demandé est suivi séparément pour l’inscription Google Play. Il 
 ## Propositions préparées à validation
 
 Voir `DECISIONS-A-VALIDER.md` : candidat médiateur et budget, hébergement, confidentialité, durées, suppression par mail, offre, rétractation et assistance. Ces orientations ne sont ni acceptées par défaut ni déjà déployées. La nouvelle capture indique FR48133156471 ; ce numéro est consigné comme information d’annuaire à vérifier, et ne confirme pas le régime de TVA.
+
+## Dernier retour du titulaire
+
+Firebase retenu ; objectif de réponse par mail fixé à 48–72 heures ; blocage Premium après 90 jours sans souscription, sans prélèvement automatique. Médiation payante non approuvée, piste CGM06 à qualifier. Publicité et options possibles à étudier après lancement, sans activation actuelle. Voir le dossier de décisions actualisé.
