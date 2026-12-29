@@ -281,6 +281,7 @@ jobs:
           node tests/trial-callback.cjs
           python3 scripts/check-approved-v83.py
           node tests/charge-recovery.cjs
+          node tests/recovery-reasons.cjs
           node tests/customer-operations.cjs
           node tests/rental-followup.cjs
           node tests/legal-news.cjs
@@ -315,6 +316,7 @@ jobs:
           node tests/followup-pdf-ui.cjs || exit $?
           node tests/rental-followup-ui.cjs || exit $?
           node tests/correspondence-context-ui.cjs || exit $?
+          node tests/recovery-reasons-ui.cjs || exit $?
           node tests/forms-offer-ui.cjs || exit $?
           node tests/customer-workspace-ui.cjs || exit $?
           node tests/responsive-complete-ui.cjs || exit $?
