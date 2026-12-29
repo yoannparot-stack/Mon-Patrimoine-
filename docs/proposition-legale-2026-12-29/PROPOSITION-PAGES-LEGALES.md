@@ -2,9 +2,9 @@
 
 Version de travail du 29 décembre 2026 — non publiée, non intégrée à un nouvel APK. La fiche commerciale reste en attente.
 
-Cette proposition reprend les sources du projet et les informations communiquées : Yoann PAROT EI, nom commercial ImmOptima, SIREN 133156471, début d’activité annoncé au 1er janvier 2027, contact immoptima12@gmail.com. Elle ne transforme pas les services préparés en services déployés et n’active aucun achat.
+Cette proposition reprend les sources du projet, les informations communiquées et les captures INPI fournies le 29 décembre 2026 : Yoann PAROT EI, nom commercial ImmOptima, SIREN 133156471, SIRET 13315647100012, code APE 58.29C, immatriculation au RNE le 3 décembre 2026 et contact immoptima12@gmail.com. Le début d’activité au 1er janvier 2027 a été communiqué séparément par le titulaire ; il ne doit pas être confondu avec la date d’immatriculation au RNE. Elle ne transforme pas les services préparés en services déployés et n’active aucun achat.
 
-Les passages entre crochets sont bloquants pour une publication définitive. Les formulations opérationnelles, les bases de traitement, les garanties et le parcours de souscription doivent être confrontés au binaire et aux services réellement ouverts. Une relecture juridique ciblée est recommandée avant commercialisation.
+Les passages entre crochets signalent les éléments restant à finaliser avant publication, sauf les champs du formulaire type de rétractation qui sont à remplir par le client pour sa propre demande. Les formulations opérationnelles, les bases de traitement, les garanties et le parcours de souscription doivent être confrontés au binaire et aux services réellement ouverts. Une relecture juridique ciblée est recommandée avant commercialisation.
 
 ## Présentation proposée dans l’application
 
@@ -21,11 +21,14 @@ Pages web accessibles sans connexion, lisibles sur smartphone, avec une date de 
 
 L’application ImmOptima est éditée par Yoann PAROT, entrepreneur individuel (EI), sous le nom commercial ImmOptima.
 SIREN : 133 156 471.
-Adresse de domiciliation : [ADRESSE PROFESSIONNELLE À CONFIRMER].
-Téléphone professionnel : [NUMÉRO À CONFIRMER].
+Adresse de domiciliation : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.
+Téléphone professionnel : 06 75 85 06 86.
 Adresse électronique : immoptima12@gmail.com.
 Directeur de la publication : Yoann PAROT.
-Informations complémentaires d’immatriculation et de TVA : [À COMPLÉTER SELON LE JUSTIFICATIF ET LE RÉGIME EFFECTIFS].
+SIRET de l’établissement principal : 13315647100012.
+Immatriculation au Registre national des entreprises (RNE) : 3 décembre 2026.
+Code APE : 58.29C.
+TVA : [RÉGIME ET, LE CAS ÉCHÉANT, NUMÉRO DE TVA À CONFIRMER].
 
 ## Assistance
 
@@ -89,7 +92,7 @@ Une modification substantielle des conditions ou du service est portée à la co
 
 ## Qui traite vos données ?
 
-Yoann PAROT EI, éditeur d’ImmOptima, est responsable des traitements qu’il détermine pour gérer les comptes, l’assistance, la sécurité et ses obligations commerciales. Contact : immoptima12@gmail.com ; adresse : [ADRESSE PROFESSIONNELLE À CONFIRMER].
+Yoann PAROT EI, éditeur d’ImmOptima, est responsable des traitements qu’il détermine pour gérer les comptes, l’assistance, la sécurité et ses obligations commerciales. Contact : immoptima12@gmail.com ; adresse : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.
 Pour les données de locataires et candidats, le rôle de chaque intervenant dépend des fonctions utilisées. Le bailleur détermine les finalités de sa gestion. Lorsque l’éditeur traite des données pour son compte, les engagements de sous-traitance doivent être définis dans une annexe adaptée ; les obligations de l’éditeur ne sont pas transférées au client.
 
 ## Données et finalités
@@ -157,7 +160,7 @@ Le démarrage du service pendant ce délai doit être traité conformément au r
 
 ## Formulaire de rétractation proposé
 
-À l’attention de Yoann PAROT EI, [ADRESSE PROFESSIONNELLE], immoptima12@gmail.com.
+À l’attention de Yoann PAROT EI, 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France, immoptima12@gmail.com.
 Je vous notifie ma rétractation du contrat portant sur l’abonnement ImmOptima suivant : [FORMULE].
 Date de souscription : [DATE]. Compte et référence de commande permettant l’identification : [RÉFÉRENCES].
 Nom et adresse du consommateur : [NOM ET ADRESSE].

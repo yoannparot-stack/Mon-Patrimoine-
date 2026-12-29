@@ -8,7 +8,7 @@
       "sections": [
         {
           "title": "Éditeur",
-          "text": "L’application ImmOptima est éditée par Yoann PAROT, entrepreneur individuel (EI), sous le nom commercial ImmOptima.\nSIREN : 133 156 471.\nAdresse de domiciliation : [ADRESSE PROFESSIONNELLE À CONFIRMER].\nTéléphone professionnel : [NUMÉRO À CONFIRMER].\nAdresse électronique : immoptima12@gmail.com.\nDirecteur de la publication : Yoann PAROT.\nInformations complémentaires d’immatriculation et de TVA : [À COMPLÉTER SELON LE JUSTIFICATIF ET LE RÉGIME EFFECTIFS]."
+          "text": "L’application ImmOptima est éditée par Yoann PAROT, entrepreneur individuel (EI), sous le nom commercial ImmOptima.\nSIREN : 133 156 471.\nAdresse de domiciliation : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.\nTéléphone professionnel : 06 75 85 06 86.\nAdresse électronique : immoptima12@gmail.com.\nDirecteur de la publication : Yoann PAROT.\nSIRET de l’établissement principal : 13315647100012.\nImmatriculation au Registre national des entreprises (RNE) : 3 décembre 2026.\nCode APE : 58.29C.\nTVA : [RÉGIME ET, LE CAS ÉCHÉANT, NUMÉRO DE TVA À CONFIRMER]."
         },
         {
           "title": "Assistance",
@@ -60,7 +60,7 @@
       "sections": [
         {
           "title": "Qui traite vos données ?",
-          "text": "Yoann PAROT EI, éditeur d’ImmOptima, est responsable des traitements qu’il détermine pour gérer les comptes, l’assistance, la sécurité et ses obligations commerciales. Contact : immoptima12@gmail.com ; adresse : [ADRESSE PROFESSIONNELLE À CONFIRMER].\nPour les données de locataires et candidats, le rôle de chaque intervenant dépend des fonctions utilisées. Le bailleur détermine les finalités de sa gestion. Lorsque l’éditeur traite des données pour son compte, les engagements de sous-traitance doivent être définis dans une annexe adaptée ; les obligations de l’éditeur ne sont pas transférées au client."
+          "text": "Yoann PAROT EI, éditeur d’ImmOptima, est responsable des traitements qu’il détermine pour gérer les comptes, l’assistance, la sécurité et ses obligations commerciales. Contact : immoptima12@gmail.com ; adresse : 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France.\nPour les données de locataires et candidats, le rôle de chaque intervenant dépend des fonctions utilisées. Le bailleur détermine les finalités de sa gestion. Lorsque l’éditeur traite des données pour son compte, les engagements de sous-traitance doivent être définis dans une annexe adaptée ; les obligations de l’éditeur ne sont pas transférées au client."
         },
         {
           "title": "Données et finalités",
@@ -106,7 +106,7 @@
         },
         {
           "title": "Formulaire de rétractation proposé",
-          "text": "À l’attention de Yoann PAROT EI, [ADRESSE PROFESSIONNELLE], immoptima12@gmail.com.\nJe vous notifie ma rétractation du contrat portant sur l’abonnement ImmOptima suivant : [FORMULE].\nDate de souscription : [DATE]. Compte et référence de commande permettant l’identification : [RÉFÉRENCES].\nNom et adresse du consommateur : [NOM ET ADRESSE].\nDate : [DATE]. Signature uniquement en cas d’envoi papier.\nL’utilisation de ce modèle est facultative ; une déclaration non équivoque convient également."
+          "text": "À l’attention de Yoann PAROT EI, 93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France, immoptima12@gmail.com.\nJe vous notifie ma rétractation du contrat portant sur l’abonnement ImmOptima suivant : [FORMULE].\nDate de souscription : [DATE]. Compte et référence de commande permettant l’identification : [RÉFÉRENCES].\nNom et adresse du consommateur : [NOM ET ADRESSE].\nDate : [DATE]. Signature uniquement en cas d’envoi papier.\nL’utilisation de ce modèle est facultative ; une déclaration non équivoque convient également."
         },
         {
           "title": "Garantie légale et réclamations",
@@ -136,5 +136,20 @@
         }
       ]
     }
-  ]
+  ],
+  "identityUpdatedFrom": "Captures INPI fournies par le titulaire le 29 décembre 2026",
+  "publisherIdentity": {
+    "name": "Yoann Parot",
+    "status": "Entrepreneur individuel (EI)",
+    "commercialName": "ImmOptima",
+    "siren": "133156471",
+    "siret": "13315647100012",
+    "ape": "58.29C",
+    "rneRegistrationDate": "2026-12-03",
+    "declaredActivityStart": "2027-01-01",
+    "address": "93 chemin de l’Hermitage, 37130 Cinq-Mars-la-Pile, France",
+    "phone": "06 75 85 06 86",
+    "supportEmail": "immoptima12@gmail.com",
+    "vatStatus": "not_confirmed"
+  }
 }

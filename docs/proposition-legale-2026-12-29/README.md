@@ -10,8 +10,8 @@ La fiche commerciale reste en attente. Aucun fichier de l’application, paramé
 
 ## Points de décision avant publication
 
-1. Confirmer l’identité d’éditeur et les références d’immatriculation exactes. Le SIREN communiqué est repris ; aucun SIRET, numéro de TVA ou statut d’assujettissement n’est déduit.
-2. Confirmer l’adresse de domiciliation et le téléphone professionnel à afficher. Le contact d’assistance reste le mail. Le souhait de ne pas afficher les coordonnées personnelles ne permet pas de supprimer les mentions légalement obligatoires. La domiciliation éventuelle doit être effective, pas fictive.
+1. Identité, forme EI, SIREN, SIRET, APE, date RNE, adresse et téléphone complétés d’après les captures INPI du 29 décembre. Le régime et l’éventuel numéro de TVA restent à confirmer ; aucun numéro de TVA n’est calculé ou déduit.
+2. Adresse de domiciliation et téléphone de l’éditeur renseignés d’après le dossier INPI fourni. L’assistance reste organisée par mail. Les coordonnées sont présentes uniquement dans la proposition des mentions légales et les passages qui les nécessitent, sans publication sur un site ni ajout à une fiche commerciale. Aucune domiciliation alternative n’est inventée.
 3. Identifier les hébergeurs du site et de chaque fonction connectée, leurs entités contractantes, régions, transferts et garanties. Le code `europe-west1` ne prouve pas une localisation exclusive de tous les traitements en Europe.
 4. Définir les durées de conservation et en vérifier la mise en œuvre pour compte, sauvegardes, demandes d’assistance, journaux, achats et reçus de suppression. Ne pas afficher un délai de purge théorique comme une purge déjà active.
 5. Choisir et adhérer à un médiateur de la consommation compétent avant commercialisation auprès de consommateurs ; renseigner ensuite ses coordonnées. Aucun abonnement à un médiateur n’est engagé ici.
@@ -35,3 +35,7 @@ La fiche commerciale reste en attente. Aucun fichier de l’application, paramé
 - Suppression du compte Google Play : https://support.google.com/googleplay/android-developer/answer/10144311?hl=fr
 
 Les textes sont une base rédactionnelle, pas une déclaration de conformité ou une validation juridique finale. Les obligations applicables doivent être vérifiées sur l’offre et les traitements effectivement ouverts, puis les passages bloquants complétés avant publication.
+
+## Mise à jour du 29 décembre — justificatifs INPI
+
+Les trois captures montrent la forme entrepreneur individuel, le SIREN 133156471, le SIRET principal 13315647100012, l’APE 58.29C, le RNE au 3 décembre 2026, l’adresse de domiciliation et le contact téléphonique du titulaire. Le statut de mandataire affiché et son horodatage ne sont pas assimilés à une date de début d’activité. La date de démarrage au 1er janvier 2027 provient des échanges avec le titulaire. Les captures n’établissent pas le régime de TVA, un contrat d’hébergement, une adhésion à un médiateur ou l’activation d’un service technique.
