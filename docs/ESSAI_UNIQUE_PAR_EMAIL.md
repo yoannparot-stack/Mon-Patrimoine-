@@ -10,7 +10,7 @@ Le registre séparé contient seulement la date de début, une échéance de con
 
 ## Conditions avant activation
 
-1. Fixer et justifier une durée de conservation après expiration de l’essai, définir le traitement des oppositions et informer les clients de cette conservation minimale après suppression. Une durée finie implique une limite temporelle à la protection. Le réglage n’est pas encore validé.
+1. Fixer et justifier une durée de conservation après expiration de l’essai, définir le traitement des oppositions et informer les clients de cette conservation minimale après suppression. Une durée finie implique une limite temporelle à la protection. Le titulaire a retenu douze mois après expiration des 90 jours ; la mise en œuvre et l’information restent à finaliser avant activation. Le code de préparation exprime les durées en jours : 365 jours correspondent à une année conventionnelle et doivent être présentés précisément si ce réglage est retenu plutôt que douze mois calendaires.
 2. Configurer `TRIAL_IDENTITY_KEY` dans Secret Manager, valeur aléatoire forte, jamais dans l’application, Git ou les journaux. Préserver la clé : une rotation sans migration détruit la continuité d’identification.
 3. Établir le coût et activer Blaze uniquement après accord. Cloud Functions exige ce plan ; un domaine personnalisé ne change rien à cette exigence.
 4. Déployer l’endpoint de manière contrôlée avec `trialService/config` absent ou désactivé. Les requêtes échouent sans accorder de nouveau droit tant que la configuration n’est pas prête.
