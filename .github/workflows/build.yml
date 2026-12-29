@@ -327,6 +327,7 @@ jobs:
           node tests/rental-retrieval-ui.cjs || exit $?
           node tests/plus-navigation-ui.cjs || exit $?
           node tests/dashboard-clearance-ui.cjs || exit $?
+          # Accepted-preview fixture uses its own fixed market observation date.
           node tests/preview-v83.cjs
           preview_status=$?
           if [ "$preview_status" != 0 ]; then exit "$preview_status"; fi
