@@ -364,6 +364,7 @@ jobs:
           journey_status=$?
           node tests/solo-ui.cjs
           solo_status=$?
+          # Navigation fixtures keep market cache current to isolate backup-status assertions.
           node tests/navigation-ui.cjs
           navigation_status=$?
           node tests/offer-ui.cjs
